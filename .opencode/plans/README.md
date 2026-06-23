@@ -19,7 +19,11 @@ _(Aucun plan en cours pour l'instant)_
 
 ## 📋 Plans Archivés / Complétés
 
-_(Aucun plan archivé pour l'instant)_
+### 001 — Cherry-pick agents Copilot feat/ai → main
+- **Statut :** ✅ Complété (Phase 1 ✅, Phase 2 ✅)
+- **Phase 1 :** Création structure `.github/agents/`, `.github/skills/`, `.github/instructions/`, `.github/prompts/`
+- **Phase 2 :** Alignement agents Copilot sur v4.0
+- **Rapports :** [Phase 1](001_reports/PHASE_1_COMPLETION_REPORT.md), [Phase 2](001_reports/PHASE_2_COMPLETION_REPORT.md)
 
 ---
 
@@ -79,7 +83,7 @@ Pour contribuer ou modifier un plan existant :
 
 ---
 
-**Dernière mise à jour :** 2026-04-24  
+**Dernière mise à jour :** 2026-06-18  
 **Gestionnaire des Plans :** Arkos (🟠 ARC) & 👤 Développeur humain
 
 
