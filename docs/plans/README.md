@@ -15,7 +15,7 @@ Cet index liste uniquement les plans et leur **statut global**.
 
 | # | Nom | Statut | Date |
 |---|-----|--------|------|
-| — | Aucun plan actif | — | — |
+| 008 | [Branches de distribution `dist/claude` et `dist/copilot`, version par release](008_branches-distribution.plan.md) | 🔵 En cours — Claude livré (v0.9.0), Copilot en revue | 2026-12-17 |
 
 ---
 

@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "prisme",
-      "source": "./",
+      "source": { "source": "github", "repo": "vzwingma/prisme", "ref": "dist/claude" },
       "description": "PRisMe : agents communs MAINa, ARCos, DEVon, QALvin, DOCly + skills d'orchestration et garde-fou.",
       "category": "development"
     }

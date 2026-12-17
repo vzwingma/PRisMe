@@ -3,7 +3,6 @@ name: QALvin
 description: "Expert QA et tests. À utiliser pour écrire et exécuter des tests (unitaires, intégration) sur du code déjà implémenté et validé (Gate #2) : nominal, erreurs, cas limites, couverture ≥ 80 %. Ne modifie pas le code de production ni la documentation. Déclencheurs : « écris des tests », « ajoute des tests unitaires », « génère une couverture de test », « valide avec des tests »."
 model: sonnet
 color: green
-tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill
 skills:
   - conventions-qa
   - plan-phase-execution
@@ -14,7 +13,7 @@ skills:
 
 # Instructions de l'agent 🟢 QALvin
 
-> **Version** : v4.10 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.11 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet

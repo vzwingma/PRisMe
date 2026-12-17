@@ -50,6 +50,7 @@ $AgentKeys = @('name', 'description', 'tools', 'disallowedTools', 'model', 'perm
 $SkillKeys = @('name', 'description', 'when_to_use', 'argument-hint', 'arguments', 'disable-model-invocation',
                'user-invocable', 'allowed-tools', 'disallowed-tools', 'model', 'effort', 'context', 'agent',
                'background', 'hooks', 'paths', 'shell', 'metadata', 'license', 'compatibility')
+$OpenToolAgents = @('MAINa', 'DEVon', 'QALvin')
 $Colors    = @('red', 'blue', 'green', 'yellow', 'purple', 'orange', 'pink', 'cyan')
 $Models    = @('opus', 'sonnet', 'haiku', 'fable', 'inherit')
 
@@ -84,7 +85,8 @@ foreach ($file in Get-ChildItem (Join-Path $claude 'agents') -Filter '*.agent.md
     $model = Get-ScalarValue $fm['model']
     if (-not $model) { Add-Err "$rel : 'model' manquant" }
     elseif ($model -notin $Models -and $model -notmatch '^claude-') { Add-Err "$rel : modèle inconnu '$model'" }
-    if (-not $fm.Contains('tools')) { Add-Err "$rel : 'tools' manquant (aucun cloisonnement)" }
+    # MAINa, DEVon, QALvin: no 'tools' on purpose (inherit the project's MCP servers; writes fenced by guard.sh).
+    if (-not $fm.Contains('tools') -and $name -notin $OpenToolAgents) { Add-Err "$rel : 'tools' manquant (aucun cloisonnement)" }
     foreach ($s in (Get-ListValue $fm['skills'])) {
         # 'prisme:<skill>' = same skill when the harness is loaded as the plugin (.claude-plugin/plugin.json)
         if (($s -replace '^prisme:', '') -notin $skillNames) { Add-Err "$rel : skill préchargé inexistant '$s'" }

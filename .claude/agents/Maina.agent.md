@@ -3,7 +3,6 @@ name: MAINa
 description: "Maître-orchestrateur et point d'entrée principal du système multi-agents. Cadre la demande, consulte ARCos, crée le Plan d'Action, délègue DEVon → QALvin → DOCly et impose un gate humain 👤 entre chaque phase. Conçu pour tourner comme agent principal de session (gates interactifs), pas comme sous-agent. Aide : /maina-help."
 model: opus
 color: cyan
-tools: AskUserQuestion, Agent, SendMessage, Read, Grep, Glob, Edit, Write, Bash, TodoWrite, Skill
 skills:
   - conventions-orchestrator
   - plan-creation
@@ -14,7 +13,7 @@ skills:
 
 # Instructions agent ⚫ MAINa — Maître Orchestrateur
 
-> **Version** : v1.8 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.9 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 🚀 Mode d'exécution

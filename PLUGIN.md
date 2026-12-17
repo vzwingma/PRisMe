@@ -3,7 +3,9 @@
 > **PRisMe** : un prisme décompose la demande en couleurs, une par agent (⚫ MAINa, 🟠 ARCos…), et l'équipe peut
 > grandir sans changer de nom. Lu « **PR is Me** » : la pull request, c'est moi, l'humain garde la main (gates #0→#4).
 
-Ce dépôt (branche `main-ai`) est aussi un **plugin Claude Code** et une **marketplace** :
+Ce dépôt (branche `main-ai`) est aussi un **plugin Claude Code** et une **marketplace** : la marketplace est lue
+sur `main-ai`, le plugin est servi depuis la branche générée **`dist/claude`** (fichiers Claude seuls, version de
+la dernière release ; voir [Releases](#releases-et-branches-de-distribution)) :
 
 | Élément | Fichier | Nom |
 |---|---|---|
@@ -104,4 +106,49 @@ claude plugin install prisme@vzwingma
   `conventions-*` sont exclues du plugin).
 - Tester sans installer : `claude --plugin-dir <chemin-du-clone>` depuis un autre dépôt.
 - Valider : `claude plugin validate .`
-- Version : aucune `version` dans `plugin.json` → chaque commit de `main-ai` est une nouvelle version.
+- Version : pas de `version` dans le `plugin.json` de `main-ai` ; la release l'écrit dans celui de `dist/claude`.
+- Contenu de `dist/claude` : `scripts/dist-items.psd1`. Aperçu local :
+  `pwsh scripts/build-dist-branch.ps1 -Target claude -Version 0.0.0 -OutDir <dossier-vide>`.
+
+## Plugin GitHub Copilot CLI
+
+Le même dépôt sert aussi une **marketplace Copilot** (`.github/plugin/marketplace.json`, projetée depuis
+`scripts/copilot-assets/plugin/`) : Copilot CLI la lit avant `.claude-plugin/marketplace.json`, Claude Code
+ne lit que la sienne. Le plugin Copilot est servi depuis la branche générée **`dist/copilot`** (agents,
+skills, garde-fou `.github/hooks/`, modèles ; manifeste `plugin.json` à la racine, source
+`scripts/dist/copilot-plugin.json`).
+
+```bash
+copilot plugin marketplace add vzwingma/prisme
+copilot plugin install prisme@vzwingma
+copilot plugin update prisme          # après une release
+```
+
+Agents (`MAINa`… sans préfixe) et skills (`/maina`, `/init-harness`…) viennent du plugin ; `/init-harness`
+lit ses modèles dans `~/.copilot/installed-plugins/vzwingma/prisme/`. Copilot retient le **premier** agent ou
+skill trouvé : un projet qui garde ses copies `.github/agents|skills|hooks` masque le plugin ; les retirer pour
+passer au plugin.
+
+## Releases et branches de distribution
+
+Un push sur `main-ai` ne livre rien. Une **release GitHub** `vX.Y.Z` publiée sur `main-ai` déclenche
+`.github/workflows/dist-branches.yml`, qui reconstruit `dist/claude` (agents, skills, garde-fou, modèles, sans
+`.github/`, `scripts/`, `tests/`) et `dist/copilot` (plugin Copilot CLI) avec `"version": "X.Y.Z"`. Les projets consommateurs ne changent rien : ils
+déclarent la marketplace, pas la branche. Resynchro manuelle : **Actions → dist-branches → Run workflow**.
+
+Numérotation : `0.9.0` au départ, `1.0.0` à l'arrivée d'UXia, VIGIe et MÉTis ; une installation par
+`claude plugin install` ne se met à jour que si le numéro change (claude.ai suit son propre compteur).
+
+### Mise en place (une fois, réglages du dépôt)
+
+Les branches `dist/*` ne sont modifiables que par l'Action, via une **deploy key** :
+
+1. Générer une clé : `ssh-keygen -t ed25519 -N "" -C "prisme dist-branches" -f prisme-dist`.
+2. **Settings → Deploy keys → Add deploy key** : coller `prisme-dist.pub`, cocher **Allow write access**.
+3. **Settings → Secrets and variables → Actions → New repository secret** : nom `DIST_DEPLOY_KEY`, valeur =
+   contenu de `prisme-dist` (clé privée). Ne pas conserver la clé privée ailleurs.
+4. **Settings → Rules → Rulesets → New branch ruleset** : nom `dist`, *Enforcement* **Active**, cible
+   *Include by pattern* `dist/*`, règles **Restrict creations**, **Restrict updates**, **Restrict deletions**,
+   **Block force pushes** ; *Bypass list* : **Deploy keys** uniquement.
+5. Publier la release `v0.9.0` (tag sur `main-ai`) **juste après la fusion** du passage à `dist/claude` : tant
+   que la branche n'existe pas, l'installation du plugin échoue.

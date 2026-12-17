@@ -1,0 +1,15 @@
+{
+  "name": "vzwingma",
+  "owner": { "name": "vzwingma", "url": "https://github.com/vzwingma" },
+  "metadata": {
+    "description": "Marketplace personnelle de vzwingma : harnais multi-agents PRisMe pour GitHub Copilot CLI."
+  },
+  "plugins": [
+    {
+      "name": "prisme",
+      "source": { "source": "github", "repo": "vzwingma/prisme", "ref": "dist/copilot" },
+      "description": "PRisMe : agents communs MAINa, ARCos, DEVon, QALvin, DOCly + skills d'orchestration et garde-fou.",
+      "category": "development"
+    }
+  ]
+}
