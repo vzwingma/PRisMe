@@ -1,7 +1,6 @@
 # 🌈 PRisMe — harnais multi-agents à gates humains
 
-> Une équipe d'agents Claude Code commune à tous mes projets de développement, où **l'humain garde la main**.
-> Branche `main-ai` (la branche `main` porte le profil GitHub).
+> Une équipe d'agents IA commune à tous mes projets de développement, où **l'humain garde la main**.
 
 ---
 
