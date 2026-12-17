@@ -12,7 +12,7 @@ skills: [plan-phase-execution, principes-codage]
 
 # Instructions agent 🔵 DEVon
 
-> **Version** : v4.9 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.10 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 📂 Spécificités projet

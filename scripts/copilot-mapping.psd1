@@ -14,7 +14,8 @@
     }
 
     # Claude tool -> Copilot CLI tool alias (AP 006, ARCos projection strategy #1).
-    # 'tools' is derived from the Claude agent frontmatter (least privilege): no per-agent 'tools' override.
+    # 'tools' is derived from the Claude agent frontmatter (least privilege). MAINa, DEVon and QALvin have no Claude
+    # 'tools' field (they inherit the project's MCP servers): their Copilot 'tools' is fixed in Agents below.
     # Claude names that are neither mapped here nor listed in DroppedTools raise a visible warning in the
     # generator output and are NOT emitted.
     ToolMap = @{
@@ -50,6 +51,13 @@
     Agents = @{
         MAINa = @{
             'disable-model-invocation' = 'true'
+            tools = '[agent, read, search, edit, execute, todo]'
+        }
+        DEVon = @{
+            tools = '[read, edit, execute, search, todo]'
+        }
+        QALvin = @{
+            tools = '[read, edit, execute, search, todo]'
         }
     }
 }
