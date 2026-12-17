@@ -5,7 +5,7 @@
 ---
 
 **Date :** 2026-12-17
-**Statut :** Acceptée pour `dist/claude` (Gate #1, 2026-12-17) ; Proposée pour le plugin Copilot `dist/copilot`
+**Statut :** Acceptée (Claude : Gate #1 et release v0.9.0 ; Copilot : Gate #1 phase 2, 2026-12-17)
 **Décideurs :** 👤 Développeur humain
 **Amende :** [ADR 006](006-distribution-plugin.md) (racine du dépôt = racine du plugin ; pas de `version`)
 

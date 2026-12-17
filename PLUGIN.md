@@ -110,11 +110,30 @@ claude plugin install prisme@vzwingma
 - Contenu de `dist/claude` : `scripts/dist-items.psd1`. Aperçu local :
   `pwsh scripts/build-dist-branch.ps1 -Target claude -Version 0.0.0 -OutDir <dossier-vide>`.
 
+## Plugin GitHub Copilot CLI
+
+Le même dépôt sert aussi une **marketplace Copilot** (`.github/plugin/marketplace.json`, projetée depuis
+`scripts/copilot-assets/plugin/`) : Copilot CLI la lit avant `.claude-plugin/marketplace.json`, Claude Code
+ne lit que la sienne. Le plugin Copilot est servi depuis la branche générée **`dist/copilot`** (agents,
+skills, garde-fou `.github/hooks/`, modèles ; manifeste `plugin.json` à la racine, source
+`scripts/dist/copilot-plugin.json`).
+
+```bash
+copilot plugin marketplace add vzwingma/prisme
+copilot plugin install prisme@vzwingma
+copilot plugin update prisme          # après une release
+```
+
+Agents (`MAINa`… sans préfixe) et skills (`/maina`, `/init-harness`…) viennent du plugin ; `/init-harness`
+lit ses modèles dans `~/.copilot/installed-plugins/vzwingma/prisme/`. Copilot retient le **premier** agent ou
+skill trouvé : un projet qui garde ses copies `.github/agents|skills|hooks` masque le plugin ; les retirer pour
+passer au plugin.
+
 ## Releases et branches de distribution
 
 Un push sur `main-ai` ne livre rien. Une **release GitHub** `vX.Y.Z` publiée sur `main-ai` déclenche
 `.github/workflows/dist-branches.yml`, qui reconstruit `dist/claude` (agents, skills, garde-fou, modèles, sans
-`.github/`, `scripts/`, `tests/`) avec `"version": "X.Y.Z"`. Les projets consommateurs ne changent rien : ils
+`.github/`, `scripts/`, `tests/`) et `dist/copilot` (plugin Copilot CLI) avec `"version": "X.Y.Z"`. Les projets consommateurs ne changent rien : ils
 déclarent la marketplace, pas la branche. Resynchro manuelle : **Actions → dist-branches → Run workflow**.
 
 Numérotation : `0.9.0` au départ, `1.0.0` à l'arrivée d'UXia, VIGIe et MÉTis ; une installation par

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Construit le contenu d'une branche de distribution (dist/claude…) dans un dossier neuf (AP 008, ADR 007).
+    Construit le contenu d'une branche de distribution (dist/claude, dist/copilot) dans un dossier neuf (AP 008, ADR 007).
 
 .DESCRIPTION
     Copie les éléments listés dans scripts/dist-items.psd1 pour la cible demandée, en conservant leurs chemins
@@ -8,7 +8,7 @@
     dans le manifeste du plugin. Ne supprime ni n'écrase rien : le dossier de sortie doit être absent ou vide.
     Utilisé par .github/workflows/dist-branches.yml ; utilisable en local pour inspecter le résultat.
 
-.PARAMETER Target   Cible déclarée dans dist-items.psd1 (ex. claude).
+.PARAMETER Target   Cible déclarée dans dist-items.psd1 (claude, copilot).
 .PARAMETER Version  Version SemVer de la release, sans « v » (ex. 0.9.0).
 .PARAMETER OutDir   Dossier de sortie, absent ou vide.
 
@@ -64,8 +64,10 @@ foreach ($item in $spec.Items) {
         $skip = $false
         foreach ($pattern in $spec.Exclude) { if ($f.Name -like $pattern) { $skip = $true } }
         if ($skip) { continue }
-        $rel  = $f.FullName.Substring($repoRoot.Length).TrimStart('\', '/')
+        $rel = $f.FullName.Substring($repoRoot.Length).TrimStart('\', '/')
+        if ($item.ContainsKey('Dest')) { $rel = $item.Dest }   # fichier seul copié sous un autre chemin
         $dest = Join-Path $OutDir $rel
+        if (Test-Path -LiteralPath $dest) { throw "Chemin de distribution en double : $rel" }
         $destDir = Split-Path $dest -Parent
         if (-not (Test-Path -LiteralPath $destDir)) { New-Item -ItemType Directory -Path $destDir -Force | Out-Null }
         Copy-Item -LiteralPath $f.FullName -Destination $dest

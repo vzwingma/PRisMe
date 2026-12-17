@@ -1,6 +1,6 @@
 # Plan d'Action 008 — Branches de distribution `dist/claude` et `dist/copilot`, version par release
 
-**Statut :** 🔵 Phase 1 (Claude) en revue · Phase 2 (Copilot) proposée — attente Gate #1 · **Date :** 2026-12-17 · **ADR :** [007](../adr/007-branches-distribution.md) (Proposée)
+**Statut :** 🔵 Phase 1 (Claude) livrée (PR #6, release v0.9.0) · Phase 2 (Copilot) en revue · **Date :** 2026-12-17 · **ADR :** [007](../adr/007-branches-distribution.md) (Proposée)
 
 ## Objectif
 
@@ -37,7 +37,7 @@ porter un numéro de version (départ `0.9.0`) piloté par les releases GitHub.
   une **deploy key** en écriture dont la clé privée est un secret du dépôt, utilisée par l'Action. Le
   `GITHUB_TOKEN` ne peut pas contourner un ruleset sur un dépôt personnel.
 
-## Phase 2 — plugin GitHub Copilot CLI (proposée, à valider)
+## Phase 2 — plugin GitHub Copilot CLI
 
 Le 👤 veut un **plugin installable depuis une marketplace Copilot** (2026-12-17), pas une simple copie.
 Format vérifié dans la [référence des plugins Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference) :
@@ -47,13 +47,17 @@ Format vérifié dans la [référence des plugins Copilot CLI](https://docs.gith
   `.claude-plugin/marketplace.json` ; Claude Code ne lit que `.claude-plugin/`. Même nom `vzwingma`, entrée
   `prisme` → `{ "source": "github", "repo": "vzwingma/prisme", "ref": "dist/copilot" }`.
   Installation : `copilot plugin marketplace add vzwingma/prisme` puis `copilot plugin install prisme@vzwingma`.
-- **`dist/copilot`** : plugin au format *legacy* (chemins configurables) : manifeste `.github/plugin/plugin.json`
-  (`agents: .github/agents`, `skills: .github/skills`, `hooks: .github/hooks/guard.json`, version injectée),
+- **`dist/copilot`** : plugin au format *legacy* (chemins configurables) : manifeste `plugin.json` à la racine
+  (source `scripts/dist/copilot-plugin.json` ; `agents: .github/agents/`, `skills: .github/skills/`,
+  `hooks: .github/hooks/guard.json`, version injectée),
   plus `.github/instructions/`, modèles et `QUICK_START_COPILOT.md`. Même workflow (`matrix.target: [claude, copilot]`).
-- **Points à vérifier avec Copilot CLI réel** (non exécutable ici) : `$COPILOT_HOOK_DIR` défini pour un hook de
-  plugin ; `/init-harness` Copilot doit trouver ses modèles dans le plugin (équivalent de `${CLAUDE_PLUGIN_ROOT}`
-  non documenté dans le contenu des skills) ; pas de préfixe de plugin sur les agents (« first-found wins » :
-  une copie locale dans un projet masque le plugin).
+- **Vérifié avec Copilot CLI 1.0.128** : `copilot plugin install <dist/copilot construit>` → « Installed 14 skills »,
+  version `v0.9.1` affichée ; `marketplace add` d'un dossier contenant les deux catalogues retient
+  `.github/plugin/marketplace.json`.
+- **Reste à vérifier en session authentifiée (👤)** : agents listés, garde-fou actif (`$COPILOT_HOOK_DIR` pointe
+  sur le dossier du fichier de hook d'après le changelog Copilot), `/init-harness` lisant les modèles dans
+  `~/.copilot/installed-plugins/vzwingma/prisme/`. Pas de préfixe de plugin sur les agents (« first-found
+  wins » : une copie locale dans un projet masque le plugin).
 - **Projets Copilot existants** : retirer leurs copies `.github/agents|skills|hooks` pour passer au plugin
   (décision 👤, projet par projet).
 
@@ -73,8 +77,11 @@ Format vérifié dans la [référence des plugins Copilot CLI](https://docs.gith
 | T3 | DEVon | `marketplace.json` : source `github` + `ref: dist/claude` | ✅ |
 | T4 | QALvin | `scripts/tests/dist.tests.ps1` (54 assertions) + étape dans `harness-check.yml` | ✅ |
 | T5 | DOCly | `PLUGIN.md` (releases, mise en place), `scripts/README.md`, CHANGELOG, ADR 007 | ✅ |
-| T6 | 👤 | Deploy key + secret `DIST_DEPLOY_KEY`, ruleset `dist/*`, release `v0.9.0` après fusion | ⏳ |
-| T7 | DEVon/QALvin/DOCly | Phase 2 : plugin Copilot (`dist/copilot`, marketplace `.github/plugin/`) | ⏳ Gate #1 phase 2 |
+| T6 | 👤 | (fait) deploy key, ruleset `dist/*`, release `v0.9.0` | ✅ |
+| T7 | DEVon | Phase 2 : cible `copilot` (`dist-items.psd1`, manifeste, `Dest`), marketplace `.github/plugin/`, matrice du workflow, `/init-harness` Copilot en mode plugin | ✅ |
+| T8 | QALvin | `dist.tests.ps1` étendu (89 assertions) + essai Copilot CLI 1.0.128 | ✅ |
+| T9 | DOCly | `PLUGIN.md`, `QUICK_START_COPILOT.md` (bloc `copilot-literal`), CHANGELOG, `scripts/README.md`, ADR 007 | ✅ |
+| T10 | 👤 | Fusion, release suivante (ex. `v0.9.1`), test en session Copilot authentifiée | ⏳ |
 
 ## Journal des gates
 
@@ -82,5 +89,6 @@ Format vérifié dans la [référence des plugins Copilot CLI](https://docs.gith
 |---|---|---|
 | #0 Choix solution | ✅ GO option A (branche générée) + branche Copilot (👤) | 2026-12-17 |
 | #1 Validation plan, partie Claude | ✅ GO (👤) | 2026-12-17 |
-| #1 Plan phase 2 (plugin Copilot) | ⏳ | — |
-| #2→#4 partie Claude | ⏳ revue de la PR (code, tests, doc regroupés) | — |
+| #2→#4 partie Claude | ✅ PR #6 fusionnée, release v0.9.0 publiée (👤) | 2026-12-17 |
+| #1 Plan phase 2 (plugin Copilot) | ✅ GO (👤 : « fais pareil pour le plugin copilot ») | 2026-12-17 |
+| #2→#4 phase 2 | ⏳ revue de la PR | — |
