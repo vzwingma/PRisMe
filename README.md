@@ -59,7 +59,7 @@ Restent **propres à chaque projet** (créés par `/prisme:init-harness`) : `.cl
 ### Installer sur son poste
 
 ```bash
-claude plugin marketplace add vzwingma/vzwingma#main-ai
+claude plugin marketplace add vzwingma/prisme
 claude plugin install prisme@vzwingma
 ```
 

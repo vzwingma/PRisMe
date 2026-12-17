@@ -26,7 +26,7 @@ Restent **propres à chaque projet** (créés par `/prisme:init-harness`) : `.cl
 ## Installer sur son poste (tous les dépôts)
 
 ```bash
-claude plugin marketplace add vzwingma/vzwingma#main-ai
+claude plugin marketplace add vzwingma/prisme
 claude plugin install prisme@vzwingma
 ```
 
@@ -41,7 +41,7 @@ Installation en portée utilisateur : le plugin est actif dans tous les dépôts
 {
   "extraKnownMarketplaces": {
     "vzwingma": {
-      "source": { "source": "github", "repo": "vzwingma/vzwingma", "ref": "main-ai" }
+      "source": { "source": "github", "repo": "vzwingma/prisme" }
     }
   },
   "enabledPlugins": {
@@ -58,7 +58,7 @@ tout poste qui l'a installé. Une fois par clone : `claude plugin install prisme
 Les sessions cloud hébergées par Anthropic **n'ajoutent pas** les marketplaces déclarées dans
 `extraKnownMarketplaces` d'un dépôt. Pour le cloud, ajouter la marketplace au compte claude.ai :
 [claude.ai/customize/plugins](https://claude.ai/customize/plugins) → **Add** → **Add marketplace** →
-`vzwingma/vzwingma`, puis activer `prisme`. Le plugin est alors synchronisé dans chaque nouvelle session cloud.
+`vzwingma/prisme`, puis activer `prisme`. Le plugin est alors synchronisé dans chaque nouvelle session cloud.
 
 ## Lancer
 
@@ -66,6 +66,23 @@ Les sessions cloud hébergées par Anthropic **n'ajoutent pas** les marketplaces
 - ou `/prisme:maina <besoin>` dans une session ;
 - travail ciblé : `/prisme:arcos`, `/prisme:devon`, `/prisme:qalvin`, `/prisme:docly` `<demande>` ;
 - première fois dans un dépôt : `/prisme:init-harness`.
+
+## Migrer depuis le dépôt `vzwingma/vzwingma` (déplacé le 2026-12-17)
+
+Le plugin était publié depuis la branche `main-ai` du dépôt `vzwingma/vzwingma`. Il vit désormais dans
+[`vzwingma/prisme`](https://github.com/vzwingma/prisme) (branche par défaut `main-ai`). Le nom de la marketplace
+(`vzwingma`) et l'identifiant `prisme@vzwingma` ne changent pas ; seule la source de la marketplace change :
+
+```bash
+claude plugin marketplace remove vzwingma
+claude plugin marketplace add vzwingma/prisme
+claude plugin install prisme@vzwingma
+```
+
+- `.claude/settings.json` des projets : dans `extraKnownMarketplaces.vzwingma.source`, `"repo": "vzwingma/vzwingma"`
+  → `"repo": "vzwingma/prisme"` (et retirer `"ref": "main-ai"`) ;
+- cloud : dans [claude.ai/customize/plugins](https://claude.ai/customize/plugins), retirer la marketplace
+  `vzwingma/vzwingma` et ajouter `vzwingma/prisme`.
 
 ## Migrer depuis `vzw-agents` (renommé le 2026-12-17)
 
