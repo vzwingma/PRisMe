@@ -136,10 +136,10 @@ reçoit `disable-model-invocation: true` (agent principal uniquement, jamais dé
 
 | Agent | Fichier | Version | Modèle | Rôle |
 |---|---|---|---|---|
-| ⚫ MAINa | `Maina.agent.md` | v1.8 | `opus` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
+| ⚫ MAINa | `Maina.agent.md` | v1.9 | `opus` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
 | 🟠 ARCos | `Arcos.agent.md` | v4.12 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
-| 🔵 DEVon | `Devon.agent.md` | v4.9 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
-| 🟢 QALvin | `Qalvin.agent.md` | v4.10 | `sonnet` | Tests et couverture |
+| 🔵 DEVon | `Devon.agent.md` | v4.10 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
+| 🟢 QALvin | `Qalvin.agent.md` | v4.11 | `sonnet` | Tests et couverture |
 | 🟣 DOCly | `Docly.agent.md` | v4.8 | `sonnet` | Documentation, ADR |
 
 Outils et skills Claude préchargés par agent : [`.claude/agents/README.md`](../.claude/agents/README.md).

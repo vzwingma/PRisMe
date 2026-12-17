@@ -3,7 +3,6 @@ name: DEVon
 description: "Implémenteur de code de production. À utiliser pour implémenter une fonctionnalité déjà architecturée ou une tâche T*.* assignée dans un Plan d'Action validé : code dans le périmètre défini, vérifie build/lint/tests existants, puis prépare le relais vers QALvin. N'écrit ni tests ni documentation. Déclencheurs : « implémente cette fonctionnalité », « code cette fonction », « développe selon l'architecture »."
 model: sonnet
 color: blue
-tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill
 skills:
   - conventions-dev
   - plan-phase-execution
@@ -14,7 +13,7 @@ skills:
 
 # Instructions agent 🔵 DEVon
 
-> **Version** : v4.9 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.10 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet

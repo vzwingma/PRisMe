@@ -5,6 +5,12 @@
 
 ---
 
+## Outils MCP du projet — 2026-12-17
+
+- Aucun changement côté Copilot : `tools` des trois agents fixé dans `scripts/copilot-mapping.psd1`.
+
+---
+
 ## Renommage PRisMe — 2026-12-17
 
 - Le harnais s'appelle désormais **PRisMe** et le plugin `vzw-agents` devient `prisme` : préfixes `/prisme:…` et
@@ -100,6 +106,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v1.5 → v1.6** (plugin `vzw-agents`, 2026-12-14) : Lancement et délégation documentés en plugin (`claude --agent vzw-agents:MAINa`, `subagent_type` `vzw-agents:<Agent>`) ; skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:`.
 - **v1.6 → v1.7** (principes de codage, 2026-12-14) : Intake : critères d'acceptation vérifiables, hypothèses et interprétations explicitées (skill `principes-codage`).
 - **v1.7 → v1.8** (migration Copilot CLI, 2026-12-15) : `agents:` retiré, `disable-model-invocation: true` (agent principal uniquement), `skills: [plan-creation, gate-protocol]`, conventions `.github/instructions/roles/orchestrator.md`, délégation par l'outil `agent`.
+- **v1.8 → v1.9** (outils MCP du projet, 2026-12-17) : aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`).
 
 ---
 
@@ -154,6 +161,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.6 → v4.7** (principes de codage, 2026-12-14) : Skill `principes-codage` préchargé : minimum de code, diff chirurgical rattaché aux tâches, plan `étape → vérif`.
 - **v4.7 → v4.8** (2026-12-15) : Mode « dev senior paresseux » (inspiré de Ponytail) : périmètre + impacts avant d'écrire, plus petit changement complet par ordre de réutilisation, correctif à la cause racine après recherche des appelants, raccourcis commentés, garde-fous jamais sacrifiés ; livrable terminé par ce qui est écarté ou non vérifié et les risques.
 - **v4.8 → v4.9** (migration Copilot CLI, 2026-12-15) : `skills: [plan-phase-execution, principes-codage]` ; conventions `.github/instructions/roles/dev.md`.
+- **v4.9 → v4.10** (outils MCP du projet, 2026-12-17) : aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`).
 
 ---
 
@@ -180,6 +188,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.7 → v4.8** (plugin `vzw-agents`, 2026-12-14) : Skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:` (plugin).
 - **v4.8 → v4.9** (principes de codage, 2026-12-14) : Skill `principes-codage` préchargé : un test par critère d'acceptation, test qui reproduit le bug, pas de tests spéculatifs.
 - **v4.9 → v4.10** (migration Copilot CLI, 2026-12-15) : `skills: [plan-phase-execution, principes-codage]` ; seuil de couverture lu dans `.github/instructions/roles/qa.md` (ex-skill `conventions-qa`).
+- **v4.10 → v4.11** (outils MCP du projet, 2026-12-17) : aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`).
 
 ---
 

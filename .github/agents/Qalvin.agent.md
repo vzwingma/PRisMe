@@ -12,7 +12,7 @@ skills: [plan-phase-execution, principes-codage]
 
 # Instructions de l'agent 🟢 QALvin
 
-> **Version** : v4.10 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.11 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 📂 Spécificités projet
