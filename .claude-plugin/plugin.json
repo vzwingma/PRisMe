@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "prisme",
+  "displayName": "PRisMe — harnais multi-agents à gates humains",
+  "version": "0.9.0",
+  "description": "PRisMe (« PR is Me » : l'humain garde la main). Agents communs MAINa, ARCos, DEVon, QALvin et DOCly, skills d'orchestration (plans d'action, gates humains, ADR) et garde-fou PreToolUse.",
+  "author": {
+    "name": "vzwingma",
+    "url": "https://github.com/vzwingma"
+  },
+  "homepage": "https://github.com/vzwingma/prisme",
+  "repository": "https://github.com/vzwingma/prisme",
+  "license": "MIT",
+  "keywords": [
+    "prisme",
+    "agents",
+    "orchestration",
+    "multi-agents",
+    "workflow"
+  ],
+  "agents": [
+    "./.claude/agents/Maina.agent.md",
+    "./.claude/agents/Arcos.agent.md",
+    "./.claude/agents/Devon.agent.md",
+    "./.claude/agents/Qalvin.agent.md",
+    "./.claude/agents/Docly.agent.md"
+  ],
+  "skills": [
+    "./.claude/skills/adr-writing",
+    "./.claude/skills/arcos",
+    "./.claude/skills/devon",
+    "./.claude/skills/docly",
+    "./.claude/skills/gate-protocol",
+    "./.claude/skills/init-harness",
+    "./.claude/skills/maina",
+    "./.claude/skills/maina-help",
+    "./.claude/skills/parallel-guide",
+    "./.claude/skills/plan-creation",
+    "./.claude/skills/plan-phase-execution",
+    "./.claude/skills/principes-codage",
+    "./.claude/skills/qalvin",
+    "./.claude/skills/update-harness"
+  ],
+  "hooks": "./.claude/hooks/hooks.json"
+}
