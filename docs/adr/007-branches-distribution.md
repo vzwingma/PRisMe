@@ -5,7 +5,7 @@
 ---
 
 **Date :** 2026-12-17
-**Statut :** Proposée
+**Statut :** Acceptée pour `dist/claude` (Gate #1, 2026-12-17) ; Proposée pour le plugin Copilot `dist/copilot`
 **Décideurs :** 👤 Développeur humain
 **Amende :** [ADR 006](006-distribution-plugin.md) (racine du dépôt = racine du plugin ; pas de `version`)
 
@@ -22,8 +22,8 @@ main, et un numéro de version piloté par les releases.
 
 ## Décision
 
-**Nous avons décidé de** générer deux branches, `dist/claude` (plugin Claude) et `dist/copilot` (fichiers
-Copilot à copier), écrites uniquement par une GitHub Action déclenchée par une release `vX.Y.Z`, qui injecte
+**Nous avons décidé de** générer deux branches, `dist/claude` (plugin Claude) et `dist/copilot` (plugin
+GitHub Copilot CLI, servi par une marketplace distincte `.github/plugin/marketplace.json`), écrites uniquement par une GitHub Action déclenchée par une release `vX.Y.Z`, qui injecte
 `X.Y.Z` dans `plugin.json`. La marketplace reste sur `main-ai` et pointe vers
 `{ "source": "github", "repo": "vzwingma/prisme", "ref": "dist/claude" }`. Les branches `dist/*` sont
 protégées par un ruleset, contourné seulement par la deploy key de l'Action.

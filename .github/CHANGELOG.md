@@ -5,6 +5,15 @@
 
 ---
 
+## Branche de distribution et versions — 2026-12-17
+
+- Le plugin `prisme@vzwingma` est servi depuis la branche générée `dist/claude` (fichiers Copilot seuls), écrite
+  uniquement par l'Action `dist-branches` à chaque release `vX.Y.Z`, qui fixe `"version"` dans `plugin.json`.
+  Départ en `0.9.0`. Aucun changement pour les projets consommateurs ni pour le comportement des agents
+  (ADR 007, [`PLUGIN.md`](../PLUGIN.md)).
+
+---
+
 ## Outils MCP du projet — 2026-12-17
 
 - Aucun changement côté Copilot : `tools` des trois agents fixé dans `scripts/copilot-mapping.psd1`.

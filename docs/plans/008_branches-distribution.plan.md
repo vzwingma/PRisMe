@@ -1,6 +1,6 @@
 # Plan d'Action 008 — Branches de distribution `dist/claude` et `dist/copilot`, version par release
 
-**Statut :** 🟡 Proposé — attente Gate #1 · **Date :** 2026-12-17 · **ADR :** [007](../adr/007-branches-distribution.md) (Proposée)
+**Statut :** 🔵 Phase 1 (Claude) en revue · Phase 2 (Copilot) proposée — attente Gate #1 · **Date :** 2026-12-17 · **ADR :** [007](../adr/007-branches-distribution.md) (Proposée)
 
 ## Objectif
 
@@ -24,19 +24,38 @@ porter un numéro de version (départ `0.9.0`) piloté par les releases GitHub.
   `QUICK_START_CLAUDE.md`. Mêmes chemins qu'aujourd'hui : `hooks.json`, `guard.sh`, `/init-harness` inchangés.
   Exclus : `.github/`, `scripts/`, `tests/`, `docs/` hors modèles, `SKILL.copilot.md`, `CLAUDE.md` et
   `settings.json` propres au dépôt transverse.
-- **Contenu `dist/copilot`** : la liste de `scripts/package-github.ps1` (`.github/agents|skills|instructions|hooks`,
-  modèles, `QUICK_START_COPILOT.md`). Les listes de fichiers vivent à un seul endroit, partagé avec les scripts
-  `package-*.ps1`.
+- **Contenu** : déclaré dans `scripts/dist-items.psd1`, construit par `scripts/build-dist-branch.ps1`
+  (les scripts `package-*.ps1` gardent leurs propres listes, hors périmètre).
 - **Marketplace** : `marketplace.json` reste sur `main-ai` (branche par défaut, lue par claude.ai et par
   `claude plugin marketplace add vzwingma/prisme`). Seule la source de l'entrée change :
   `{ "source": "github", "repo": "vzwingma/prisme", "ref": "dist/claude" }`.
   **Projets consommateurs (Budget, Domotique) : aucun changement**, ils déclarent la marketplace, pas la branche.
 - **Déclencheurs** : release GitHub publiée (tag `vX.Y.Z`) → la version `X.Y.Z` est écrite dans `plugin.json`
-  de `dist/claude`, puis commit sur les deux branches ; `workflow_dispatch` pour une resynchro manuelle.
+  de chaque branche `dist/*`, puis commit (index séparé, `commit-tree` : le checkout n'est pas modifié) ; `workflow_dispatch` pour une resynchro manuelle.
   Un push sur `main-ai` ne publie rien : la release est l'acte de livraison.
 - **Protection** : ruleset GitHub sur `dist/*` (mise à jour, suppression et force-push interdits). Bypass :
   une **deploy key** en écriture dont la clé privée est un secret du dépôt, utilisée par l'Action. Le
   `GITHUB_TOKEN` ne peut pas contourner un ruleset sur un dépôt personnel.
+
+## Phase 2 — plugin GitHub Copilot CLI (proposée, à valider)
+
+Le 👤 veut un **plugin installable depuis une marketplace Copilot** (2026-12-17), pas une simple copie.
+Format vérifié dans la [référence des plugins Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference) :
+
+- **Marketplace Copilot séparée** : `.github/plugin/marketplace.json` sur `main-ai` (source
+  `scripts/copilot-assets/plugin/`, projetée par le sync). Copilot CLI la lit **avant**
+  `.claude-plugin/marketplace.json` ; Claude Code ne lit que `.claude-plugin/`. Même nom `vzwingma`, entrée
+  `prisme` → `{ "source": "github", "repo": "vzwingma/prisme", "ref": "dist/copilot" }`.
+  Installation : `copilot plugin marketplace add vzwingma/prisme` puis `copilot plugin install prisme@vzwingma`.
+- **`dist/copilot`** : plugin au format *legacy* (chemins configurables) : manifeste `.github/plugin/plugin.json`
+  (`agents: .github/agents`, `skills: .github/skills`, `hooks: .github/hooks/guard.json`, version injectée),
+  plus `.github/instructions/`, modèles et `QUICK_START_COPILOT.md`. Même workflow (`matrix.target: [claude, copilot]`).
+- **Points à vérifier avec Copilot CLI réel** (non exécutable ici) : `$COPILOT_HOOK_DIR` défini pour un hook de
+  plugin ; `/init-harness` Copilot doit trouver ses modèles dans le plugin (équivalent de `${CLAUDE_PLUGIN_ROOT}`
+  non documenté dans le contenu des skills) ; pas de préfixe de plugin sur les agents (« first-found wins » :
+  une copie locale dans un projet masque le plugin).
+- **Projets Copilot existants** : retirer leurs copies `.github/agents|skills|hooks` pour passer au plugin
+  (décision 👤, projet par projet).
 
 ## Critères d'acceptation
 
@@ -49,16 +68,19 @@ porter un numéro de version (départ `0.9.0`) piloté par les releases GitHub.
 
 | Tâche | Agent | Contenu | Statut |
 |---|---|---|---|
-| T1 | DEVon | Listes de distribution partagées + script de construction d'une branche (`scripts/`) | ⏳ |
-| T2 | DEVon | Workflow `.github/workflows/dist-branches.yml` (release + dispatch, deploy key) | ⏳ |
-| T3 | DEVon | `marketplace.json` : source `github` + `ref: dist/claude` | ⏳ |
-| T4 | QALvin | Tests du script de construction (contenu exact des deux branches, version injectée) | ⏳ |
-| T5 | 👤 | Créer la deploy key + secret, le ruleset `dist/*`, publier la release `v0.9.0` | ⏳ |
-| T6 | DOCly | `PLUGIN.md`, ADR 007 Acceptée, CHANGELOG, README, `QUICK_START_COPILOT.md` | ⏳ |
+| T1 | DEVon | `scripts/dist-items.psd1` + `scripts/build-dist-branch.ps1` | ✅ |
+| T2 | DEVon | Workflow `.github/workflows/dist-branches.yml` (release + dispatch, deploy key) | ✅ |
+| T3 | DEVon | `marketplace.json` : source `github` + `ref: dist/claude` | ✅ |
+| T4 | QALvin | `scripts/tests/dist.tests.ps1` (54 assertions) + étape dans `harness-check.yml` | ✅ |
+| T5 | DOCly | `PLUGIN.md` (releases, mise en place), `scripts/README.md`, CHANGELOG, ADR 007 | ✅ |
+| T6 | 👤 | Deploy key + secret `DIST_DEPLOY_KEY`, ruleset `dist/*`, release `v0.9.0` après fusion | ⏳ |
+| T7 | DEVon/QALvin/DOCly | Phase 2 : plugin Copilot (`dist/copilot`, marketplace `.github/plugin/`) | ⏳ Gate #1 phase 2 |
 
 ## Journal des gates
 
 | Gate | Décision | Date |
 |---|---|---|
 | #0 Choix solution | ✅ GO option A (branche générée) + branche Copilot (👤) | 2026-12-17 |
-| #1 Validation plan | ⏳ | — |
+| #1 Validation plan, partie Claude | ✅ GO (👤) | 2026-12-17 |
+| #1 Plan phase 2 (plugin Copilot) | ⏳ | — |
+| #2→#4 partie Claude | ⏳ revue de la PR (code, tests, doc regroupés) | — |

@@ -119,6 +119,16 @@ Exclus (propres à ce dépôt) : `.claude/CLAUDE.md`, `settings.json`, `plans/`,
 Inclus : `.github/agents/`, `skills/`, `instructions/roles/`, `hooks/`, `copilot-instructions.template.md`,
 `CHANGELOG.md`, `PLANS.md`, `README.md` · mêmes templates `docs/` · `QUICK_START_COPILOT.md`.
 
+### `build-dist-branch.ps1` → contenu d'une branche de distribution (AP 008)
+
+```bash
+pwsh scripts/build-dist-branch.ps1 -Target claude -Version 0.9.0 -OutDir /tmp/dist-claude
+```
+
+Copie les éléments de `dist-items.psd1` (cible `claude` → branche `dist/claude`) en gardant leurs chemins, et
+écrit la version dans `.claude-plugin/plugin.json`. Dossier de sortie absent ou vide (jamais d'écrasement).
+Lancé par `.github/workflows/dist-branches.yml` à chaque release ; procédure : [`PLUGIN.md`](../PLUGIN.md).
+
 Côté Claude, dépendance optionnelle : plugin / skills `caveman` (mode de communication). Côté Copilot : mode
 « concis » neutre, sans `caveman`.
 
@@ -162,6 +172,16 @@ pwsh -NoProfile -File scripts/tests/sync.tests.ps1
 ```
 
 Résultat AP 006 : 31/31 sous PowerShell 5.1 et PowerShell 7.
+
+### `scripts/tests/dist.tests.ps1`
+
+Tests de `build-dist-branch.ps1` : contenu exact de `dist/claude` (ni `.github/`, ni `scripts/`, ni `tests/`),
+chemins du manifeste présents, version injectée, erreurs (version, cible, dossier non vide), source de la
+marketplace. Exit code = nombre d'échecs.
+
+```bash
+pwsh -NoProfile -File scripts/tests/dist.tests.ps1
+```
 
 ### `scripts/tests/compatibility.tests.ps1`
 

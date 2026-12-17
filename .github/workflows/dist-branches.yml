@@ -1,0 +1,88 @@
+# Branches de distribution générées (AP 008, ADR 007).
+# Hand-maintained: .github/workflows/ is outside the scope of scripts/sync-claude-to-github.ps1.
+#
+# Une release vX.Y.Z publiée sur main-ai reconstruit dist/claude (plugin Claude) avec "version": "X.Y.Z".
+# Les branches dist/* sont protégées par un ruleset : seule la deploy key DIST_DEPLOY_KEY peut y pousser
+# (procédure : PLUGIN.md, section « Releases et branches de distribution »).
+name: dist-branches
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version SemVer sans « v » (ex. 0.9.0)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dist-branches
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target: [claude]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2 (pinned by commit)
+        with:
+          fetch-depth: 0
+
+      - name: Version
+        id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+          INPUT: ${{ github.event.inputs.version }}
+        run: |
+          v="${INPUT:-${TAG#v}}"
+          if ! [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Version invalide : '$v' (tag attendu : vX.Y.Z)"; exit 1
+          fi
+          echo "value=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Build dist/${{ matrix.target }}
+        shell: pwsh
+        run: ./scripts/build-dist-branch.ps1 -Target ${{ matrix.target }} -Version ${{ steps.version.outputs.value }} -OutDir "$env:RUNNER_TEMP/dist"
+
+      - name: Commit and push dist/${{ matrix.target }} (deploy key)
+        env:
+          DEPLOY_KEY: ${{ secrets.DIST_DEPLOY_KEY }}
+          BRANCH: dist/${{ matrix.target }}
+          VERSION: ${{ steps.version.outputs.value }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "$DEPLOY_KEY" ]; then echo "::error::Secret DIST_DEPLOY_KEY absent (voir PLUGIN.md)"; exit 1; fi
+          key="$RUNNER_TEMP/deploy_key"; hosts="$RUNNER_TEMP/known_hosts"
+          ( umask 077; printf '%s\n' "$DEPLOY_KEY" > "$key" )
+          # GitHub host keys from the HTTPS meta API (no trust-on-first-use).
+          curl -fsSL https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com " + .' > "$hosts"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o UserKnownHostsFile=$hosts -o StrictHostKeyChecking=yes"
+          remote="git@github.com:${GITHUB_REPOSITORY}.git"
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Tree built from the generated folder with a separate index: nothing in the checkout is modified.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/dist.index"
+          git --work-tree="$RUNNER_TEMP/dist" add -A
+          tree=$(git write-tree)
+          unset GIT_INDEX_FILE
+
+          msg="release: ${BRANCH} v${VERSION} (source ${SOURCE_SHA})"
+          if git fetch --quiet "$remote" "refs/heads/${BRANCH}" 2>/dev/null; then
+            parent=$(git rev-parse FETCH_HEAD)
+            if [ "$(git rev-parse "${parent}^{tree}")" = "$tree" ]; then
+              echo "${BRANCH} déjà à jour"; exit 0
+            fi
+            commit=$(git commit-tree "$tree" -p "$parent" -m "$msg")
+          else
+            commit=$(git commit-tree "$tree" -m "$msg")
+          fi
+          git push "$remote" "${commit}:refs/heads/${BRANCH}"
+          echo "::notice::${BRANCH} -> ${commit} (v${VERSION})"
