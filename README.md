@@ -1,6 +1,8 @@
 # 🌈 PRisMe — harnais multi-agents à gates humains
 
-> Une équipe d'agents IA commune à tous mes projets de développement, où **l'humain garde la main**.
+> Une équipe d'agents IA, où **l'humain garde la main**.
+
+<img width="1672" height="533" alt="image" src="https://github.com/user-attachments/assets/9149a63a-27cd-4a02-a767-d581475b0b4e" />
 
 ---
 
