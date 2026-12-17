@@ -4,6 +4,19 @@ Bienvenue ! Ce dépôt contient les **templates et agents réutilisables** pour 
 
 ---
 
+## 🔌 Recommandé : installer le plugin `prisme`
+
+Agents, skills génériques et garde-fou sans copie de fichiers (GitHub Copilot CLI) :
+
+```bash
+copilot plugin marketplace add vzwingma/prisme
+copilot plugin install prisme@vzwingma
+```
+
+Puis lancer `/init-harness` dans le projet (modèles lus dans le dossier du plugin). Détails : `PLUGIN.md` du dépôt
+[vzwingma/prisme](https://github.com/vzwingma/prisme). La copie manuelle ci-dessous reste possible.
+
+---
 
 ## ⚡ TL;DR — 3 Étapes Rapides
 

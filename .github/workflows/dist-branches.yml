@@ -1,7 +1,8 @@
 # Branches de distribution générées (AP 008, ADR 007).
 # Hand-maintained: .github/workflows/ is outside the scope of scripts/sync-claude-to-github.ps1.
 #
-# Une release vX.Y.Z publiée sur main-ai reconstruit dist/claude (plugin Claude) avec "version": "X.Y.Z".
+# Une release vX.Y.Z publiée sur main-ai reconstruit dist/claude (plugin Claude Code) et dist/copilot
+# (plugin GitHub Copilot CLI) avec "version": "X.Y.Z".
 # Les branches dist/* sont protégées par un ruleset : seule la deploy key DIST_DEPLOY_KEY peut y pousser
 # (procédure : PLUGIN.md, section « Releases et branches de distribution »).
 name: dist-branches
@@ -27,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        target: [claude]
+        target: [claude, copilot]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683   # v4.2.2 (pinned by commit)
         with:

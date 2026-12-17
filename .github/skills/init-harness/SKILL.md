@@ -7,10 +7,13 @@ description: "Initialise le harnais multi-agents dans un projet (nouveau ou exis
 
 Consignes de l'utilisateur (optionnel) : $ARGUMENTS
 
-> **Source des modèles** (`<src>` ci-dessous) : racine du projet après copie du dépôt transverse
-> (`QUICK_START_COPILOT.md`, étape 1), ou chemin d'une copie locale du dépôt transverse fourni par 👤.
-> Agents (`.github/agents/`), skills (`.github/skills/`) et garde-fou (`.github/hooks/`) sont copiés tels quels :
-> ce skill ne les modifie pas.
+> **Source des modèles** (`<src>` ci-dessous) :
+> - **plugin `prisme@vzwingma`** (recommandé) : dossier d'installation du plugin,
+>   `~/.copilot/installed-plugins/vzwingma/prisme/` (Windows : `%USERPROFILE%\.copilot\installed-plugins\vzwingma\prisme\`).
+>   Agents, skills et garde-fou viennent du plugin : ne **pas** les copier dans le projet ;
+> - **copie du dépôt transverse** : racine du projet (`QUICK_START_COPILOT.md`, étape 1), ou chemin d'une copie
+>   locale fourni par 👤. Agents (`.github/agents/`), skills (`.github/skills/`) et garde-fou (`.github/hooks/`)
+>   sont copiés tels quels : ce skill ne les modifie pas.
 >
 > Modèles requis dans `<src>` : `.github/PLANS.md`, `.github/copilot-instructions.template.md`,
 > `.github/instructions/roles/{orchestrator,architect,dev,qa,doc}.template.md`, `docs/ARCHITECTURE.copilot.template.md`,

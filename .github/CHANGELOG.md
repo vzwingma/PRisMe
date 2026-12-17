@@ -5,6 +5,14 @@
 
 ---
 
+## Plugin GitHub Copilot CLI — 2026-12-17
+
+- Le harnais est aussi un plugin **GitHub Copilot CLI** `prisme@vzwingma` : marketplace
+  `.github/plugin/marketplace.json`, plugin servi depuis la branche générée `dist/copilot` (même release que
+  `dist/claude`). `/init-harness` accepte le dossier d'installation du plugin comme source des modèles.
+
+---
+
 ## Branche de distribution et versions — 2026-12-17
 
 - Le plugin `prisme@vzwingma` est servi depuis la branche générée `dist/claude` (fichiers Copilot seuls), écrite
