@@ -269,6 +269,7 @@ bloquent si ce contrôle échoue, refusent l'écrasement et publient via `.parti
 |---|---|---|
 | v5.0 | 2026-10-12 | Claude-first (ADR 003) : `.claude/` source, Copilot généré, OpenCode retiré ; agents à frontmatter natif ; conventions par rôle en skills préchargés ; commandes `/init-harness`, `/update-harness` ; garde-fous déterministes (`settings.json` + hook `guard.sh`, frontières de rôle) ; gates outillés (`gate-protocol`, handoff) ; contrôles automatiques (`check-harness`, CI) |
 | AP 010 | 2026-12-18 | 8 agents : 🟡 UXia, 🔴 VIGIe, 🟤 MÉTis (revues sur critère, lecture seule, ADR 009) ; correctif « test d'abord » ; skills `format-externe`, `versions-et-nouveautes`, `ergonomie`, `performance` ; MAINa `sonnet`, DOCly `haiku` |
+| AP 011 | 2026-12-18 | Guides optionnels `contrats-api` (API fournie) et `evolution-donnees` (migrations) ; ARCos v4.15, DEVon v4.13, QALvin v4.14, VIGIe v1.1 |
 | AP 006 | 2026-10-15 | Projection documentée et vérifiée pour GitHub Copilot CLI uniquement ; limites de guards, exclusions, rôles, skills, modèles et gates explicitées ; versions d'agents inchangées |
 | v4.0 | 2026-06-29 | Modèle miroir : `.github/` source → `.claude/` généré (sync) ; ADR 002 ; ARCos recentré (MAINa crée le plan) |
 | v3.2 | 2026-06-25 | Ajout MAINa (maître-orchestrateur) ; rationalisation agents ; skills `maina-help`, `compact-context` |

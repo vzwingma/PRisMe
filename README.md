@@ -54,7 +54,7 @@ alors leur revue n'est jamais sautée (ADR 009).
   `/prisme:update-harness` ;
 - les procédures préchargées par les agents : `plan-creation`, `plan-phase-execution`, `gate-protocol`,
   `parallel-guide`, `adr-writing`, `principes-codage`, `format-externe`, `versions-et-nouveautes` ;
-- les guides optionnels `ergonomie` et `performance` (règles mesurables) ;
+- les guides optionnels `ergonomie`, `performance`, `contrats-api` et `evolution-donnees` (règles mesurables) ;
 - les usages d'outils d'analyse **optionnels**, invoqués si l'outil est présent : `graphify-usage` (knowledge
   graph Graphify), `archify-usage` (analyse d'architecture et diagrammes Archify) ;
 - le garde-fou `PreToolUse` (commandes destructives, chemins exclus, frontières de rôle).

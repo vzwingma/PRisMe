@@ -84,6 +84,7 @@ Chaque agent lit son fichier `.github/instructions/<rôle>.instructions.md` (`or
 | `format-externe` | procédure (ARCos, DEVon, QALvin, VIGIe) | Format tiers capturé avant de coder, tests depuis la capture, bornes |
 | `versions-et-nouveautes` | procédure (DEVon, QALvin, DOCly, MAINa) | SemVer, CHANGELOG, journal des nouveautés optionnel, contrôle au Gate #4 |
 | `ergonomie`, `performance` | guides optionnels (UXia, ARCos, DEVon, QALvin) | Règles mesurables d'interface et de performance (ADR 009) |
+| `contrats-api`, `evolution-donnees` | guides optionnels (ARCos, DEVon, QALvin, VIGIe) | API fournie (erreurs, pagination, versions, idempotence) ; migrations (deux temps, aller-retour, aucune perte sans 👤) |
 
 ### Commandes
 
