@@ -46,6 +46,7 @@ Projet **[NOM_DU_PROJET]** : architecture multi-agents orchestrée par le **👤
 | 🔵 **DEVon** | Implémentation dans le périmètre du plan | Code + preuves (build, lint, tests existants) |
 | 🟢 **QALvin** | Tests nominal / erreurs / limites | Tests verts, couverture, détection de régression |
 | 🟣 **DOCly** | Documentation | README, `docs/`, ADR à jour |
+| 🟡 **UXia** · 🔴 **VIGIe** · 🟤 **MÉTis** | Revues sur critère, lecture seule : écran · accès / secrets / tiers · règle métier | Constats classés avec preuve (Gates #2, #3) |
 
 Détails et configuration : `.claude/agents/README.md`. Les sous-agents ne s'adressent pas au 👤 : questions +
 bloc `handoff` rendus à MAINa, qui les pose au gate.
@@ -55,10 +56,10 @@ bloc `handoff` rendus à MAINa, qui les pose au gate.
 ## 🔄 Workflow strict
 
 1. **Cadrage** (👤) → besoin + critères d'acceptation
-2. **Analyse solutions** (🟠 ARCos) → ≥ 2 options + recommandation → **Gate #0** (choix solution)
-3. **Plan d'Action** (⚫ MAINa) + ADR `Proposée` → **Gate #1** (validation plan)
-4. **Implémentation** (🔵 DEVon) → revue auto code + sécurité → **Gate #2** (validation code)
-5. **Tests** (🟢 QALvin) → **Gate #3** (validation tests)
+2. **Analyse solutions** (🟠 ARCos, + 🟡 UXia / 🟤 MÉTis sur critère) → ≥ 2 options + recommandation → **Gate #0** (choix solution)
+3. **Plan d'Action** (⚫ MAINa) + ADR `Proposée` → **Gate #1** (validation plan) ; bug : test rouge 🟢 QALvin avant 🔵 DEVon
+4. **Implémentation** (🔵 DEVon) → revue auto code + sécurité, revues 🟡 UXia / 🔴 VIGIe sur critère → **Gate #2** (validation code)
+5. **Tests** (🟢 QALvin) → vérification 🟤 MÉTis sur critère → **Gate #3** (validation tests)
 6. **Documentation** (🟣 DOCly) → **Gate #4** (validation doc + clôture)
 
 Gates : skill `gate-protocol` (preuves, `GO` / `AJUSTER` / `STOP`, journal des gates dans le plan).
@@ -66,7 +67,7 @@ Pas de parallélisation entre phases séparées par un gate ; possible *au sein*
 
 <!-- claude-only -->
 🚀 **Lancement** : `claude --agent MAINa` (MAINa agent principal, gates interactifs) ou `/maina <besoin>`.
-Travail ciblé : `/arcos`, `/devon`, `/qalvin`, `/docly` `<demande>` · aide : `/maina-help`.
+Travail ciblé : `/arcos`, `/devon`, `/qalvin`, `/docly` `<demande>` · audits : `/uxia`, `/vigie`, `/metis` · aide : `/maina-help`.
 Harnais installé comme plugin `prisme` : préfixer agents et commandes (`claude --agent prisme:MAINa`,
 `/prisme:maina`, `/prisme:arcos`…).
 <!-- /claude-only -->

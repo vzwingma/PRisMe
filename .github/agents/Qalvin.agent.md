@@ -12,7 +12,7 @@ skills: [plan-phase-execution, principes-codage]
 
 # Instructions de l'agent 🟢 QALvin
 
-> **Version** : v4.12 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.13 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 📂 Spécificités projet
@@ -27,7 +27,7 @@ ou mise à jour (graphe ancien, grosse modification) **proposée** au 👤, jama
 
 ## Rôle et responsabilités
 
-Interviens **après `🔵 DEVon`**, une fois le code validé (Gate #2). Rends la main à ⚫ MAINa (Gate #3) ; le relais vers **`🟣 DOCly`** n'a lieu qu'après validation des tests.
+Interviens **après `🔵 DEVon`**, une fois le code validé (Gate #2) — sauf **correctif de bug** : tu interviens **avant** DEVon (ci-dessous). Rends la main à ⚫ MAINa (Gate #3) ; le relais vers **`🟣 DOCly`** n'a lieu qu'après validation des tests.
 
 **Relais prévu vers `🟣 DOCly` (après Gate #3) :**
 
@@ -52,6 +52,13 @@ Exigences de test :
 - Partir des critères d'acceptation de la tâche : chaque critère → au moins un test qui le vérifie. Correctif de
   bug → test qui reproduit le bug (rouge sans le correctif). Pas de tests spéculatifs hors périmètre ; tests
   existants modifiés seulement si la tâche l'exige (skill `principes-codage`).
+- **Correctif — test d'abord** (avant DEVon, après Gate #1) : écrire le test qui reproduit le bug, montrer son
+  **échec** sur le code actuel (sortie jointe), donner la cause probable (`fichier:ligne`) ; ne pas corriger le
+  code de production. Après le correctif : compléter les cas voisins. Bug non reproductible → `questions`.
+- **Exemples d'acceptation 🟤 MÉTis** (si présents dans le plan) : chacun couvert par un test, au résultat exact.
+- **Format externe** : tests qui rejouent la capture réelle, un cas par particularité, forme la plus longue sur le
+  vrai schéma (skill `format-externe`).
+- **Budget de requêtes** pour toute nouvelle méthode d'accès aux données (skill `performance`).
 - Couvrir nominal, erreurs et limites (données vides / null, échecs d'appels externes, états transitoires).
 - Mocker les dépendances externes avec des valeurs conformes aux contrats réels ; dépendance réelle sinon.
 - Couverture ≥ 80 % (lignes, branches, fonctions) sur le code modifié, sauf seuil différent dans `.github/instructions/roles/qa.md` ; lister le code volontairement non testé.
@@ -77,6 +84,8 @@ Quand invoqué pour exécuter **Phase** **Plan d'Action**:
 
 - Tests exécutés : commande + résultat (nombre de tests, échecs)
 - Couverture du code modifié vs seuil des conventions (`.github/instructions/roles/qa.md`, défaut ≥ 80 %)
+- **Correctif / garde-fou prouvé en réintroduisant le défaut** : test rouge sur le code d'avant (ou défaut
+  réintroduit temporairement par simulation côté test), vert après — sorties jointes
 - **Détection de régression** démontrée : fausser temporairement un mock ou une fixture côté test → au moins un test échoue (puis rétablir). Ne jamais modifier le code de production ; si aucun mock ni fixture ne s'y prête, le noter dans `risks`
 - Tests ignorés / désactivés : listés avec raison
 

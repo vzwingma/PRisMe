@@ -1,6 +1,6 @@
 ---
 name: gate-protocol
-description: "Protocole des gates humains #0→#4 du workflow strict : livrable et preuves exigés par gate, revue automatique avant Gate #2, question GO / AJUSTER / STOP, consignation dans le journal des gates, cycle de vie de l'ADR. Préchargé par ⚫ MAINa."
+description: "Protocole des gates humains #0→#4 du workflow strict : livrable et preuves exigés par gate (rapports des revues UXia / VIGIe / MÉTis, test rouge puis vert d'un correctif), revue automatique avant Gate #2, question GO / AJUSTER / STOP, consignation dans le journal des gates, cycle de vie de l'ADR. Préchargé par ⚫ MAINa."
 user-invocable: false
 ---
 
@@ -39,11 +39,14 @@ user-invocable: false
 
 | Gate | Livrable | Preuves exigées avant de solliciter le 👤 |
 |---|---|---|
-| **#0** — choix solution | Analyse 🟠 ARCos | ≥ 2 options comparées (avantages / inconvénients / risques / effort), recommandation motivée |
+| **#0** — choix solution | Analyse 🟠 ARCos (+ 🟡 UXia, 🟤 MÉTis si critère) | ≥ 2 options comparées (avantages / inconvénients / risques / effort), recommandation motivée ; parcours UXia et exemples chiffrés MÉTis si consultées |
 | **#1** — validation plan | Plan d'Action + ADR (si décision majeure) | Chemins créés : plan, `<NO>_reports/`, index mis à jour ; ADR en statut `Proposée` |
-| **#2** — validation code | Code 🔵 DEVon | Handoff : fichiers modifiés, build + lint + tests existants **verts** (commandes + résultats) ; `git diff --stat` de la phase ; **revue automatique** (ci-dessous) |
-| **#3** — validation tests | Tests 🟢 QALvin | Tests créés/modifiés, résultats, couverture vs seuil (`conventions-qa`<!-- copilot-only , défaut ≥ 80 % -->), preuve de détection de régression |
-| **#4** — clôture | Docs 🟣 DOCly | Fichiers de doc modifiés, liens vérifiés, ADR `Acceptée`, statut du plan et index à jour ; plan autosuffisant (ci-dessous) |
+| **#2** — validation code | Code 🔵 DEVon | Handoff : fichiers modifiés, build + lint + tests existants **verts** (commandes + résultats) ; `git diff --stat` de la phase ; **revue automatique** (ci-dessous) ; rapports 🟡 UXia / 🔴 VIGIe si critère, 0 bloquant ouvert ; correctif : test **rouge puis vert** (sorties) |
+| **#3** — validation tests | Tests 🟢 QALvin | Tests créés/modifiés, résultats, couverture vs seuil (`conventions-qa`<!-- copilot-only , défaut ≥ 80 % -->), preuve de détection de régression ; rapport 🟤 MÉTis si critère (exemples couverts, 0 bloquant) |
+| **#4** — clôture | Docs 🟣 DOCly | Fichiers de doc modifiés, liens vérifiés, ADR `Acceptée`, statut du plan et index à jour ; plan autosuffisant (ci-dessous) ; livraison `feat` / `fix` : version + CHANGELOG (+ journal si activé) cohérents, texte des entrées utilisateurs validé par 👤 (skill `versions-et-nouveautes`) |
+
+**Prouver en réintroduisant le défaut** : un correctif ou un garde-fou (test, contrôle, hook) n'est prouvé que si
+le réintroduire fait échouer la vérification (puis le code est restauré). Preuve absente → `AJUSTER`.
 
 ---
 

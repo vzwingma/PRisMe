@@ -61,3 +61,15 @@ export const MonComposant = ({ prop1 }: MonComposantProps): JSX.Element => { ...
 - **Architecture** : skill `archify-usage` — après implémentation, relancer l'analyse (`--language [LANGAGE_ARCHIFY]
   --config [CONFIG_ARCHIFY]`) → zéro nouvelle violation `architecture/boundary` ni cycle ; `counts` avant/après
   dans le `handoff`. Jamais masquer une violation dans la config.
+
+## Performance
+
+> Complète le skill `performance` (règles communes). Section à garder même courte.
+
+- Volumes de référence : [VOLUMES, ex. lignes par utilisateur et par an]
+- Couche d'accès aux données et outil de comptage des requêtes : [COUCHE, OUTIL]
+- Seuils (pagination, délai d'appel externe) : [SEUILS]
+
+## Ergonomie (projet avec interface)
+
+- Composants et jetons à utiliser : [COMPOSANTS, JETONS] — règles communes : skill `ergonomie` ; détail et écarts connus : `conventions-ux`

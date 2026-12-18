@@ -26,6 +26,7 @@ Cet index liste uniquement les plans et leur **statut global**.
 
 | # | Nom | Statut | Date |
 |---|-----|--------|------|
+| 010 | [Intégrer les évolutions du fork : agents de revue UXia, VIGIe, MÉTis et « test d'abord »](archive/010_integration-fork-agents-revue.plan.md) | ✅ Complété | 2026-12-18 |
 | 009 | [Outils d'analyse Graphify et Archify dans les agents](archive/009_outils-analyse-archify-graphify.plan.md) | ✅ Complété | 2026-12-18 |
 | 007 | [Distribution du harnais en plugin Claude Code](archive/007_plugin-claude.plan.md) | ✅ Complété | 2026-12-14 |
 | 006 | [Compatibilité Copilot du harnais Claude-first](archive/006_compatibilite-copilot.plan.md) | ✅ Complété — cible GitHub Copilot CLI seule | 2026-10-15 |

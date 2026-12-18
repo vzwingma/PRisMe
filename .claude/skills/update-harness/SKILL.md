@@ -26,10 +26,10 @@ et des conventions par rôle pour refléter l'état réel du projet.
 
 - `.claude/CLAUDE.md` : sections présentes, infos obsolètes, sections « à compléter ».
 <!-- claude-only -->
-- Conventions par rôle : `.claude/skills/conventions-{orchestrator,architect,dev,qa,doc}/SKILL.md`.
+- Conventions par rôle : `.claude/skills/conventions-{orchestrator,architect,dev,qa,doc,ux,securite,metier}/SKILL.md`.
 <!-- /claude-only -->
 <!-- copilot-only
-- Conventions par rôle : `.github/instructions/roles/{orchestrator,architect,dev,qa,doc}.md` (créer depuis
+- Conventions par rôle : `.github/instructions/roles/{orchestrator,architect,dev,qa,doc,ux,securite,metier}.md` (créer depuis
   `roles/<rôle>.template.md` si absent). Ancien format `.github/instructions/<rôle>.instructions.md` (chargé dans
   toutes les sessions) → proposer la migration vers `roles/<rôle>.md`.
 

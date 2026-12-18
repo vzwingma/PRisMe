@@ -11,6 +11,8 @@
     ModelMap = @{
         opus   = 'claude-opus-5.5'
         sonnet = 'claude-sonnet-5.5'
+        # AP 010 (DOCly): Claude Haiku 5.5 (user choice, Gate #2 2026-12-18).
+        haiku  = 'claude-haiku-5.5'
     }
 
     # Claude tool -> Copilot CLI tool alias (AP 006, ARCos projection strategy #1).

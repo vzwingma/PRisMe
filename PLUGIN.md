@@ -14,7 +14,7 @@ la dernière release ; voir [Releases](#releases-et-branches-de-distribution)) :
 
 Le plugin apporte, sans rien copier dans les projets :
 
-- les 5 agents communs : `prisme:MAINa`, `prisme:ARCos`, `prisme:DEVon`, `prisme:QALvin`, `prisme:DOCly` ;
+- les 8 agents communs : `prisme:MAINa`, `prisme:ARCos`, `prisme:DEVon`, `prisme:QALvin`, `prisme:DOCly`, `prisme:UXia`, `prisme:VIGIe`, `prisme:METis` ;
 - les skills génériques (toutes sauf `conventions-*`) : `/prisme:maina`, `/prisme:arcos`, `/prisme:devon`, `/prisme:qalvin`, `/prisme:docly`,
   `/prisme:maina-help`, `/prisme:init-harness`, `/prisme:update-harness`, plus les procédures préchargées
   (`plan-creation`, `plan-phase-execution`, `gate-protocol`, `parallel-guide`, `adr-writing`,

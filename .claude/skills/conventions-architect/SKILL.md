@@ -52,3 +52,11 @@ découpage **candidat** (tâches logiques + dépendances + effort) comme entrée
 - **Architecture** : skill `archify-usage` — `module-graph.json` et violations de la dernière analyse sous `.archify/` ;
   chaque option annonce son effet sur les règles de couches. Couches et règles : `[CONFIG_ARCHIFY]`
   ([RÉSUMÉ_RÈGLES_COUCHES, ex. métier ↛ adaptateurs]) ; les modifier = décision 👤 (+ ADR).
+
+## Performance
+
+> Complète le skill `performance` (règles communes). Section à garder même courte.
+
+- Volumes de référence : [VOLUMES, ex. lignes par utilisateur et par an]
+- Couche d'accès aux données et outil de comptage des requêtes : [COUCHE, OUTIL]
+- Seuils (pagination, délai d'appel externe) : [SEUILS]

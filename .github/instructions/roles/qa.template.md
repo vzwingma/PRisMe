@@ -59,3 +59,11 @@ test('affiche le libellé', () => { render(<MonComposant />); expect(screen.getB
   à couvrir en non-régression.
 - **Architecture** : skill `archify-usage` — non-régression structurelle (avant/après, même config) ;
   `complexity/function` sur une méthode modifiée = cible prioritaire de tests.
+
+## Performance
+
+> Complète le skill `performance` (règles communes). Section à garder même courte.
+
+- Volumes de référence : [VOLUMES, ex. lignes par utilisateur et par an]
+- Couche d'accès aux données et outil de comptage des requêtes : [COUCHE, OUTIL]
+- Seuils (pagination, délai d'appel externe) : [SEUILS]
