@@ -73,7 +73,7 @@ Outcomes mesurables :
 - **Acceptation :** synchro + `check-harness` verts ; aucun `.github/` édité à la main.
 
 ### Phase 2 — Tests — 🔍 En revue (Gate #3)
-**Preuves :** `.github/skills/{contrats-api,evolution-donnees}/SKILL.md` projetés à l'identique ; compatibility 80/80, sync 39/39, dist 89/89, guard 67/67 ; CI PR #16 verte (Check, GitGuardian). Scénario S1 Copilot (`eval-copilot-scenarios.ps1`) attend les 2 skills : à lancer sur un poste authentifié.
+**Preuves :** `.github/skills/{contrats-api,evolution-donnees}/SKILL.md` projetés (renvois `conventions-<rôle>` → `.github/instructions/roles/*.md`, comme `performance`) ; compatibility 80/80, sync 39/39, dist 89/89, guard 67/67 ; CI PR #16 verte (Check, GitGuardian). Scénario S1 Copilot (`eval-copilot-scenarios.ps1`) attend les 2 skills : à lancer sur un poste authentifié.
 #### T2.1 - Vérifier la projection et la cohérence
 - **Agent :** 🟢 QALvin · **Commandes :** `scripts/tests/*.tests.ps1`, `scripts/tests/guard.tests.sh`, `check-harness.ps1`
 - **Couvrir :** les 2 skills projetés dans `.github/skills/` ; tests existants verts.
