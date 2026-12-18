@@ -5,6 +5,15 @@
 
 ---
 
+## Archivage des plans complétés — 2026-12-18
+
+- ⚫ MAINa v1.10 : au `GO` du Gate #4, le plan devient seule trace de l'initiative. Bilan utile des rapports repris
+  dans le plan (section « 🧾 Bilan »), liens vers les rapports passés en permalien git, plan déplacé dans
+  `docs/plans/archive/`, dossier `<NO>_reports/` retiré par `git rm` (seule exception à « jamais supprimer »,
+  confirmée par 👤). Procédure : skill `gate-protocol` § « Archivage à la clôture » ; `PLANS.md` aligné.
+
+---
+
 ## Plugin GitHub Copilot CLI — 2026-12-17
 
 - Le harnais est aussi un plugin **GitHub Copilot CLI** `prisme@vzwingma` : marketplace
@@ -124,6 +133,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v1.6 → v1.7** (principes de codage, 2026-12-14) : Intake : critères d'acceptation vérifiables, hypothèses et interprétations explicitées (skill `principes-codage`).
 - **v1.7 → v1.8** (migration Copilot CLI, 2026-12-15) : `agents:` retiré, `disable-model-invocation: true` (agent principal uniquement), `skills: [plan-creation, gate-protocol]`, conventions `.github/instructions/roles/orchestrator.md`, délégation par l'outil `agent`.
 - **v1.8 → v1.9** (outils MCP du projet, 2026-12-17) : aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`).
+- **v1.9 → v1.10** (archivage des plans, 2026-12-18) : au `GO` du Gate #4, archivage du plan (bilan repris, liens en permalien git, `git mv` vers `archive/`) et retrait de ses rapports par `git rm` (skill `gate-protocol`).
 
 ---
 

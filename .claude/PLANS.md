@@ -13,7 +13,7 @@ Un **Plan d'Action (AP)** est un document persisté qui :
   (🟠 ARCos, 🔵 DEVon, 🟢 QALvin, 🟣 DOCly) ;
 - définit **critères de réussite** et **dépendances** ;
 - trace chaque **gate humain** dans un journal ;
-- s'accompagne d'un **rapport par phase** (preuves d'exécution).
+- s'accompagne d'un **rapport par phase** (preuves d'exécution), retiré à l'archivage du plan.
 
 Obligatoire pour toute initiative menant à une modification de code (règle MAINa, `CLAUDE.md`).
 
@@ -25,9 +25,9 @@ Obligatoire pour toute initiative menant à une modification de code (règle MAI
 docs/plans/
 ├── README.md                    # Index : plans + statut global uniquement
 ├── <NO>_<slug>.plan.md          # Plan d'Action
-├── <NO>_reports/
+├── <NO>_reports/                # Plan en cours uniquement (retiré à l'archivage)
 │   └── PHASE_N_COMPLETION_REPORT.md
-└── archive/                     # Plans historiques
+└── archive/                     # Plans complétés, sans rapports
 ```
 
 - `<NO>` : numéro séquentiel sur 3 chiffres (dernier plan + 1)
@@ -87,6 +87,12 @@ Critères de réussite : [...]
 Questions ou blocages : section « ❓ Questions pour 👤 ».
 ```
 
+### Archivage
+
+Au `GO` du Gate #4, le plan devient **seule trace** : bilan repris dans le plan, liens vers les rapports passés en
+permalien git, plan déplacé dans `docs/plans/archive/`, dossier `<NO>_reports/` retiré (`git rm`, exception
+autorisée par ce `GO`). Procédure : skill `gate-protocol` § « Archivage à la clôture ».
+
 ### Index des plans
 
 `docs/plans/README.md` liste **uniquement** les plans et leur statut global. Toute création de plan ou
@@ -115,8 +121,8 @@ changement de statut global le met à jour **dans le même changement**.
 <!-- claude-only -->
 ## 📚 Exemples réels
 
-- **AP 004** — Analyse critique & remédiation infra agents : [`docs/plans/004_analyse-critique-infra-agents.plan.md`](../docs/plans/004_analyse-critique-infra-agents.plan.md) (✅ Complété)
-- **AP 005** — Refonte « Claude-first » : [`docs/plans/005_claude-first.plan.md`](../docs/plans/005_claude-first.plan.md) + [`docs/plans/005_reports/`](../docs/plans/005_reports/) (journal des gates, rapports avec preuves)
+- **AP 004** — Analyse critique & remédiation infra agents : [`docs/plans/archive/004_analyse-critique-infra-agents.plan.md`](../docs/plans/archive/004_analyse-critique-infra-agents.plan.md) (✅ Complété)
+- **AP 005** — Refonte « Claude-first » : [`docs/plans/archive/005_claude-first.plan.md`](../docs/plans/archive/005_claude-first.plan.md) (journal des gates, écarts par phase ; rapports retirés à l'archivage)
 <!-- /claude-only -->
 <!-- copilot-only
 ## 📚 Exemples

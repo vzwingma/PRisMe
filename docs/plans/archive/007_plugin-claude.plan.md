@@ -1,6 +1,6 @@
 # Plan d'Action 007 — Distribution du harnais en plugin Claude Code
 
-**Statut :** ✅ Complété (PR #21 et #22 fusionnées) · **Date :** 2026-12-14 · **ADR :** [006](../adr/006-distribution-plugin.md)
+**Statut :** ✅ Complété (PR #21 et #22 fusionnées) · **Date :** 2026-12-14 · **ADR :** [006](../../adr/006-distribution-plugin.md)
 
 ## Objectif
 

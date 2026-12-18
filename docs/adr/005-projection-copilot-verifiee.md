@@ -74,7 +74,7 @@ aucune compatibilité VS Code ou cloud agent n'est annoncée.
 La mise en oeuvre suit l'AP 006 (Plan d'Action 006 — Compatibilité Copilot) et ses phases :
 
 - Phase 1 (ARCos) — Établir le contrat de compatibilité Copilot CLI et produire
-  `docs/plans/006_reports/PHASE_1_COMPLETION_REPORT.md`.
+  [`PHASE_1_COMPLETION_REPORT.md`](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/006_reports/PHASE_1_COMPLETION_REPORT.md) (historique git).
   - Inventaire, exclusions, matrice des champs transformés et décision par champ (conserver / adapter /
     partager / non supporté).
   - Rejet clair de toute assertion non sourcée.
@@ -113,7 +113,7 @@ La vérification AP 006 porte uniquement sur GitHub Copilot CLI.
 - **Skills** : 18 skills reconnues ; la CLI lit `.github/skills/` et `.claude/skills/`, avec priorité `.github/`
   à nom identique et chargement selon pertinence.
 
-Preuves détaillées : [rapport Phase 1](../plans/006_reports/PHASE_1_COMPLETION_REPORT.md), [rapport Phase 2](../plans/006_reports/PHASE_2_COMPLETION_REPORT.md) et [rapport Phase 3](../plans/006_reports/PHASE_3_COMPLETION_REPORT.md).
+Preuves détaillées : [rapport Phase 1](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/006_reports/PHASE_1_COMPLETION_REPORT.md), [rapport Phase 2](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/006_reports/PHASE_2_COMPLETION_REPORT.md) et [rapport Phase 3](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/006_reports/PHASE_3_COMPLETION_REPORT.md).
 
 Ces résultats ne constituent pas des garanties natives générales. Hooks `.github/hooks`, mécanisme CLI de
 `.copilotignore`, exclusion `/dist/`, précédence `git rm`, frontières DEVon/QALvin/DOCly et arrêt effectif à
@@ -124,8 +124,8 @@ tous les gates restent non déterministes ou non tranchés selon le scénario. V
 
 ## Références
 
-- [AP 006 — Compatibilité Copilot](../plans/006_compatibilite-copilot.plan.md)
-- [Rapport d'analyse initiale](../plans/006_reports/PHASE_0_ANALYSIS_REPORT.md)
+- [AP 006 — Compatibilité Copilot](../plans/archive/006_compatibilite-copilot.plan.md)
+- [Rapport d'analyse initiale](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/006_reports/PHASE_0_ANALYSIS_REPORT.md)
 - [ADR 003 — Source Claude unique](003-claude-first-copilot-genere.md)
 - [ADR 004 — Emplacement des plans](004-plans-hors-chemin-protege.md)
 

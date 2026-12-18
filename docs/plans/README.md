@@ -7,7 +7,8 @@ Chaque plan orchestre une initiative multi-phases coordonnée entre plusieurs ag
 Cet index liste uniquement les plans et leur **statut global**.
 
 > **Règle d'indexation :** ne pas détailler les phases dans ce fichier.  
-> Les détails de phases restent dans les fichiers `*.plan.md` et les rapports `*_reports/`.
+> Les détails de phases restent dans les fichiers `*.plan.md` (et les rapports `*_reports/` tant que le plan est actif ;
+> retirés à l'archivage, Gate #4).
 
 ---
 
@@ -21,18 +22,18 @@ Cet index liste uniquement les plans et leur **statut global**.
 
 ## 📋 Plans Archivés / Complétés
 
-> Index unique (ADR 003, emplacement `docs/plans/` : ADR 004). Plans 001-003 et OC-001 rapatriés de `.github/plans/` et `.opencode/plans/` sous [`archive/`](archive/).
+> Index unique (ADR 003, emplacement `docs/plans/` : ADR 004). Plans complétés rangés sous [`archive/`](archive/) (001-003 et OC-001 rapatriés de `.github/plans/` et `.opencode/plans/`).
 
 | # | Nom | Statut | Date |
 |---|-----|--------|------|
-| 007 | [Distribution du harnais en plugin Claude Code](007_plugin-claude.plan.md) | ✅ Complété | 2026-12-14 |
-| 006 | [Compatibilité Copilot du harnais Claude-first](006_compatibilite-copilot.plan.md) | ✅ Complété — cible GitHub Copilot CLI seule | 2026-10-15 |
-| 005 | [Refonte « Claude-first » du harnais](005_claude-first.plan.md) | ✅ Complété | 2026-10-15 |
-| 004 | [Analyse critique & remédiation infra agents](004_analyse-critique-infra-agents.plan.md) | ✅ Complété | 2026-06-30 |
+| 007 | [Distribution du harnais en plugin Claude Code](archive/007_plugin-claude.plan.md) | ✅ Complété | 2026-12-14 |
+| 006 | [Compatibilité Copilot du harnais Claude-first](archive/006_compatibilite-copilot.plan.md) | ✅ Complété — cible GitHub Copilot CLI seule | 2026-10-15 |
+| 005 | [Refonte « Claude-first » du harnais](archive/005_claude-first.plan.md) | ✅ Complété | 2026-10-15 |
+| 004 | [Analyse critique & remédiation infra agents](archive/004_analyse-critique-infra-agents.plan.md) | ✅ Complété | 2026-06-30 |
 | 003 | [Agent maitre MAINa](archive/003_maina-orchestrateur.plan.md) | ✅ Complété | 2026-06-25 |
 | 002 | [Rationalisation agents Copilot](archive/002_agent-rationalisation.plan.md) | ✅ Complété | 2026-06-25 |
 | 001 | [Optimisation tokens Copilot CLI](archive/001_token-optimisation.plan.md) | ✅ Complété | 2026-06-23 |
-| OC-001 | Cherry-pick agents Copilot feat/ai → main (ex-OpenCode, rapports seuls : [`archive/OC-001_reports/`](archive/OC-001_reports/)) | ✅ Complété | 2026-06-18 |
+| OC-001 | [Cherry-pick agents Copilot feat/ai → main (ex-OpenCode)](archive/OC-001_cherry-pick-agents-copilot.plan.md) | ✅ Complété | 2026-06-18 |
 
 ---
 

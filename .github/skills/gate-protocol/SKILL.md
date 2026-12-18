@@ -35,7 +35,24 @@ demander explicitement « Gate #N — <objet> : GO / AJUSTER / STOP ? » et atte
 | **#1** — validation plan | Plan d'Action + ADR (si décision majeure) | Chemins créés : plan, `<NO>_reports/`, index mis à jour ; ADR en statut `Proposée` |
 | **#2** — validation code | Code 🔵 DEVon | Handoff : fichiers modifiés, build + lint + tests existants **verts** (commandes + résultats) ; `git diff --stat` de la phase ; **revue automatique** (ci-dessous) |
 | **#3** — validation tests | Tests 🟢 QALvin | Tests créés/modifiés, résultats, couverture vs seuil (`.github/instructions/roles/qa.md`, défaut ≥ 80 %), preuve de détection de régression |
-| **#4** — clôture | Docs 🟣 DOCly | Fichiers de doc modifiés, liens vérifiés, ADR `Acceptée`, statut du plan et index à jour |
+| **#4** — clôture | Docs 🟣 DOCly | Fichiers de doc modifiés, liens vérifiés, ADR `Acceptée`, statut du plan et index à jour ; plan autosuffisant (ci-dessous) |
+
+---
+
+## Archivage à la clôture (Gate #4 `GO`)
+
+Plan complété = plan seul suffit comme contexte ; rapports de phase plus utiles. ⚫ MAINa, après `GO` :
+
+1. **Plan autosuffisant** : chaque phase garde une ligne « Rapport — résultat, écarts » ; journal des gates complet ;
+   savoir encore utile des rapports (contrat, décision, limite ouverte) repris dans une section `## 🧾 Bilan`.
+   Preuves brutes (sorties de commandes, blocs `handoff`) non reprises.
+2. **Liens** : tout lien vers `<NO>_reports/` (plan, ADR, docs) remplacé par un permalien git vers le dernier commit
+   qui les contient (`…/blob/<sha>/docs/plans/<NO>_reports/…`).
+3. **Déplacer** : `git mv docs/plans/<NO>_<slug>.plan.md docs/plans/archive/` ; liens relatifs du plan
+   (`../` → `../../`) et index `docs/plans/README.md` corrigés.
+4. **Retirer les rapports** : `git rm -r docs/plans/<NO>_reports/` — seule exception à la règle « jamais
+   supprimer », couverte par le `GO` du Gate #4 qui l'annonce ; `git rm` reste soumis à confirmation 👤
+   (réversible par l'historique git). Refus ou blocage → 👤 l'exécute.
 
 ---
 

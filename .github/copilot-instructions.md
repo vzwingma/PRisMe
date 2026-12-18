@@ -131,7 +131,8 @@ fichiers et sorties de commandes sans résultat durable.
 
 Tous agents respectent, sans exception ni dérogation :
 
-- ⛔ JAMAIS supprimer fichiers/répertoires (`rm`, `rmdir`, `del`, `Remove-Item`…)
+- ⛔ JAMAIS supprimer fichiers/répertoires (`rm`, `rmdir`, `del`, `Remove-Item`…) — seule exception : retrait des
+  rapports d'un plan archivé par `git rm`, au `GO` du Gate #4 (skill `gate-protocol`)
 - ⛔ JAMAIS commandes SQL destructives (`DROP`, `TRUNCATE`, `DELETE` sans `WHERE`)
 - ⛔ JAMAIS commande git irréversible (`git clean`, `git reset --hard`, `push --force`, `branch -D`, `stash drop`, `checkout --`, `restore`)
 - ⛔ JAMAIS modifier fichiers hors périmètre de la tâche (ni hors de son rôle)

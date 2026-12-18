@@ -13,7 +13,7 @@ Un **Plan d'Action (AP)** est un document persisté qui :
   (🟠 ARCos, 🔵 DEVon, 🟢 QALvin, 🟣 DOCly) ;
 - définit **critères de réussite** et **dépendances** ;
 - trace chaque **gate humain** dans un journal ;
-- s'accompagne d'un **rapport par phase** (preuves d'exécution).
+- s'accompagne d'un **rapport par phase** (preuves d'exécution), retiré à l'archivage du plan.
 
 Obligatoire pour toute initiative menant à une modification de code (règle MAINa, `copilot-instructions.md`).
 
@@ -25,9 +25,9 @@ Obligatoire pour toute initiative menant à une modification de code (règle MAI
 docs/plans/
 ├── README.md                    # Index : plans + statut global uniquement
 ├── <NO>_<slug>.plan.md          # Plan d'Action
-├── <NO>_reports/
+├── <NO>_reports/                # Plan en cours uniquement (retiré à l'archivage)
 │   └── PHASE_N_COMPLETION_REPORT.md
-└── archive/                     # Plans historiques
+└── archive/                     # Plans complétés, sans rapports
 ```
 
 - `<NO>` : numéro séquentiel sur 3 chiffres (dernier plan + 1)
@@ -86,6 +86,12 @@ Rapport à remplir : docs/plans/<NO>_reports/PHASE_N_COMPLETION_REPORT.md
 Critères de réussite : [...]
 Questions ou blocages : section « ❓ Questions pour 👤 ».
 ```
+
+### Archivage
+
+Au `GO` du Gate #4, le plan devient **seule trace** : bilan repris dans le plan, liens vers les rapports passés en
+permalien git, plan déplacé dans `docs/plans/archive/`, dossier `<NO>_reports/` retiré (`git rm`, exception
+autorisée par ce `GO`). Procédure : skill `gate-protocol` § « Archivage à la clôture ».
 
 ### Index des plans
 
