@@ -24,13 +24,13 @@ Les Plans d'Action vivent dans `docs/plans/`, hors du dossier protégé (ADR 004
 
 ```
 .claude/
-├── agents/                 # 5 agents + README
+├── agents/                 # 8 agents + README
 │   ├── Maina.agent.md      # ⚫ orchestratrice
 │   ├── Arcos.agent.md      # 🟠 architecture (consulté par MAINa, lecture seule)
 │   ├── Devon.agent.md      # 🔵 implémentation
 │   ├── Qalvin.agent.md     # 🟢 tests
 │   └── Docly.agent.md      # 🟣 documentation
-├── skills/                 # 21 skills : commandes, procédures, conventions par rôle
+├── skills/                 # 31 skills : commandes, procédures, conventions par rôle
 ├── CHANGELOG.md            # historique des versions des agents
 ├── PLANS.md                # guide des Plans d'Action
 ├── README.md               # ce fichier
@@ -52,7 +52,7 @@ Garde-fou Copilot : `.github/hooks/` (`guard.json`, `guard.ps1`, `guard.sh`, `gu
 <!-- claude-only -->
 ## 🔌 Distribution en plugin
 
-Le dépôt est aussi le plugin Claude Code **PRisMe** (`prisme`, marketplace `vzwingma`, `.claude-plugin/`) : 5 agents,
+Le dépôt est aussi le plugin Claude Code **PRisMe** (`prisme`, marketplace `vzwingma`, `.claude-plugin/`) : 8 agents,
 skills génériques (hors `conventions-*`) et hook `guard.sh`. Installation, snippet `settings.json`, cloud et
 migration depuis `vzw-agents` : [`PLUGIN.md`](../PLUGIN.md).
 
@@ -82,6 +82,7 @@ Lancer `/init-harness` : analyse du code, génération de `CLAUDE.md`, remplissa
 - `DEVon` pour implémenter
 - `QALvin` pour tester
 - `DOCly` pour documenter
+- `UXia`, `VIGIe`, `METis` pour relire (UX, sécurité, règles métier), en lecture seule
 
 ---
 
@@ -96,6 +97,9 @@ Lancer `/init-harness` : analyse du code, génération de `CLAUDE.md`, remplissa
 | **Devon.agent.md** (🔵 DEVon) | Implémenteur | « Implémente cette fonctionnalité » |
 | **Qalvin.agent.md** (🟢 QALvin) | QA / tests | « Écris des tests pour… » |
 | **Docly.agent.md** (🟣 DOCly) | Documentation | « Mets à jour la documentation » |
+| **Uxia.agent.md** (🟡 UXia) | Revue UX, consultée sur critère | « Revue UX de… », écran créé ou modifié |
+| **Vigie.agent.md** (🔴 VIGIe) | Revue sécurité et confidentialité, sur critère | « Revue sécurité de… », accès, secrets, tiers |
+| **Metis.agent.md** (🟤 MÉTis) | Règles métier, sur critère | « Quelles règles métier sont touchées… », calcul à vérifier |
 
 Les agents restent focalisés sur leurs instructions d'exécution ; la vue transverse est documentée ici.
 
@@ -109,11 +113,14 @@ Les agents restent focalisés sur leurs instructions d'exécution ; la vue trans
 | `conventions-dev` | 🔵 DEVon | Stack technique, versions, commandes, conventions de code |
 | `conventions-qa` | 🟢 QALvin | Framework de test, commandes CI, couverture, cas à couvrir |
 | `conventions-doc` | 🟣 DOCly | Cibles documentaires et conventions de doc |
+| `conventions-ux` | 🟡 UXia | Lancement de l'app, largeurs, thèmes, écarts d'ergonomie connus |
+| `conventions-securite` | 🔴 VIGIe | Isolation, secrets, services externes, décisions prises |
+| `conventions-metier` | 🟤 MÉTis | Sources des règles, expert humain, précisions |
 
 Préchargées par l'agent correspondant (frontmatter `skills:`), à remplir via `/init-harness`.
 <!-- /claude-only -->
 <!-- copilot-literal
-Un fichier par rôle (`orchestrator`, `architect`, `dev`, `qa`, `doc`) : `.github/instructions/roles/<rôle>.md`,
+Un fichier par rôle (`orchestrator`, `architect`, `dev`, `qa`, `doc`, `ux`, `securite`, `metier`) : `.github/instructions/roles/<rôle>.md`,
 créé depuis `<rôle>.template.md` par `/init-harness`, lu uniquement par l'agent du rôle.
 -->
 
@@ -125,6 +132,7 @@ créé depuis `<rôle>.template.md` par `/init-harness`, lu uniquement par l'age
 | `/update-harness` | Auditer et mettre à jour les instructions et conventions depuis le code |
 | `/maina-help` | Aide du workflow MAINa |
 | `/maina`, `/arcos`, `/devon`, `/qalvin`, `/docly` | Activer un agent sur une demande |
+| `/uxia`, `/vigie`, `/metis` | Audit UX, sécurité ou règles métier hors workflow |
 
 <!-- claude-only -->
 Installé en plugin, chaque commande prend le préfixe `prisme:` (`/prisme:init-harness`).
@@ -136,17 +144,17 @@ Installé en plugin, chaque commande prend le préfixe `prisme:` (`/prisme:init-
 |---|---|
 | `PLANS.md` | Guide de création et d'exécution des Plans d'Action |
 | `docs/plans/README.md` | Index des plans et statut global |
-| `CHANGELOG.md` | Historique des versions des 5 agents |
+| `CHANGELOG.md` | Historique des versions des 8 agents |
 
 ---
 
 ## 🤝 Relations entre agents
 
 1. 👤 **Développeur humain** : cadre le besoin et valide chaque livrable clé.
-2. ⚫ **MAINa** consulte 🟠 **ARCos**, qui compare les options et recommande → ✅ **Gate #0** (choix de solution).
+2. ⚫ **MAINa** consulte 🟠 **ARCos** (et 🟡 **UXia** / 🟤 **MÉTis** si un écran ou une règle métier est touché), qui compare les options et recommande → ✅ **Gate #0** (choix de solution).
 3. ⚫ **MAINa** crée le Plan d'Action (et l'ADR si décision majeure) → ✅ **Gate #1** (plan).
-4. 🔵 **DEVon** implémente selon le plan, revue automatique → ✅ **Gate #2** (code).
-5. 🟢 **QALvin** écrit et exécute les tests → ✅ **Gate #3** (tests).
+4. 🔵 **DEVon** implémente selon le plan (bug : après le test rouge de 🟢 **QALvin**), revue automatique, revues 🟡 **UXia** / 🔴 **VIGIe** si concernées → ✅ **Gate #2** (code).
+5. 🟢 **QALvin** écrit et exécute les tests, vérification 🟤 **MÉTis** si concernée → ✅ **Gate #3** (tests).
 6. 🟣 **DOCly** synchronise la documentation → ✅ **Gate #4** (clôture).
 
 Passages : `MAINa` ↔ `ARCos` → plan → `DEVon` → `QALvin` → `DOCly`, avec retour au 👤 à chaque gate

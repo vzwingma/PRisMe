@@ -92,13 +92,16 @@ Relire les placeholders `[...]` restants signalés par `/init-harness` et les co
 
 ## 📚 Contenus de Ce Dépôt
 
-### 🤖 Agents (5)
+### 🤖 Agents (8)
 Modèles prêts à l'emploi pour différents rôles :
 - **⚫ MAINa** — Orchestration maître du workflow
 - **🔵 DEVon** — Implémente le code
 - **🟢 QALvin** — Écrit les tests
 - **🟠 ARCos** — Analyse les options et conçoit l'architecture (consulté par MAINa)
 - **🟣 DOCly** — Maintient la documentation
+- **🟡 UXia** — Relit les écrans dans l'application lancée (si un écran change)
+- **🔴 VIGIe** — Relit la sécurité et la confidentialité du diff (si accès, secrets, tiers…)
+- **🟤 MÉTis** — Garde les règles métier : exemples chiffrés, vérification des tests (si règle documentée)
 
 ### 📋 Templates
 - **`CLAUDE.template.md`** — Template générique à customiser
@@ -135,9 +138,10 @@ Une fois Claude configuré, voici comment collaborer :
    ↓
 4️⃣ ⚫ MAINa crée le Plan d'Action → ✅ validation (Gate #1)
    ↓
-5️⃣ 🔵 DEVon implémente → ✅ validation (Gate #2)
+   (bug : 🟢 QALvin écrit d'abord le test qui le reproduit)
+5️⃣ 🔵 DEVon implémente (+ revues 🟡 UXia / 🔴 VIGIe si concernées) → ✅ validation (Gate #2)
    ↓
-6️⃣ 🟢 QALvin écrit les tests → ✅ validation (Gate #3)
+6️⃣ 🟢 QALvin écrit les tests (+ vérification 🟤 MÉTis si concernée) → ✅ validation (Gate #3)
    ↓
 7️⃣ 🟣 DOCly met à jour la doc → ✅ validation (Gate #4)
    ↓
@@ -301,7 +305,7 @@ Après configuration, vérifier que :
 - [ ] `.claude/CLAUDE.md` existe et est customisé ✅
 - [ ] `.claude/PLANS.md` est accessible ✅
 <!-- claude-only -->
-- [ ] `/agents` liste les 5 agents (modèle, outils) ✅
+- [ ] `/agents` liste les 8 agents (modèle, outils) ✅
 - [ ] `/hooks` affiche le hook `guard.sh` (après redémarrage de session) ✅
 <!-- /claude-only -->
 - [ ] `/maina-help` répond <!-- copilot-only et `copilot --agent MAINa` démarre --> ✅

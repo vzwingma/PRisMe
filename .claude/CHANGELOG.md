@@ -5,6 +5,18 @@
 
 ---
 
+## Agents de revue et « test d'abord » — 2026-12-18
+
+- Trois agents de revue **en lecture seule**, consultés par ⚫ MAINa **sur critère** (plan 010, ADR 009, repris d'un
+  fork) : 🟡 UXia (écran), 🔴 VIGIe (accès, données privées, secrets, tiers, valeurs externes), 🟤 MÉTis (règle
+  métier documentée). Conventions `conventions-{ux,securite,metier}`, commandes `/uxia`, `/vigie`, `/metis`,
+  frontière `deny *` dans `role-boundaries.conf`.
+- Correctif de bug : 🟢 QALvin écrit d'abord le test qui le reproduit (rouge), 🔵 DEVon corrige sans le modifier.
+- Nouveaux skills : `format-externe`, `versions-et-nouveautes` (journal des nouveautés optionnel par projet),
+  `ergonomie`, `performance` (optionnels, non préchargés). Modèles : MAINa `sonnet`, DOCly `haiku`.
+
+---
+
 ## Outils d'analyse Graphify et Archify — 2026-12-18
 
 - Deux skills génériques, **optionnels** (issue #4, plan 009, ADR 008) : `graphify-usage` (knowledge graph
@@ -167,6 +179,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v1.8 → v1.9** (outils MCP du projet, 2026-12-17) : <!-- claude-only -->Champ `tools` retiré : l'agent hérite de tous les outils de la session, dont les serveurs MCP déclarés par le projet (AWS, MongoDB Atlas, SonarQube…), sans nom de serveur dans le harnais.<!-- /claude-only --><!-- copilot-literal aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`). -->
 - **v1.9 → v1.10** (archivage des plans, 2026-12-18) : au `GO` du Gate #4, archivage du plan (bilan repris, liens en permalien git, `git mv` vers `archive/`) et retrait de ses rapports par `git rm` (skill `gate-protocol`).
 - **v1.10 → v1.11** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
+- **v1.11 → v1.12** (agents de revue, 2026-12-18, plan 010) : modèle `sonnet` ; revues 🟡 UXia / 🔴 VIGIe / 🟤 MÉTis sur critère (table, délégations) ; correctif « test d'abord » (QALvin avant DEVon) ; Gate #4 : version + CHANGELOG (skill `versions-et-nouveautes`) (ADR 009).
 
 ---
 
@@ -198,6 +211,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.10 → v4.11** (2026-12-15) : Construire vs acheter : ordre de réutilisation explicite (projet → standard → dépendance installée → nouvelle dépendance).
 - **v4.11 → v4.12** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [adr-writing, plan-phase-execution, principes-codage]` ; conventions `.github/instructions/roles/architect.md`. -->
 - **v4.12 → v4.13** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
+- **v4.13 → v4.14** (agents de revue, 2026-12-18, plan 010) : cadrage : format externe → capture en 1re tâche (`format-externe`), volumes chiffrés et listes bornées (`performance`), revues spécialisées à prévoir.
 
 ---
 
@@ -224,6 +238,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.8 → v4.9** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [plan-phase-execution, principes-codage]` ; conventions `.github/instructions/roles/dev.md`. -->
 - **v4.9 → v4.10** (outils MCP du projet, 2026-12-17) : <!-- claude-only -->Champ `tools` retiré : l'agent hérite de tous les outils de la session, dont les serveurs MCP déclarés par le projet (AWS, MongoDB Atlas, SonarQube…), sans nom de serveur dans le harnais.<!-- /claude-only --><!-- copilot-literal aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`). -->
 - **v4.10 → v4.11** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
+- **v4.11 → v4.12** (agents de revue, 2026-12-18, plan 010) : correctif = faire passer le test rouge de QALvin sans le modifier ; `format-externe`, `performance`, version + CHANGELOG à chaque `feat`/`fix`, check-list `ergonomie` si IHM.
 
 ---
 
@@ -252,6 +267,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.9 → v4.10** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [plan-phase-execution, principes-codage]` ; seuil de couverture lu dans `.github/instructions/roles/qa.md` (ex-skill `conventions-qa`). -->
 - **v4.10 → v4.11** (outils MCP du projet, 2026-12-17) : <!-- claude-only -->Champ `tools` retiré : l'agent hérite de tous les outils de la session, dont les serveurs MCP déclarés par le projet (AWS, MongoDB Atlas, SonarQube…), sans nom de serveur dans le harnais.<!-- /claude-only --><!-- copilot-literal aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`). -->
 - **v4.11 → v4.12** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
+- **v4.12 → v4.13** (agents de revue, 2026-12-18, plan 010) : intervient avant DEVon pour un correctif (test rouge) ; exemples MÉTis, tests depuis capture, budget de requêtes ; correctif prouvé en réintroduisant le défaut.
 
 ---
 
@@ -276,4 +292,22 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.6 → v4.7** (plugin `vzw-agents`, 2026-12-14) : Skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:` (plugin).
 - **v4.7 → v4.8** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [plan-phase-execution, adr-writing]` ; conventions `.github/instructions/roles/doc.md`. -->
 - **v4.8 → v4.9** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
+- **v4.9 → v4.10** (agents de revue, 2026-12-18, plan 010) : modèle `haiku` ; relecture CHANGELOG / journal des nouveautés (`versions-et-nouveautes`) ; mise à jour des conventions changées par 👤.
 
+---
+
+## 🟡 UXia
+
+- **v1.0** (agents de revue, 2026-12-18, plan 010) : création, d'après le fork (base MAINa v1.4) — parcours et écrans au cadrage, revue dans l'application lancée (largeurs, thèmes, mesures), constats classés, aucune écriture (hook) ; conventions `conventions-ux`, skill `ergonomie`, commande `/uxia`.
+
+---
+
+## 🔴 VIGIe
+
+- **v1.0** (agents de revue, 2026-12-18, plan 010) : création, d'après le fork — revue sécurité / confidentialité du diff avant Gate #2 (7 points de contrôle), constats avec `fichier:ligne` et scénario, aucune écriture (hook) ; conventions `conventions-securite`, commande `/vigie`.
+
+---
+
+## 🟤 METis
+
+- **v1.0** (agents de revue, 2026-12-18, plan 010) : création (🟤 MÉTis), d'après le fork — règles métier citées avec source, exemples d'acceptation chiffrés au cadrage, vérification des tests avant Gate #3, aucune écriture (hook) ; conventions `conventions-metier`, commande `/metis`.

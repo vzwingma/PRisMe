@@ -12,7 +12,7 @@ Consignes de l'utilisateur (optionnel) : $ARGUMENTS
 > **Source des modèles** (`<src>` ci-dessous) :
 > - **plugin `prisme`** (recommandé) : `${CLAUDE_PLUGIN_ROOT}` — agents, skills génériques et garde-fou viennent
 >   du plugin : ne **pas** les copier dans le projet ;
-> - **copie du dépôt transverse** : racine du projet, avec `.claude/agents/` (5 agents) et `.claude/skills/` copiés.
+> - **copie du dépôt transverse** : racine du projet, avec `.claude/agents/` (8 agents) et `.claude/skills/` copiés.
 >
 > Modèles requis dans `<src>` : `.claude/PLANS.md`, `.claude/CLAUDE.template.md`, `.claude/skills/conventions-*/`,
 > `docs/ARCHITECTURE.template.md`, `docs/adr/ADR-TEMPLATE.md`. Absents → lister les fichiers manquants et s'arrêter.
@@ -59,6 +59,12 @@ leurs placeholders :
 | `.claude/skills/conventions-dev/SKILL.md` | 🔵 DEVon | stack + versions, commandes build/lint/test, nommage, patterns |
 | `.claude/skills/conventions-qa/SKILL.md` | 🟢 QALvin | framework de test, commandes, mocks, seuil de couverture |
 | `.claude/skills/conventions-doc/SKILL.md` | 🟣 DOCly | fichiers de doc, langue, changelog, diagrammes |
+| `.claude/skills/conventions-ux/SKILL.md` | 🟡 UXia | lancement de l'app, largeurs, thèmes, comptes de test, écarts d'ergonomie (sans interface → « Sans objet ») |
+| `.claude/skills/conventions-securite/SKILL.md` | 🔴 VIGIe | propriétaire des données, autorisations, secrets, services externes, décisions prises |
+| `.claude/skills/conventions-metier/SKILL.md` | 🟤 MÉTis | sources des règles, expert humain, précisions et arrondis |
+
+Sections transverses : « Performance » (architect, dev, qa ; skill `performance`), « Versions » et « Revues
+spécialisées » (orchestrator ; skill `versions-et-nouveautes`).
 
 Remplacer aussi `[NOM_DU_PROJET]` dans le `description` du frontmatter. Retirer la mention « Template »
 une fois tous les placeholders remplis.

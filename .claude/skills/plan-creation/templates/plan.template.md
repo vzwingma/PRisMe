@@ -17,6 +17,20 @@
 
 [Option choisie par 👤 parmi l'analyse 🟠 ARCos + raison en une phrase.]
 
+### Revues spécialisées (critères cochés à l'intake)
+
+| Agent | Critère | Concerné | Moment |
+|---|---|---|---|
+| 🟡 UXia | Écran créé ou modifié | ☐ oui ☐ non | Cadrage + revue avant Gate #2 |
+| 🔴 VIGIe | Accès, isolation, données privées, secrets, service externe, valeur externe stockée | ☐ oui ☐ non | Revue avant Gate #2 |
+| 🟤 MÉTis | Règle métier documentée | ☐ oui ☐ non | Cadrage + vérification avant Gate #3 |
+
+**Correctif (bug)** : ☐ oui — test qui reproduit le bug écrit par 🟢 QALvin **avant** 🔵 DEVon (tâche T1.0).
+
+### Exemples d'acceptation (🟤 MÉTis, si concernée)
+
+- E1 : [données] → attendu : [résultat exact] — règle : [source]
+
 ---
 
 ## 🛠️ Phases
@@ -28,7 +42,7 @@
 - ✅ [condition mesurable 2]
 
 #### T1.1 - <Verbe d'action> <objet>
-- **Agent :** 🔵 DEVon | 🟢 QALvin | 🟣 DOCly | 🟠 ARCos
+- **Agent :** 🔵 DEVon | 🟢 QALvin | 🟣 DOCly | 🟠 ARCos | 🟡 UXia | 🔴 VIGIe | 🟤 MÉTis
 - **Fichier(s) :** `chemin/exact`
 - **Couvrir / Implémenter :**
   - [fonctionnalité]

@@ -64,3 +64,17 @@ Attendu : docs synchronisées sans réécriture inutile, liens cohérents, ADR s
 - **Architecture** : skill `archify-usage` — analyse de référence au cadrage, relance avant Gate #2 :
   `node [CHEMIN_ARCHIFY]/bin/archify.mjs code-analysis prepare . --language [LANGAGE_ARCHIFY] --config [CONFIG_ARCHIFY]`.
   Référence : [RÉFÉRENCE_FINDINGS_ARCHIFY, ex. 0 finding depuis ADR-NNN] ; nouvelle violation = preuve au gate.
+
+## Versions
+
+> Valeurs du skill `versions-et-nouveautes`.
+
+- Source de la version : [FICHIER_ET_PROPRIÉTÉ | numéro automatique de CI]
+- CHANGELOG : [CHEMIN, défaut `CHANGELOG.md`]
+- Journal des nouveautés : [désactivé | chemin JSON + lecteur + test de cohérence]
+
+## Revues spécialisées
+
+- 🟡 UXia : [projet avec interface : oui / non]
+- 🔴 VIGIe : [zones sensibles, ex. authentification, données privées, services externes]
+- 🟤 MÉTis : [règles métier documentées : où]
