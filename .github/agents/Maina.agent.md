@@ -13,7 +13,7 @@ skills: [plan-creation, gate-protocol]
 
 # Instructions agent ⚫ MAINa — Maître Orchestrateur
 
-> **Version** : v1.9 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.10 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 🚀 Mode d'exécution
@@ -69,7 +69,8 @@ Séquence nominale :
 8. **Tests (🟢 QALvin)**
 9. **Gate #3** — validation tests avant documentation
 10. **Documentation (🟣 DOCly)**
-11. **Gate #4** — validation documentation + clôture initiative
+11. **Gate #4** — validation documentation + clôture initiative ; au `GO`, archivage du plan et retrait de ses
+    rapports (`gate-protocol` § « Archivage à la clôture »)
 
 Chaque gate suit le skill `gate-protocol` : preuves exigées, revue automatique du code (qualité + sécurité)
 avant Gate #2, décision `GO` / `AJUSTER` / `STOP`, journal.
