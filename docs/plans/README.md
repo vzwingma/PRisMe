@@ -16,7 +16,6 @@ Cet index liste uniquement les plans et leur **statut global**.
 
 | # | Nom | Statut | Date |
 |---|-----|--------|------|
-| 009 | [Outils d'analyse Graphify et Archify dans les agents](009_outils-analyse-archify-graphify.plan.md) | 🔵 En revue (PR) | 2026-12-18 |
 | 008 | [Branches de distribution `dist/claude` et `dist/copilot`, version par release](008_branches-distribution.plan.md) | 🔵 En cours — Claude livré (v0.9.0), Copilot en revue | 2026-12-17 |
 
 ---
@@ -27,6 +26,7 @@ Cet index liste uniquement les plans et leur **statut global**.
 
 | # | Nom | Statut | Date |
 |---|-----|--------|------|
+| 009 | [Outils d'analyse Graphify et Archify dans les agents](archive/009_outils-analyse-archify-graphify.plan.md) | ✅ Complété | 2026-12-18 |
 | 007 | [Distribution du harnais en plugin Claude Code](archive/007_plugin-claude.plan.md) | ✅ Complété | 2026-12-14 |
 | 006 | [Compatibilité Copilot du harnais Claude-first](archive/006_compatibilite-copilot.plan.md) | ✅ Complété — cible GitHub Copilot CLI seule | 2026-10-15 |
 | 005 | [Refonte « Claude-first » du harnais](archive/005_claude-first.plan.md) | ✅ Complété | 2026-10-15 |

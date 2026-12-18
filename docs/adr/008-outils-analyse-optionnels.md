@@ -5,9 +5,9 @@
 ---
 
 **Date :** 2026-12-18
-**Statut :** Proposée
+**Statut :** Acceptée (Gate #1, 2026-12-18 ; PR #10 fusionnée)
 **Décideurs :** 👤 Développeur humain
-**Issue :** [#4](https://github.com/vzwingma/prisme/issues/4) · **Plan :** [009](../plans/009_outils-analyse-archify-graphify.plan.md)
+**Issue :** [#4](https://github.com/vzwingma/prisme/issues/4) · **Plan :** [009](../plans/archive/009_outils-analyse-archify-graphify.plan.md)
 
 ---
 
