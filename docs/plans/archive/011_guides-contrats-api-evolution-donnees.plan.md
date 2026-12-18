@@ -1,12 +1,12 @@
 # Plan d'Action 011 — Guides optionnels « contrats d'API » et « évolution des données »
 
-**Document :** `docs/plans/011_guides-contrats-api-evolution-donnees.plan.md`
+**Document :** `docs/plans/archive/011_guides-contrats-api-evolution-donnees.plan.md`
 **Date de création :** 2026-12-18
-**Statut :** 🔵 En cours — Gate #4
+**Statut :** ✅ Complété
 **Objectif Prioritaire :** MEDIUM
 **Issues :** [#13](https://github.com/vzwingma/PRisMe/issues/13) (contrats d'API), [#14](https://github.com/vzwingma/PRisMe/issues/14) (évolution des données)
 **ADR associé :** aucun nouveau — même forme que les guides `ergonomie` / `performance`, déjà décidée
-([ADR 009](../adr/009-agents-revue-specialises.md), plan 010 G1)
+([ADR 009](../../adr/009-agents-revue-specialises.md), plan 010 G1)
 
 ---
 
@@ -78,7 +78,7 @@ Outcomes mesurables :
 - **Agent :** 🟢 QALvin · **Commandes :** `scripts/tests/*.tests.ps1`, `scripts/tests/guard.tests.sh`, `check-harness.ps1`
 - **Couvrir :** les 2 skills projetés dans `.github/skills/` ; tests existants verts.
 
-### Phase 3 — Documentation — 🔍 En revue (Gate #4)
+### Phase 3 — Documentation — ✅ Livrée
 **Preuves :** `.claude/CLAUDE.md` (table des skills), `README.md`, `docs/ARCHITECTURE.md` (historique AP 011), CHANGELOG (phase 1), index des plans ; synchro + `check-harness` 0 erreur.
 #### T3.1 - Vue transverse et CHANGELOG
 - **Agent :** 🟣 DOCly · **Fichier(s) :** `.claude/CLAUDE.md`, `README.md`, `docs/ARCHITECTURE.md`,
@@ -127,4 +127,16 @@ Phase 3 → Gate #4 → archivage, fermeture #13 et #14
 |---|---|---|---|---|
 | #0 + #1 | 2026-12-18 | Forme des guides + plan 011 | ✅ GO | Option A : 2 skills séparés ; pas de nouvel ADR |
 | #2 | 2026-12-18 | Validation code phase 1 | ✅ GO | check-harness 0 erreur, 33 skills |
-| #3 | 2026-12-18 | Validation tests phase 2 | ✅ GO | Tests et CI verts ; S1 Copilot à lancer sur poste |
+| #3 | 2026-12-18 | Validation tests phase 2 | ✅ GO | Tests et CI verts ; S1 Copilot à lancer sur poste || #4 | 2026-12-18 | Validation doc + clôture | ✅ GO | Plan archivé ; issues fermées par la fusion de la PR #16 |
+
+---
+
+## 🧾 Bilan
+
+- **Livré** : skills optionnels `contrats-api` (7 règles + check-list) et `evolution-donnees` (6 règles +
+  check-list), non préchargés ; sections « Contrats d'API » / « Évolution des données » des
+  `conventions-{architect,dev,qa}` (+ `conventions-securite`) ; ARCos v4.15, DEVon v4.13, QALvin v4.14, VIGIe v1.1
+  (8 points de contrôle) ; `init-harness`, scénario S1 Copilot, doc transverse.
+- **Preuves** : `check-harness` 0 erreur (33 skills) ; compatibility 80/80, sync 39/39, dist 89/89, guard 67/67 ;
+  CI PR #16 verte. Pas de dossier de rapports (phases courtes, preuves dans le plan).
+- **Limites ouvertes** : scénario S1 Copilot (skills attendus) à lancer sur un poste authentifié.
