@@ -49,3 +49,13 @@ test('affiche le libellé', () => { render(<MonComposant />); expect(screen.getB
 - Modifier le code de production (hors fichiers de test).
 - Mettre à jour la documentation (rôle 🟣 DOCly).
 - Changer la stratégie de test globale sans validation 🟠 ARCos + 👤.
+
+## Outils d'analyse (optionnels)
+
+> Section à retirer si le projet n'utilise ni Graphify ni Archify (skill `init-harness`). Outil absent du poste
+> → comportement générique (`Grep`/`Read`).
+
+- **Knowledge graph** : skill `graphify-usage` — `graphify explain "<classe modifiée>"` → tests existants et appelants
+  à couvrir en non-régression.
+- **Architecture** : skill `archify-usage` — non-régression structurelle (avant/après, même config) ;
+  `complexity/function` sur une méthode modifiée = cible prioritaire de tests.

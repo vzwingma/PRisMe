@@ -136,11 +136,11 @@ reçoit `disable-model-invocation: true` (agent principal uniquement, jamais dé
 
 | Agent | Fichier | Version | Modèle | Rôle |
 |---|---|---|---|---|
-| ⚫ MAINa | `Maina.agent.md` | v1.10 | `opus` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
-| 🟠 ARCos | `Arcos.agent.md` | v4.12 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
-| 🔵 DEVon | `Devon.agent.md` | v4.10 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
-| 🟢 QALvin | `Qalvin.agent.md` | v4.11 | `sonnet` | Tests et couverture |
-| 🟣 DOCly | `Docly.agent.md` | v4.8 | `sonnet` | Documentation, ADR |
+| ⚫ MAINa | `Maina.agent.md` | v1.11 | `opus` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
+| 🟠 ARCos | `Arcos.agent.md` | v4.13 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
+| 🔵 DEVon | `Devon.agent.md` | v4.11 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
+| 🟢 QALvin | `Qalvin.agent.md` | v4.12 | `sonnet` | Tests et couverture |
+| 🟣 DOCly | `Docly.agent.md` | v4.9 | `sonnet` | Documentation, ADR |
 
 Outils et skills Claude préchargés par agent : [`.claude/agents/README.md`](../.claude/agents/README.md).
 Les sous-agents n'ont pas accès à `AskUserQuestion` : ils remontent leurs questions (`❓ Questions pour 👤`)
@@ -151,6 +151,7 @@ Les sous-agents n'ont pas accès à `AskUserQuestion` : ils remontent leurs ques
 | Catégorie | Skills | Chargement |
 |---|---|---|
 | Procédures | `plan-creation`, `plan-phase-execution`, `gate-protocol`, `adr-writing`, `parallel-guide`, `principes-codage` | Claude : préchargées par les agents concernés ; Copilot CLI : chargement selon pertinence + consigne explicite |
+| Outils d'analyse | `graphify-usage`, `archify-usage` | Invoquées si l'outil est présent (`graphify-out/`, skill `archify`) ; optionnelles (ADR 008) |
 | Conventions projet | `conventions-orchestrator`, `-architect`, `-dev`, `-qa`, `-doc` | Claude : préchargées par le rôle ; Copilot CLI : templates projetés par `/init-harness` |
 | Commandes | `/maina`, `/arcos`, `/devon`, `/qalvin`, `/docly`, `/maina-help`, `/init-harness`, `/update-harness` | Utilisateur uniquement (`disable-model-invocation: true`) |
 

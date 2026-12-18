@@ -75,6 +75,10 @@ Plan complété = plan seul suffit comme contexte ; rapports de phase plus utile
 
 Contrôle du diff (skill `principes-codage`) : chaque fichier ou bloc modifié se rattache à une tâche de la phase.
 Reformatage, refactorisation voisine ou fonctionnalité non demandée → finding non bloquant, à retirer si 👤 le demande.
+
+Outils d'analyse, s'ils sont présents : analyse Archify relancée sur la branche (nouvelle violation de couche ou
+nouveau cycle vs la référence des conventions = finding bloquant sauf justification) et `graphify explain` sur les
+classes modifiées (appelants non couverts = finding) ; skills `archify-usage` et `graphify-usage`.
 <!-- copilot-only
 Lancer une revue de code Copilot sur le diff de la phase si disponible et joindre la synthèse (findings bloquants / non bloquants).
 -->

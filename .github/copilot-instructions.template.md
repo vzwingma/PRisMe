@@ -80,6 +80,15 @@ Les conventions détaillées vivent dans ces fichiers de rôle ; ce fichier ne g
 
 ---
 
+## 🔎 Outils d'analyse (optionnels)
+
+[📌 À retirer si le projet n'utilise ni Graphify ni Archify — `/init-harness` détecte.]
+- **Graphify** (`graphify-out/`) : question structurelle → graphe d'abord, skill `graphify-usage` (carte, pas vérité).
+- **Archify** (`.archify/`) : couches, cycles, couplage, diagrammes, skill `archify-usage`. Valeurs projet : conventions
+  par rôle. Installer un outil ou construire le graphe = décision 👤.
+
+---
+
 ## [📌 SECTION À COMPLÉTER : Présentation du Projet]
 
 Brève description (1-2 paragraphes) :

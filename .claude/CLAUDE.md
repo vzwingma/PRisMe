@@ -82,6 +82,7 @@ Chaque agent lit son fichier `.claude/instructions/<rôle>.instructions.md` (`or
 | `adr-writing` | procédure (ARCos, DOCly) | Rédaction ADR, cycle de vie du statut |
 | `parallel-guide` | procédure | Parallélisation au sein d'une phase |
 | `principes-codage` | principes (ARCos, DEVon, QALvin) | Hypothèses explicites, simplicité, diff chirurgical, critères vérifiables |
+| `graphify-usage`, `archify-usage` | outils d'analyse optionnels (5 agents) | Knowledge graph Graphify ; analyse d'architecture + diagrammes Archify (ADR 008) |
 <!-- claude-only -->| `conventions-<rôle>` | conventions projet | Valeurs projet par agent |<!-- /claude-only -->
 
 ### Commandes

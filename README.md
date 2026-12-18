@@ -47,6 +47,8 @@ sauté ni présumé (skill `gate-protocol`).
   `/prisme:maina-help`, `/prisme:init-harness`, `/prisme:update-harness` ;
 - les procédures préchargées par les agents : `plan-creation`, `plan-phase-execution`, `gate-protocol`,
   `parallel-guide`, `adr-writing`, `principes-codage` ;
+- les usages d'outils d'analyse **optionnels**, invoqués si l'outil est présent : `graphify-usage` (knowledge
+  graph Graphify), `archify-usage` (analyse d'architecture et diagrammes Archify) ;
 - le garde-fou `PreToolUse` (commandes destructives, chemins exclus, frontières de rôle).
 
 Restent **propres à chaque projet** (créés par `/prisme:init-harness`) : `.claude/CLAUDE.md`, les skills
@@ -99,7 +101,7 @@ Sans plugin (copie manuelle des fichiers) : [`QUICK_START_CLAUDE.md`](QUICK_STAR
 .
 ├── .claude/                    # SOURCE : harnais Claude Code
 │   ├── agents/                 # 5 agents (*.agent.md) + README
-│   ├── skills/                 # 19 skills : commandes, procédures, conventions-<rôle> (templates)
+│   ├── skills/                 # 21 skills : commandes, procédures, conventions-<rôle> (templates)
 │   ├── hooks/                  # guard.sh, hooks.json (plugin), role-boundaries.conf
 │   ├── CLAUDE.md               # instructions de ce dépôt
 │   ├── CLAUDE.template.md      # template pour les projets

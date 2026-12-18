@@ -68,7 +68,30 @@ Valeur non déterminable depuis le code → conserver le placeholder et le signa
 - `.github/PLANS.md` absent → le copier depuis `<src>/.github/PLANS.md`.
 - `docs/plans/README.md` absent → créer l'index des plans (vide).
 
-## 6. Livrer
+## 6. Outils d'analyse (optionnels)
+
+Graphify (knowledge graph) et Archify (analyse d'architecture) : skills `graphify-usage` et `archify-usage`.
+Détecter, sans rien installer :
+- **Graphify** : `graphify-out/graph.json` présent, ou commande `graphify` disponible.
+- **Archify** : skill `archify` dans `.github/skills/archify/` ou `~/.copilot/skills/archify/`.
+
+Selon le résultat :
+1. **Aucun** → le signaler au 👤 avec l'intérêt de chacun et les commandes d'installation (Graphify :
+   `uv tool install graphifyy` puis `graphify install` (plateforme Copilot : `graphify --help`) ; Archify : `npx -y skills@latest add
+   https://archify.si --skill archify --agent github-copilot --copy --yes`). Retirer la section « Outils d'analyse »
+   des fichiers de rôle.
+2. **Présent(s)** :
+   - `.gitignore` : ajouter `graphify-out/` et les sorties Archify (`.archify/*` puis `!.archify/*.config.json`) ;
+     skill `archify` installé dans le projet → `.github/skills/archify/` aussi (copie locale, non versionnée).
+   - `.graphifyignore` (Graphify) : exclure sorties (`graphify-out/`, `.archify/`, `.github/skills/archify/`),
+     dépendances et builds, config IDE, fichiers générés volumineux.
+   - `.archify/analysis.config.json` (Archify) : `exclude` (mêmes motifs) + `boundaries` traduisant les couches du
+     fichier de rôle `architect` ; règles **proposées** au 👤, jamais inventées.
+   - Fichiers de rôle : remplir les placeholders de la section « Outils d'analyse » (chemin, langage, config, god
+     nodes lus dans `graphify-out/GRAPH_REPORT.md`, référence de findings = première analyse).
+3. Construire ou mettre à jour le graphe, lancer la première analyse = **décision 👤** (coût, durée) : le proposer.
+
+## 7. Livrer
 
 Résumer : fichiers créés/modifiés, valeurs détectées (avec leur source), **placeholders restants**,
 points à valider par 👤.
@@ -81,5 +104,6 @@ points à valider par 👤.
 - [ ] Commandes build/lint/test réelles renseignées
 - [ ] `docs/ARCHITECTURE.md` et `docs/adr/` présents
 - [ ] Garde-fou `.github/hooks/guard.json` présent (sinon signalé)
+- [ ] Outils d'analyse détectés : ignores + configs posés, ou section des fichiers de rôle retirée
 - [ ] Aucune référence à un fichier inexistant
 - [ ] Langue française pour le texte narratif

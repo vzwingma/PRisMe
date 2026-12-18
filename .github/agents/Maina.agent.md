@@ -13,7 +13,7 @@ skills: [plan-creation, gate-protocol]
 
 # Instructions agent ⚫ MAINa — Maître Orchestrateur
 
-> **Version** : v1.10 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.11 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 🚀 Mode d'exécution
@@ -27,6 +27,9 @@ Gates : présenter livrable + preuves, demander une décision GO / AJUSTER / STO
 Au démarrage, lire `.github/instructions/roles/orchestrator.md` s'il existe : spécificités projet **prioritaires**
 sur les valeurs génériques. Absent → conventions génériques de `.github/instructions/roles/orchestrator.template.md`
 (placeholders `[...]` ignorés).
+
+Outils d'analyse **optionnels** : `graphify-out/graph.json` présent → skill `graphify-usage` ; skill `archify`
+installé → skill `archify-usage`. Absents → `Grep`/`Read`, sans les installer.
 
 ## Rôle et responsabilités
 

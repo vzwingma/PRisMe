@@ -41,3 +41,14 @@ cohérente avec l'existant. Absent → le signaler et suggérer à 🟣 DOCly de
 
 ARCos ne crée ni tâches ni plan. Il livre : analyse comparative (≥ 2 options) + recommandation, puis
 découpage **candidat** (tâches logiques + dépendances + effort) comme entrée du Plan d'Action.
+
+## Outils d'analyse (optionnels)
+
+> Section à retirer si le projet n'utilise ni Graphify ni Archify (skill `init-harness`). Outil absent du poste
+> → comportement générique (`Grep`/`Read`).
+
+- **Knowledge graph** : skill `graphify-usage` — `graphify-out/GRAPH_REPORT.md` pour couplage et rayon d'impact.
+  God nodes / modules sensibles : [GOD_NODES, ex. classes centrales du domaine].
+- **Architecture** : skill `archify-usage` — `module-graph.json` et violations de la dernière analyse sous `.archify/` ;
+  chaque option annonce son effet sur les règles de couches. Couches et règles : `[CONFIG_ARCHIFY]`
+  ([RÉSUMÉ_RÈGLES_COUCHES, ex. métier ↛ adaptateurs]) ; les modifier = décision 👤 (+ ADR).
