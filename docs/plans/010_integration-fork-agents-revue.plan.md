@@ -229,6 +229,7 @@ Phase 3 (docs)     → Gate #4 → release v1.0.0 → T3.4
 | #0 | 2026-12-18 | Périmètre du fork | ✅ GO partiel | Points 1-5, 8 retenus ; 2c, 2d, 6, 7, 9 écartés ; G1 = skills optionnels |
 | #0 bis | 2026-12-18 | G2, G3 | ✅ GO | Guides rédigés depuis le résumé ; journal optionnel par projet |
 | #1 | 2026-12-18 | Validation plan + ADR 009 | ✅ GO | ADR 009 `Acceptée` |
+| #2 | 2026-12-18 | Validation code phase 1 | 🔁 AJUSTER | Retours 👤 attendus |
 
 ---
 
