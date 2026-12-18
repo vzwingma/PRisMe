@@ -66,6 +66,6 @@ plus un besoin.
 
 ## Références
 
-- Plan d'Action : [`docs/plans/007_plugin-claude.plan.md`](../plans/007_plugin-claude.plan.md)
+- Plan d'Action : [`docs/plans/archive/007_plugin-claude.plan.md`](../plans/archive/007_plugin-claude.plan.md)
 - Guide : [`PLUGIN.md`](../../PLUGIN.md)
 - Documentation : https://code.claude.com/docs/en/plugins/manifest-reference

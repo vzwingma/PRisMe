@@ -6,8 +6,8 @@
 AJUSTER). Phase 1 acceptée avec limites (Gate #1b `GO`), Phase 2 acceptée (Gate #2 `GO`) et Phase 3
 acceptée (Gate #3 `GO`). Décisions 👤 D1–D4 consignées. Branche : `feat/copilot_compat`.
 **Objectif Prioritaire :** HIGH
-**ADR associé :** [ADR 005 — Projection Copilot ciblée et vérifiée](../adr/005-projection-copilot-verifiee.md) — Acceptée (Gate #1, 2026-10-13)
-**Rapports :** [`006_reports/`](006_reports/)
+**ADR associé :** [ADR 005 — Projection Copilot ciblée et vérifiée](../../adr/005-projection-copilot-verifiee.md) — Acceptée (Gate #1, 2026-10-13)
+**Rapports :** [`006_reports/`](https://github.com/vzwingma/prisme/tree/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/006_reports)
 
 ---
 
@@ -50,7 +50,7 @@ Alternatives : fichiers Claude seuls (moins de duplication, équivalence native 
 
 **Contexte :** les différences natives de Copilot CLI ne sont pas toutes vérifiées. Cette phase précède toute implémentation ; elle ne modifie ni source du harnais ni rendu.
 
-**Rapport :** [Phase 1 — contrat CLI](006_reports/PHASE_1_COMPLETION_REPORT.md). T1.1 : matrice documentaire vérifiée et chargement de MAINa et ARCos observé. T1.2 : contrat documentaire validé par ARCos avec corrections (texte intégral, R1–R4 et stratégie de projection dans le rapport). La validation comportementale est reportée à T3.2. Limites : hooks, exclusion `/dist/` côté Copilot, précédence `git rm`, variante de skill lue par la CLI.
+**Rapport :** [Phase 1 — contrat CLI](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/006_reports/PHASE_1_COMPLETION_REPORT.md). T1.1 : matrice documentaire vérifiée et chargement de MAINa et ARCos observé. T1.2 : contrat documentaire validé par ARCos avec corrections (synthèse dans « Bilan » ci-dessous). La validation comportementale est reportée à T3.2. Limites : hooks, exclusion `/dist/` côté Copilot, précédence `git rm`, variante de skill lue par la CLI.
 
 **Critères de réussite :**
 - Inventaire des fichiers suivis dans le périmètre autorisé, avec exclusions et omissions explicites.
@@ -76,7 +76,7 @@ Alternatives : fichiers Claude seuls (moins de duplication, équivalence native 
 
 **Contexte :** dépend de Phase 1 et du Gate #1 validé. DEVon implémente uniquement le contrat vérifié ; n'écrit ni tests ni documentation utilisateur.
 
-**Rapport :** [Phase 2](006_reports/PHASE_2_COMPLETION_REPORT.md).
+**Rapport :** [Phase 2](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/006_reports/PHASE_2_COMPLETION_REPORT.md).
 
 **Décisions applicables (Gate #1b, 2026-10-15) :**
 - **D1** : modèles = alias source via `ModelMap` (`opus` → `claude-opus-5.5`, `sonnet` → `claude-sonnet-5.5`). Pas d'override par agent. Le format d'identifiant du champ `model` CLI est validé par un essai avant fixation. Cette décision remplace « ne pas forcer un nom Copilot non validé » de T2.1.
@@ -196,6 +196,31 @@ Pas de parallélisation entre phases. Toute modification majeure révélée par 
    vierge et comportement CLI documentés avec leurs limites.
 7. ✅ Gates #0 à #4 tracés, ADR 005 acceptée au Gate #1, clôture après `GO` humain au Gate #4 (2026-10-15). Limites non déterministes (hooks, `.copilotignore`, frontières de rôle, `git rm`) restent documentées comme comportements observés.
 
+## 🧾 Bilan (archivage)
+
+> Rapports de phase retirés à l'archivage (issue #8) ; détail des preuves : historique git
+> ([rapports à `613eef6`](https://github.com/vzwingma/prisme/tree/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/006_reports)).
+> Résultats chiffrés : [ADR 005 § Résultats de vérification](../../adr/005-projection-copilot-verifiee.md).
+
+**Contrat Copilot CLI (T1.2, validé par ARCos avec corrections) — décision par champ :**
+
+| Champ / sujet | Décision |
+|---|---|
+| `name`, `description` | Conserver |
+| `tools` | Adapter : moindre privilège dérivé de la source (Read→`read`, Grep/Glob→`search`, WebFetch/WebSearch→`web`, Edit/Write→`edit`, Bash→`execute`, TodoWrite→`todo`, Agent→`agent`) ; ARCos = `[read, search, web]` ; aucun outil d'extension VS Code |
+| `model` | Adapter : identifiant de catalogue CLI (ex. `claude-sonnet-5.5`), pas le format VS Code « Nom (copilot) » |
+| `skills:` (préchargement) | Non supporté de façon déterministe (chargement selon pertinence) → consigne explicite de chargement ; « préchargé » interdit dans le rendu |
+| `agents:`, `effort`, `color` | Non vérifié / non supporté |
+| `.claude/CLAUDE.md` | Adapter → `.github/copilot-instructions.md` |
+| Exclusion `/dist/`, commandes interdites, hooks | Non supporté de façon déterministe côté Copilot : prose + scripts, jamais annoncé comme garantie |
+| Gates | Adapter : question GO / AJUSTER / STOP explicite ; arrêt observé, pas garanti |
+
+**Risques ARCos traités :** R1 la CLI lit aussi `.claude/skills/` (variante Claude) ; R2 rendu `.github/` édité à la main puis écrasé par le sync ; R3 modèles ; R4 outils de profils contournant les rôles. Contrôles ajoutés dans `scripts/check-harness.ps1`.
+
+**Limites restées ouvertes à la clôture :** hooks `.github/hooks`, exclusion `/dist/` côté CLI, précédence `git rm` (allow local / ask dépôt), arrêt effectif à tous les gates ; VS Code et cloud agent non vérifiés.
+
+---
+
 ## 🚦 Journal des gates
 
 | Gate | Date | Objet | Décision 👤 | Notes |
@@ -212,8 +237,8 @@ Pas de parallélisation entre phases. Toute modification majeure révélée par 
 
 ## 📚 Références
 
-- [Rapport d'analyse initiale](006_reports/PHASE_0_ANALYSIS_REPORT.md)
+- [Rapport d'analyse initiale](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/006_reports/PHASE_0_ANALYSIS_REPORT.md)
 - [AP 005 — Claude-first](005_claude-first.plan.md)
-- [ADR 003 — Source Claude unique](../adr/003-claude-first-copilot-genere.md)
-- [ADR 004 — Emplacement des plans](../adr/004-plans-hors-chemin-protege.md)
-- [Guide des plans source](../../.claude/PLANS.md)
+- [ADR 003 — Source Claude unique](../../adr/003-claude-first-copilot-genere.md)
+- [ADR 004 — Emplacement des plans](../../adr/004-plans-hors-chemin-protege.md)
+- [Guide des plans source](../../../.claude/PLANS.md)

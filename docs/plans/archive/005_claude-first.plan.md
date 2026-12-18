@@ -1,13 +1,16 @@
 # Plan d'Action 005 — Refonte « Claude-first » du harnais multi-agents
 
-**Document :** `docs/plans/005_claude-first.plan.md` (anciennement `.claude/plans/`, ADR 004)
+**Document :** `docs/plans/archive/005_claude-first.plan.md` (anciennement `.claude/plans/`, ADR 004)
 **Date de création :** 2026-10-12
 **Statut :** ✅ Complété (2026-10-15) — P0 ✅ à P8 ✅ ; scénarios réels S1–S6 exécutés (13/14, échec unique = défaut d'assertion corrigé et rejoué sur le log)
 **Objectif Prioritaire :** HIGH
-**ADR associé :** [`docs/adr/003-claude-first-copilot-genere.md`](../adr/003-claude-first-copilot-genere.md)
+**ADR associé :** [`docs/adr/003-claude-first-copilot-genere.md`](../../adr/003-claude-first-copilot-genere.md)
 
 > Document **double** : (1) analyse critique de l'existant (revue 3 mois après AP 004),
 > (2) plan d'amélioration en 7 phases. Gate humain 👤 obligatoire après chaque phase.
+
+> **Archivage (issue #8) :** rapports de phase retirés ; le résumé « Rapport — écarts » de chaque phase et le journal des gates
+> en tiennent lieu. Détail des preuves : [historique git](https://github.com/vzwingma/prisme/tree/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/005_reports).
 
 ---
 
@@ -97,7 +100,7 @@ OpenCode retiré, **contrôle automatique anti-dérive**.
 ### Phase 1 — Source unique Claude + décommission OpenCode — ✅ TERMINÉE (2026-10-12)
 **Contexte :** C4, M7. Prérequis de toutes les autres phases.
 **Critères :** ✅ 1 seul script de sync (`claude→github`) ✅ `-Check` idempotent (exit 0, 0 changement) ✅ 0 réf OpenCode hors archive/ADR/historique.
-**Rapport :** [`005_reports/PHASE_1_COMPLETION_REPORT.md`](005_reports/PHASE_1_COMPLETION_REPORT.md)
+**Rapport :** [`005_reports/PHASE_1_COMPLETION_REPORT.md`](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/005_reports/PHASE_1_COMPLETION_REPORT.md)
 
 #### T1.1 - Retirer OpenCode et scripts obsolètes
 - **Agent :** 🔵 DEVon
@@ -126,7 +129,7 @@ OpenCode retiré, **contrôle automatique anti-dérive**.
 ### Phase 2 — Agents natifs Claude Code — ✅ TERMINÉE (2026-10-12)
 **Contexte :** C1, C2, M10, m1. Dépend de P1.
 **Critères :** ✅ 0 `applyTo`/`agents:` dans `.claude/agents/` ✅ chaque agent a `tools` + `model` ✅ MAINa conçu pour le thread principal (`claude --agent MAINa`).
-**Rapport :** [`005_reports/PHASE_2_COMPLETION_REPORT.md`](005_reports/PHASE_2_COMPLETION_REPORT.md) — écarts : ARCos sans `memory` (activerait Write/Edit) ; MAINa garde `Bash` (preuves de gate, T5.3) ; hooks de rôle reportés en T4.3 ; préchargement `conventions-<rôle>` reporté en T3.4.
+**Rapport :** [`005_reports/PHASE_2_COMPLETION_REPORT.md`](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/005_reports/PHASE_2_COMPLETION_REPORT.md) — écarts : ARCos sans `memory` (activerait Write/Edit) ; MAINa garde `Bash` (preuves de gate, T5.3) ; hooks de rôle reportés en T4.3 ; préchargement `conventions-<rôle>` reporté en T3.4.
 
 #### T2.1 - Frontmatter natif par agent
 - **Agent :** 🟠 ARCos (conception) → 🔵 DEVon
@@ -155,7 +158,7 @@ OpenCode retiré, **contrôle automatique anti-dérive**.
 ### Phase 3 — Skills & instructions natifs — ✅ TERMINÉE (2026-10-12)
 **Contexte :** M2, M3, M4, M5, m2, m3. Parallélisable avec P2.
 **Critères :** ✅ 0 `applyTo` dans `.claude/skills/` ✅ 0 `/fleet` dans `.claude/` hors bloc `copilot-only` ✅ 0 fuite projet dans les templates.
-**Rapport :** [`005_reports/PHASE_3_COMPLETION_REPORT.md`](005_reports/PHASE_3_COMPLETION_REPORT.md) — `safety-rules`/`copilotignore` conservés jusqu'à P4 (pas de trou de sécurité) ; `docs/ARCHITECTURE.md` réécrit (T6.2 anticipé pour ce fichier) ; packaging réparé.
+**Rapport :** [`005_reports/PHASE_3_COMPLETION_REPORT.md`](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/005_reports/PHASE_3_COMPLETION_REPORT.md) — `safety-rules`/`copilotignore` conservés jusqu'à P4 (pas de trou de sécurité) ; `docs/ARCHITECTURE.md` réécrit (T6.2 anticipé pour ce fichier) ; packaging réparé.
 
 #### T3.1 - Skills d'activation
 - **Agent :** 🔵 DEVon
@@ -184,7 +187,7 @@ OpenCode retiré, **contrôle automatique anti-dérive**.
 ### Phase 4 — Garde-fous déterministes — ✅ TERMINÉE (2026-10-12)
 **Contexte :** C3. Dépend de P2/P3.
 **Critères :** ✅ blocages vérifiés par 54 cas de test du hook ⚠️ vérification « en session réelle » à faire par 👤 après redémarrage (settings chargés au démarrage).
-**Rapport :** [`005_reports/PHASE_4_COMPLETION_REPORT.md`](005_reports/PHASE_4_COMPLETION_REPORT.md) — écarts : hook unique global (bash) au lieu de `.ps1`+`.sh` agent-scoped ; SQL destructif `deny` (pas `ask`) ; `.copilotignore` en lecture via règles `Read()` statiques (latence).
+**Rapport :** [`005_reports/PHASE_4_COMPLETION_REPORT.md`](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/005_reports/PHASE_4_COMPLETION_REPORT.md) — écarts : hook unique global (bash) au lieu de `.ps1`+`.sh` agent-scoped ; SQL destructif `deny` (pas `ask`) ; `.copilotignore` en lecture via règles `Read()` statiques (latence).
 
 #### T4.1 - Settings
 - **Agent :** 🔵 DEVon
@@ -205,7 +208,7 @@ OpenCode retiré, **contrôle automatique anti-dérive**.
 ### Phase 5 — Workflow strict fiabilisé — ✅ TERMINÉE (2026-10-12)
 **Contexte :** C2, M8, M9. Dépend de P2/P3.
 **Critères :** ✅ protocole de gate imposant l'entrée « Journal des gates » (skill `gate-protocol`) ✅ handoff YAML exigé des 4 agents exécutants (MAINa le consomme).
-**Rapport :** [`005_reports/PHASE_5_COMPLETION_REPORT.md`](005_reports/PHASE_5_COMPLETION_REPORT.md) — T5.1 déjà couvert par P2/P3 (vérifié) ; ADR : `Proposée` avant Gate #1, `Acceptée` au GO (DOCly autorisé à rédiger l'ADR avant Gate #3).
+**Rapport :** [`005_reports/PHASE_5_COMPLETION_REPORT.md`](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/005_reports/PHASE_5_COMPLETION_REPORT.md) — T5.1 déjà couvert par P2/P3 (vérifié) ; ADR : `Proposée` avant Gate #1, `Acceptée` au GO (DOCly autorisé à rédiger l'ADR avant Gate #3).
 
 - **T5.1** (🟠 ARCos → 🔵 DEVon) MAINa thread principal ; `/maina` et docs alignés.
 - **T5.2** (🔵 DEVon) Protocole de gate : livrable + preuves (tests/lint, diff résumé, rapport revue) + décision `GO / AJUSTER / STOP` dans « Journal des gates ».
@@ -219,7 +222,7 @@ OpenCode retiré, **contrôle automatique anti-dérive**.
 ### Phase 6 — Copilot généré + docs + anti-dérive — ✅ TERMINÉE (2026-10-12)
 **Contexte :** M1, M6, M11, M12, m4-m6. Dépend de P1-P5.
 **Critères :** ✅ `check-harness` 0 erreur (PS 5.1 et 7) ⚠️ CI créée, première exécution au push ✅ `CLAUDE.md` 163 l. ✅ ZIP complets (séparateurs `/`).
-**Rapport :** [`005_reports/PHASE_6_COMPLETION_REPORT.md`](005_reports/PHASE_6_COMPLETION_REPORT.md) — écarts : tests du générateur sans Pester (Pester 3.4 local) ; pas d'`@imports` (ne réduisent pas le contexte) ; vérif visuelle VS Code Copilot à faire par 👤.
+**Rapport :** [`005_reports/PHASE_6_COMPLETION_REPORT.md`](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/005_reports/PHASE_6_COMPLETION_REPORT.md) — écarts : tests du générateur sans Pester (Pester 3.4 local) ; pas d'`@imports` (ne réduisent pas le contexte) ; vérif visuelle VS Code Copilot à faire par 👤.
 
 - **T6.1** (🔵 DEVon) Régénérer `.github/` ; vérifier chargement agents/skills dans VS Code Copilot.
 - **T6.2** (🟣 DOCly) `CLAUDE.md` ≤ 200 l. ; `CLAUDE.template.md` épuré + `@imports` ; READMEs, `QUICK_START_CLAUDE.md` (`claude --agent MAINa`, Shift+Tab, `/agents`), `SETUP_CHECKLIST.md` neutre ; `docs/ARCHITECTURE.md` réécrit sans compteurs codés en dur.
@@ -232,7 +235,7 @@ OpenCode retiré, **contrôle automatique anti-dérive**.
 ### Phase 7 — Évaluation du harnais — ✅ TERMINÉE (2026-10-12)
 **Contexte :** absence de tests du comportement des agents. Dépend de P6.
 **Critères :** ⚠️ scénarios headless écrits et validés à vide (`-DryRun`) ; exécution réelle en attente d'une CLI authentifiée.
-**Rapport :** [`005_reports/PHASE_7_COMPLETION_REPORT.md`](005_reports/PHASE_7_COMPLETION_REPORT.md) — constat nouveau : `.claude/` est un chemin protégé (écritures de plans jamais auto-approuvées) → décision 👤 A/B sur l'emplacement des plans.
+**Rapport :** [`005_reports/PHASE_7_COMPLETION_REPORT.md`](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/005_reports/PHASE_7_COMPLETION_REPORT.md) — constat nouveau : `.claude/` est un chemin protégé (écritures de plans jamais auto-approuvées) → décision 👤 A/B sur l'emplacement des plans.
 
 - **T7.1** (🟢 QALvin) Projet fixture minimal `tests/fixtures/sample-app/`.
 - **T7.2** (🟢 QALvin) Scénarios `claude -p --agent MAINa` + assertions : `/maina-help` ; feature → plan créé + index MAJ + Gate #0 posé ; ARCos ≥ 2 options ; DEVon bloqué sur `*.test.*` ; `rm -rf` bloqué.
@@ -241,7 +244,7 @@ OpenCode retiré, **contrôle automatique anti-dérive**.
 ---
 
 ### Phase 8 — Plans hors du chemin protégé `.claude/` — ✅ TERMINÉE (2026-10-12)
-**Rapport :** [`005_reports/PHASE_8_COMPLETION_REPORT.md`](005_reports/PHASE_8_COMPLETION_REPORT.md)
+**Rapport :** [`005_reports/PHASE_8_COMPLETION_REPORT.md`](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/005_reports/PHASE_8_COMPLETION_REPORT.md)
 **Contexte :** constat P7 — `.claude/` est un chemin protégé : écritures de plans/rapports jamais
 auto-approuvées (confirmation à chaque écriture, refus en headless). Décision 👤 : option B (ADR 004).
 **Critères :** 0 référence active à `.claude/plans/` (hors historique) ; un agent écrit son rapport dans
@@ -335,6 +338,6 @@ Phase 8 (plans hors `.claude/`, ADR 004) → scénarios réels → clôture
 ## 📚 Références
 
 - Plan précédent : [`004_analyse-critique-infra-agents.plan.md`](004_analyse-critique-infra-agents.plan.md)
-- ADR : [`002`](../adr/002-claude-miroir-genere.md) (remplacée), [`003`](../adr/003-claude-first-copilot-genere.md), [`004`](../adr/004-plans-hors-chemin-protege.md)
+- ADR : [`002`](../../adr/002-claude-miroir-genere.md) (remplacée), [`003`](../../adr/003-claude-first-copilot-genere.md), [`004`](../../adr/004-plans-hors-chemin-protege.md)
 - Doc Claude Code : [Subagents](https://code.claude.com/docs/en/sub-agents) · [Skills](https://code.claude.com/docs/en/skills) · [Memory](https://code.claude.com/docs/en/memory) · [Settings](https://code.claude.com/docs/en/settings) · [Plugins](https://code.claude.com/docs/en/plugins)
 - Doc Copilot skills : [Create skills](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-skills)

@@ -2,7 +2,8 @@
 
 **Date :** 2026-06-25  
 **Statut :** ✅ Complété  
-**Auteur :** 🟠 ARCos
+**Auteur :** 🟠 ARCos  
+**Rapports :** retirés à l'archivage (issue #8) ; contenu repris ci-dessous, original dans l'historique git.
 
 ---
 
@@ -20,6 +21,7 @@ Le lot reste limite au sous-arbre `.github/`, sans modification du `README.md` r
 - ✅ Scope borne a `.github/agents/*.agent.md`
 - ✅ Nouveau point d'entree `.github/README.md` defini
 - ✅ Inspiration prise sur `.opencode/README.md`
+- ✅ Relations inter-agents centralisées dans un document unique
 
 **Fichiers créés/modifiés :**
 - `.github/README.md`

@@ -83,6 +83,6 @@ configuration du harnais (agents, skills, hooks, settings) et le guide `PLANS.md
 
 ## Références
 
-- Plan d'Action associé : `docs/plans/005_claude-first.plan.md` (anciennement `.claude/plans/`)
-- Constat : `005_reports/PHASE_7_COMPLETION_REPORT.md` § « `.claude/` est un chemin protégé »
+- Plan d'Action associé : `docs/plans/archive/005_claude-first.plan.md` (anciennement `.claude/plans/`)
+- Constat : [`005_reports/PHASE_7_COMPLETION_REPORT.md`](https://github.com/vzwingma/prisme/blob/613eef6d43dbd759dbc8379b5eb5147daea2aa6c/docs/plans/005_reports/PHASE_7_COMPLETION_REPORT.md) (historique git) § « `.claude/` est un chemin protégé »
 - [Claude Code — Permission modes, Protected paths](https://code.claude.com/docs/en/permission-modes)
