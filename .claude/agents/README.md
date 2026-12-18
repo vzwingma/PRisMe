@@ -1,17 +1,20 @@
 # 🤖 Agents Claude — PRisMe, architecture multi-agents
 
-Système orchestré de 5 agents spécialisés pour structurer développement via Claude Code.
+Système orchestré de 8 agents spécialisés pour structurer développement via Claude Code.
 
 <!-- claude-only -->
 ## ⚙️ Configuration (frontmatter)
 
 | Agent | Modèle | Outils | Skills préchargés |
 |---|---|---|---|
-| ⚫ MAINa | `opus` | Tous (hérités de la session, MCP du projet compris) | `conventions-orchestrator`, `plan-creation`, `gate-protocol` |
+| ⚫ MAINa | `sonnet` | Tous (hérités de la session, MCP du projet compris) | `conventions-orchestrator`, `plan-creation`, `gate-protocol` |
 | 🟠 ARCos | `opus` (`effort: high`) | Read, Grep, Glob, WebFetch, WebSearch, Skill — **lecture seule** | `conventions-architect`, `adr-writing`, `plan-phase-execution`, `principes-codage` |
 | 🔵 DEVon | `sonnet` | Tous (hérités de la session, MCP du projet compris) | `conventions-dev`, `plan-phase-execution`, `principes-codage` |
 | 🟢 QALvin | `sonnet` | Tous (hérités de la session, MCP du projet compris) | `conventions-qa`, `plan-phase-execution`, `principes-codage` |
-| 🟣 DOCly | `sonnet` | Read, Edit, Write, Grep, Glob, Skill | `conventions-doc`, `plan-phase-execution`, `adr-writing` |
+| 🟣 DOCly | `haiku` | Read, Edit, Write, Grep, Glob, Skill | `conventions-doc`, `plan-phase-execution`, `adr-writing` |
+| 🟡 UXia | `sonnet` | Read, Grep, Glob, Bash, WebFetch, Skill — **aucune écriture** (hook) | `conventions-ux`, `plan-phase-execution` |
+| 🔴 VIGIe | `sonnet` | Read, Grep, Glob, Bash, Skill — **aucune écriture** (hook) | `conventions-securite`, `plan-phase-execution`, `format-externe` |
+| 🟤 MÉTis (`METis`) | `sonnet` | Read, Grep, Glob, Bash, Skill — **aucune écriture** (hook) | `conventions-metier`, `plan-phase-execution` |
 
 MAINa, DEVon et QALvin n'ont pas de champ `tools` : ils reçoivent les serveurs MCP déclarés par chaque projet (usage décrit dans ses `conventions-<rôle>`), sans nom de serveur dans le harnais. Les écritures restent cloisonnées par le hook.
 
@@ -31,11 +34,14 @@ aucune affirmation de support ou de parité ne s'applique à ces surfaces.
 
 | Agent | Modèle | Outils | Skills préchargées (`skills:`) |
 |---|---|---|---|
-| ⚫ MAINa | `claude-opus-5.5` | `agent, read, search, edit, execute, todo` | `plan-creation`, `gate-protocol` |
+| ⚫ MAINa | `claude-sonnet-5.5` | `agent, read, search, edit, execute, todo` | `plan-creation`, `gate-protocol` |
 | 🟠 ARCos | `claude-opus-5.5` | `read, search, web` (lecture seule) | `adr-writing`, `plan-phase-execution`, `principes-codage` |
 | 🔵 DEVon | `claude-sonnet-5.5` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
 | 🟢 QALvin | `claude-sonnet-5.5` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
-| 🟣 DOCly | `claude-sonnet-5.5` | `read, edit, search` | `plan-phase-execution`, `adr-writing` |
+| 🟣 DOCly | `claude-haiku-4.5` | `read, edit, search` | `plan-phase-execution`, `adr-writing` |
+| 🟡 UXia | `claude-sonnet-5.5` | `read, search, execute, web` | `plan-phase-execution` |
+| 🔴 VIGIe | `claude-sonnet-5.5` | `read, search, execute` | `plan-phase-execution`, `format-externe` |
+| 🟤 MÉTis (`METis`) | `claude-sonnet-5.5` | `read, search, execute` | `plan-phase-execution` |
 
 - **`skills:`** précharge le contenu des skills listées dans le contexte de l'agent ; les autres skills
   (`.github/skills/`) restent disponibles et chargées selon pertinence.

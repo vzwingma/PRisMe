@@ -1,6 +1,6 @@
 # 🤖 Agents Copilot — PRisMe, architecture multi-agents
 
-Système orchestré de 5 agents spécialisés pour structurer développement via GitHub Copilot.
+Système orchestré de 8 agents spécialisés pour structurer développement via GitHub Copilot.
 
 ## ⚙️ Configuration
 
@@ -13,11 +13,14 @@ aucune affirmation de support ou de parité ne s'applique à ces surfaces.
 
 | Agent | Modèle | Outils | Skills préchargées (`skills:`) |
 |---|---|---|---|
-| ⚫ MAINa | `claude-opus-5.5` | `agent, read, search, edit, execute, todo` | `plan-creation`, `gate-protocol` |
+| ⚫ MAINa | `claude-sonnet-5.5` | `agent, read, search, edit, execute, todo` | `plan-creation`, `gate-protocol` |
 | 🟠 ARCos | `claude-opus-5.5` | `read, search, web` (lecture seule) | `adr-writing`, `plan-phase-execution`, `principes-codage` |
 | 🔵 DEVon | `claude-sonnet-5.5` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
 | 🟢 QALvin | `claude-sonnet-5.5` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
-| 🟣 DOCly | `claude-sonnet-5.5` | `read, edit, search` | `plan-phase-execution`, `adr-writing` |
+| 🟣 DOCly | `claude-haiku-4.5` | `read, edit, search` | `plan-phase-execution`, `adr-writing` |
+| 🟡 UXia | `claude-sonnet-5.5` | `read, search, execute, web` | `plan-phase-execution` |
+| 🔴 VIGIe | `claude-sonnet-5.5` | `read, search, execute` | `plan-phase-execution`, `format-externe` |
+| 🟤 MÉTis (`METis`) | `claude-sonnet-5.5` | `read, search, execute` | `plan-phase-execution` |
 
 - **`skills:`** précharge le contenu des skills listées dans le contexte de l'agent ; les autres skills
   (`.github/skills/`) restent disponibles et chargées selon pertinence.

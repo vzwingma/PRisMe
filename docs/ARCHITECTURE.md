@@ -119,7 +119,7 @@ reçoit `disable-model-invocation: true` (agent principal uniquement, jamais dé
 ├── scripts/                      # sync-claude-to-github, check-harness, package-*, tests/
 ├── tests/fixtures/sample-app/    # Projet fixture des scénarios d'évaluation (eval-scenarios.ps1)
 ├── .claude/
-│   ├── agents/                   # 5 agents + README (configuration)
+│   ├── agents/                   # 8 agents + README (configuration)
 │   ├── skills/                   # voir « Skills » ci-dessous
 │   ├── hooks/                    # guard.sh (PreToolUse) + role-boundaries.conf
 │   ├── settings.json             # Permissions + hooks de ce dépôt (template : settings.template.json)
@@ -136,11 +136,14 @@ reçoit `disable-model-invocation: true` (agent principal uniquement, jamais dé
 
 | Agent | Fichier | Version | Modèle | Rôle |
 |---|---|---|---|---|
-| ⚫ MAINa | `Maina.agent.md` | v1.11 | `opus` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
-| 🟠 ARCos | `Arcos.agent.md` | v4.13 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
-| 🔵 DEVon | `Devon.agent.md` | v4.11 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
-| 🟢 QALvin | `Qalvin.agent.md` | v4.12 | `sonnet` | Tests et couverture |
-| 🟣 DOCly | `Docly.agent.md` | v4.9 | `sonnet` | Documentation, ADR |
+| ⚫ MAINa | `Maina.agent.md` | v1.12 | `sonnet` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
+| 🟠 ARCos | `Arcos.agent.md` | v4.14 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
+| 🔵 DEVon | `Devon.agent.md` | v4.12 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
+| 🟢 QALvin | `Qalvin.agent.md` | v4.13 | `sonnet` | Tests et couverture |
+| 🟣 DOCly | `Docly.agent.md` | v4.10 | `haiku` | Documentation, ADR |
+| 🟡 UXia | `Uxia.agent.md` | v1.0 | `sonnet` | Revue UX dans l'application lancée (sur critère, lecture seule) |
+| 🔴 VIGIe | `Vigie.agent.md` | v1.0 | `sonnet` | Revue sécurité et confidentialité du diff (sur critère, lecture seule) |
+| 🟤 MÉTis | `Metis.agent.md` | v1.0 | `sonnet` | Règles métier : exemples chiffrés, vérification des tests (sur critère, lecture seule) |
 
 Outils et skills Claude préchargés par agent : [`.claude/agents/README.md`](../.claude/agents/README.md).
 Les sous-agents n'ont pas accès à `AskUserQuestion` : ils remontent leurs questions (`❓ Questions pour 👤`)

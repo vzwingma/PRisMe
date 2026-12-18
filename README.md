@@ -42,7 +42,7 @@ sauté ni présumé (skill `gate-protocol`).
 
 ### Ce que fournit le plugin `prisme`
 
-- les 5 agents : `prisme:MAINa`, `prisme:ARCos`, `prisme:DEVon`, `prisme:QALvin`, `prisme:DOCly` ;
+- les 8 agents : `prisme:MAINa`, `prisme:ARCos`, `prisme:DEVon`, `prisme:QALvin`, `prisme:DOCly`, `prisme:UXia`, `prisme:VIGIe`, `prisme:METis` ;
 - les commandes : `/prisme:maina`, `/prisme:arcos`, `/prisme:devon`, `/prisme:qalvin`, `/prisme:docly`,
   `/prisme:maina-help`, `/prisme:init-harness`, `/prisme:update-harness` ;
 - les procédures préchargées par les agents : `plan-creation`, `plan-phase-execution`, `gate-protocol`,
@@ -100,8 +100,8 @@ Sans plugin (copie manuelle des fichiers) : [`QUICK_START_CLAUDE.md`](QUICK_STAR
 ```
 .
 ├── .claude/                    # SOURCE : harnais Claude Code
-│   ├── agents/                 # 5 agents (*.agent.md) + README
-│   ├── skills/                 # 21 skills : commandes, procédures, conventions-<rôle> (templates)
+│   ├── agents/                 # 8 agents (*.agent.md) + README
+│   ├── skills/                 # 31 skills : commandes, procédures, conventions-<rôle> (templates)
 │   ├── hooks/                  # guard.sh, hooks.json (plugin), role-boundaries.conf
 │   ├── CLAUDE.md               # instructions de ce dépôt
 │   ├── CLAUDE.template.md      # template pour les projets

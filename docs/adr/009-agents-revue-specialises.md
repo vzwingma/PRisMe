@@ -5,7 +5,7 @@
 ---
 
 **Date :** 2026-12-18
-**Statut :** Proposée
+**Statut :** Acceptée (Gate #1, 2026-12-18)
 **Décideurs :** 👤 Développeur humain
 **Plan :** [010](../plans/010_integration-fork-agents-revue.plan.md)
 

@@ -12,7 +12,7 @@ skills: [adr-writing, plan-phase-execution, principes-codage]
 
 # Instructions de l'agent 🟠 ARCos — Architecte
 
-> **Version** : v4.13 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.14 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Workflow global + relations inter-agents (source unique) : [`.github/agents/README.md`](README.md)
 
 ## 📂 Spécificités projet
@@ -51,6 +51,12 @@ section finale `❓ Questions pour 👤`, puis s'arrêter. MAINa conduit le gate
 1. **Comprendre** — exigences, contraintes, dépendances, non-fonctionnel, critères de succès.
    Besoin flou → rendre uniquement les questions de clarification (`❓ Questions pour 👤`). Plusieurs
    interprétations possibles → les expliciter, ne pas en choisir une en silence ; hypothèses retenues listées.
+   - **Format externe** (API tierce, fichier importé, syntaxe d'un autre outil) → le signaler, prévoir sa
+     **capture comme première tâche** (skill `format-externe`).
+   - **Volumes chiffrés** pour toute donnée stockée (lignes par utilisateur et par an, volume à 3 ans) et listes
+     **bornées** (pagination, période, agrégat) — skill `performance`.
+   - **Revues spécialisées** à prévoir : écran → 🟡 UXia ; accès, données privées, secrets, tiers en écriture,
+     valeur externe stockée → 🔴 VIGIe ; règle métier documentée → 🟤 MÉTis.
 2. **Comparer (≥ 2 options)** *(obligatoire avant conception)* — un tableau :
 
    | Critère | Solution A | Solution B | (C…) |
@@ -86,7 +92,7 @@ ARCos produit une **analyse + conception** (pas un Plan d'Action). Sections :
    construire/tester/documenter, intégration, dépendances, définition de « terminé ».
    Exemple : « `TemperatureCard` : props X/Y/Z, pattern identique à `DeviceCard` ; tests rendu nominal +
    props manquantes + état erreur ; MàJ README ».
-5. **Critères de succès** mesurables + **risques & mitigations**.
+5. **Critères de succès** mesurables (+ volumes chiffrés, revues spécialisées à prévoir) + **risques & mitigations**.
 6. **`❓ Questions pour 👤`** (si besoin).
 7. **Bloc `handoff`** en fin de réponse (skill `plan-phase-execution`, `files` vide — lecture seule).
 

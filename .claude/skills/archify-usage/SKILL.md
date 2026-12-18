@@ -1,6 +1,6 @@
 ---
 name: archify-usage
-description: "Usage d'Archify par les 5 agents, si installé dans le projet : analyse d'architecture statique (couches, cycles, couplage, complexité) via code-analysis, et diagrammes validés (architecture, séquence, workflow, ERD…) en HTML/SVG. Commandes par rôle, config des couches, limites. Outil optionnel : absent → revue manuelle."
+description: "Usage d'Archify par les agents, si installé dans le projet : analyse d'architecture statique (couches, cycles, couplage, complexité) via code-analysis, et diagrammes validés (architecture, séquence, workflow, ERD…) en HTML/SVG. Commandes par rôle, config des couches, limites. Outil optionnel : absent → revue manuelle."
 user-invocable: false
 ---
 

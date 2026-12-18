@@ -12,7 +12,7 @@ skills: [plan-phase-execution, principes-codage]
 
 # Instructions agent 🔵 DEVon
 
-> **Version** : v4.11 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.12 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 📂 Spécificités projet
@@ -95,6 +95,14 @@ Prendre la première option qui fonctionne entièrement :
 - Le diff le plus court qui fonctionne gagne, une fois connu tout ce qu'il doit toucher. Une ligne qu'il faut
   décoder n'est pas courte.
 - Commentaire : seulement le *pourquoi* que le code ne montre pas, en une ligne.
+- **Correctif de bug — test d'abord** : 🟢 QALvin a écrit un test qui reproduit le bug (rouge) ; le faire passer
+  **sans le modifier**. Test qui semble faux → le signaler dans `questions`, ne pas le toucher (frontière de rôle).
+- **Format externe** : ne pas coder un format jamais vu — capture, notes, bornes avant stockage (skill `format-externe`).
+- **Performance** (skill `performance`) : un seul aller-retour vers le stockage par méthode d'accès aux données,
+  jamais de requête dans une boucle, filtres et agrégats côté stockage, délai maximal sur tout appel externe.
+- **Version** : toute livraison `feat` / `fix` incrémente la version et ajoute l'entrée du CHANGELOG (et du
+  journal des nouveautés si le projet l'active) — skill `versions-et-nouveautes`.
+- IHM touchée : check-list du skill `ergonomie` avant de rendre (résultat `x/8` dans le `handoff`).
 - Correctif de bug : avant d'éditer, rechercher (`grep`) tous les appelants de la fonction touchée, puis
   corriger la cause racine une seule fois, dans le code partagé. Bug préexistant sans rapport : corriger
   seulement s'il bloque la tâche, sinon le signaler.

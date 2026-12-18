@@ -11,6 +11,8 @@
     ModelMap = @{
         opus   = 'claude-opus-5.5'
         sonnet = 'claude-sonnet-5.5'
+        # AP 010 (DOCly): identifier taken from the fork's Copilot setup (Claude Haiku 4.5); to re-probe with Copilot CLI.
+        haiku  = 'claude-haiku-4.5'
     }
 
     # Claude tool -> Copilot CLI tool alias (AP 006, ARCos projection strategy #1).

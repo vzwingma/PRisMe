@@ -2,9 +2,9 @@
 
 **Document :** `docs/plans/010_integration-fork-agents-revue.plan.md`
 **Date de création :** 2026-12-18
-**Statut :** ⏳ Planifié — Gate #0 (points ouverts) puis Gate #1 en attente
+**Statut :** 🔄 En cours — Phase 1
 **Objectif Prioritaire :** HIGH
-**ADR associé :** [`docs/adr/009-agents-revue-specialises.md`](../adr/009-agents-revue-specialises.md) — `Proposée` → `Acceptée` au Gate #1
+**ADR associé :** [`docs/adr/009-agents-revue-specialises.md`](../adr/009-agents-revue-specialises.md) — `Acceptée` (Gate #1, 2026-12-18)
 
 ---
 
@@ -53,16 +53,17 @@ consultés par MAINa **sur critère** (jamais systématiquement), valeurs projet
   `ergonomie` et `performance`, non préchargés, invoqués par les agents concernés ; valeurs et écarts du projet
   dans `conventions-<rôle>` ; même modèle qu'ADR 008). Alternative : modèles `docs/*.template.md` copiés par
   `/init-harness` dans chaque projet.
-- **G2 — Contenu des guides** : les fichiers `docs/ergonomie.md` et `docs/performance.md` du fork ne sont pas
+- **G2 — Contenu des guides** — ✅ 2026-12-18 : rédigés à partir du résumé § 8 (fichiers non fournis). Les fichiers `docs/ergonomie.md` et `docs/performance.md` du fork ne sont pas
   dans l'export. Les fournir, ou les rédiger à partir du résumé § 8 du document d'évolutions.
-- **G3 — Journal des nouveautés** : recommandation, règles 1-2 (SemVer, CHANGELOG) toujours, règles 3-6 (journal
+- **G3 — Journal des nouveautés** — ✅ 2026-12-18 : règles 1-2 (SemVer, CHANGELOG) toujours, règles 3-6 (journal
   JSON + test bloquant) seulement si le projet l'active dans `conventions-orchestrator`.
 
 ---
 
 ## 🛠️ Phases
 
-### Phase 1 — Harnais : agents, skills, workflow — ⏳ Planifié
+### Phase 1 — Harnais : agents, skills, workflow — ✅ Livrée (Gate #2 en attente)
+**Rapport :** [PHASE_1](010_reports/PHASE_1_COMPLETION_REPORT.md) — check-harness 0 erreur ; écart : compteurs et tables contrôlés mis à jour dès la phase 1
 **Contexte :** tout s'écrit dans `.claude/` ; `.github/` est régénéré (`scripts/sync-claude-to-github.ps1`), jamais édité.
 **Critères de réussite :**
 - ✅ 8 agents `.claude/agents/*.agent.md` avec `> **Version**`, couleur, modèle et skills préchargés
@@ -225,8 +226,9 @@ Phase 3 (docs)     → Gate #4 → release v1.0.0 → T3.4
 
 | Gate | Date | Objet | Décision 👤 | Notes |
 |---|---|---|---|---|
-| #0 | 2026-12-18 | Périmètre du fork | ✅ GO partiel | Points 1-5, 8 retenus ; 2c, 2d, 6, 7, 9 écartés ; G1 = skills optionnels ; G2, G3 ouverts |
-| #1 | — | Validation plan | ⏳ En attente | — |
+| #0 | 2026-12-18 | Périmètre du fork | ✅ GO partiel | Points 1-5, 8 retenus ; 2c, 2d, 6, 7, 9 écartés ; G1 = skills optionnels |
+| #0 bis | 2026-12-18 | G2, G3 | ✅ GO | Guides rédigés depuis le résumé ; journal optionnel par projet |
+| #1 | 2026-12-18 | Validation plan + ADR 009 | ✅ GO | ADR 009 `Acceptée` |
 
 ---
 

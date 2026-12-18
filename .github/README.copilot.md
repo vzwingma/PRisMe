@@ -17,13 +17,13 @@ Les Plans d'Action vivent dans `docs/plans/`, hors du dossier protégé (ADR 004
 
 ```
 .github/
-├── agents/                 # 5 agents + README
+├── agents/                 # 8 agents + README
 │   ├── Maina.agent.md      # ⚫ orchestratrice
 │   ├── Arcos.agent.md      # 🟠 architecture (consulté par MAINa, lecture seule)
 │   ├── Devon.agent.md      # 🔵 implémentation
 │   ├── Qalvin.agent.md     # 🟢 tests
 │   └── Docly.agent.md      # 🟣 documentation
-├── skills/                 # 21 skills : commandes, procédures, conventions par rôle
+├── skills/                 # 31 skills : commandes, procédures, conventions par rôle
 ├── CHANGELOG.md            # historique des versions des agents
 ├── PLANS.md                # guide des Plans d'Action
 ├── README.md               # ce fichier
@@ -95,7 +95,7 @@ créé depuis `<rôle>.template.md` par `/init-harness`, lu uniquement par l'age
 |---|---|
 | `PLANS.md` | Guide de création et d'exécution des Plans d'Action |
 | `docs/plans/README.md` | Index des plans et statut global |
-| `CHANGELOG.md` | Historique des versions des 5 agents |
+| `CHANGELOG.md` | Historique des versions des 8 agents |
 
 ---
 

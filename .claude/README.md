@@ -24,13 +24,13 @@ Les Plans d'Action vivent dans `docs/plans/`, hors du dossier protégé (ADR 004
 
 ```
 .claude/
-├── agents/                 # 5 agents + README
+├── agents/                 # 8 agents + README
 │   ├── Maina.agent.md      # ⚫ orchestratrice
 │   ├── Arcos.agent.md      # 🟠 architecture (consulté par MAINa, lecture seule)
 │   ├── Devon.agent.md      # 🔵 implémentation
 │   ├── Qalvin.agent.md     # 🟢 tests
 │   └── Docly.agent.md      # 🟣 documentation
-├── skills/                 # 21 skills : commandes, procédures, conventions par rôle
+├── skills/                 # 31 skills : commandes, procédures, conventions par rôle
 ├── CHANGELOG.md            # historique des versions des agents
 ├── PLANS.md                # guide des Plans d'Action
 ├── README.md               # ce fichier
@@ -52,7 +52,7 @@ Garde-fou Copilot : `.github/hooks/` (`guard.json`, `guard.ps1`, `guard.sh`, `gu
 <!-- claude-only -->
 ## 🔌 Distribution en plugin
 
-Le dépôt est aussi le plugin Claude Code **PRisMe** (`prisme`, marketplace `vzwingma`, `.claude-plugin/`) : 5 agents,
+Le dépôt est aussi le plugin Claude Code **PRisMe** (`prisme`, marketplace `vzwingma`, `.claude-plugin/`) : 8 agents,
 skills génériques (hors `conventions-*`) et hook `guard.sh`. Installation, snippet `settings.json`, cloud et
 migration depuis `vzw-agents` : [`PLUGIN.md`](../PLUGIN.md).
 
@@ -136,7 +136,7 @@ Installé en plugin, chaque commande prend le préfixe `prisme:` (`/prisme:init-
 |---|---|
 | `PLANS.md` | Guide de création et d'exécution des Plans d'Action |
 | `docs/plans/README.md` | Index des plans et statut global |
-| `CHANGELOG.md` | Historique des versions des 5 agents |
+| `CHANGELOG.md` | Historique des versions des 8 agents |
 
 ---
 

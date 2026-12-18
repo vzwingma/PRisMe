@@ -1,6 +1,6 @@
 ---
 name: maina-help
-description: "Aide du système multi-agents : rôle de MAINa, 5 agents, workflow strict avec gates humains #0→#4, commandes et format d'entrée attendu. Usage : /maina-help."
+description: "Aide du système multi-agents : rôle de MAINa, 8 agents, workflow strict avec gates humains #0→#4, commandes et format d'entrée attendu. Usage : /maina-help."
 ---
 
 # Skill : Aide Orchestration MAINa
@@ -17,7 +17,7 @@ Répondre à `/maina-help` avec les sections ci-dessous, sans lancer de travail.
 **Lancer MAINa** (agent principal uniquement, jamais en sous-agent) : `/agent MAINa` dans la session, ou
 `copilot --agent MAINa` au démarrage. `/maina <besoin>` rappelle ces commandes.
 
-## 2. Les 5 agents
+## 2. Les 8 agents
 
 ```
 ⚫ MAINa  — Maître orchestrateur : cadre, crée le Plan d'Action, délègue, tient les gates
@@ -25,6 +25,9 @@ Répondre à `/maina-help` avec les sections ci-dessous, sans lancer de travail.
 🔵 DEVon  — Développeur : implémente selon le plan validé
 🟢 QALvin — QA & tests : nominal + erreurs + limites, couverture
 🟣 DOCly  — Documentation : README, docs/, ADR en sync avec le code
+🟡 UXia   — Expérience utilisateur (lecture seule, si écran touché) : parcours, revue dans l'app lancée
+🔴 VIGIe  — Sécurité et confidentialité (lecture seule, si accès/secrets/tiers) : revue du diff
+🟤 MÉTis  — Règles métier (lecture seule, si règle documentée) : exemples chiffrés, vérification des tests
 ```
 
 Les sous-agents n'échangent pas directement avec 👤 : leurs questions arrivent dans une section
@@ -34,12 +37,15 @@ Les sous-agents n'échangent pas directement avec 👤 : leurs questions arriven
 
 ```
 1. Intake MAINa      — besoin + critères d'acceptation
-2. ARCos             — ≥ 2 options + recommandation     → 👤 Gate #0 (choix solution)
-3. MAINa             — Plan d'Action persisté           → 👤 Gate #1 (validation plan)
-4. DEVon             — implémentation + preuves         → 👤 Gate #2 (validation code)
-5. QALvin            — tests + couverture               → 👤 Gate #3 (validation tests)
-6. DOCly             — documentation                    → 👤 Gate #4 (clôture)
+2. ARCos (+UXia, MÉTis)  — ≥ 2 options + recommandation → 👤 Gate #0 (choix solution)
+3. MAINa                 — Plan d'Action persisté         → 👤 Gate #1 (validation plan)
+   [bug : QALvin écrit d'abord le test qui reproduit le bug, rouge]
+4. DEVon (+revues UXia, VIGIe) — implémentation + preuves → 👤 Gate #2 (validation code)
+5. QALvin (+vérif. MÉTis)     — tests + couverture       → 👤 Gate #3 (validation tests)
+6. DOCly                 — documentation, version         → 👤 Gate #4 (clôture)
 ```
+
+UXia, VIGIe et MÉTis ne sont consultés que si leur critère est rempli ; alors leur revue n'est jamais sautée.
 
 Chaque gate est consigné dans le « Journal des gates » du plan. Pas de parallélisation entre phases
 séparées par un gate.
@@ -54,6 +60,9 @@ séparées par un gate.
 | `/devon <tâche>` | Implémentation |
 | `/qalvin <cible>` | Tests |
 | `/docly <changements>` | Documentation |
+| `/uxia <écran>` | Audit UX d'un écran existant |
+| `/vigie <zone>` | Audit sécurité / confidentialité |
+| `/metis <règle>` | Règles métier, exemples chiffrés |
 | `/maina-help` | Cette aide |
 
 ## 5. Format minimal d'entrée

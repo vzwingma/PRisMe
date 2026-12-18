@@ -223,6 +223,10 @@ if (Test-Path $githubAgents) {
         if ($name -eq 'ARCos') {
             foreach ($t in @('edit', 'execute', 'agent')) { if ($t -in $tools) { Add-Err "$rel : ARCos (lecture seule) ne doit pas avoir l'outil '$t'" } }
         }
+        # AP 010: review agents read the repository and may run the app or checks, never edit nor delegate.
+        if ($name -in @('UXia', 'VIGIe', 'METis')) {
+            foreach ($t in @('edit', 'agent')) { if ($t -in $tools) { Add-Err "$rel : $name (revue, lecture seule) ne doit pas avoir l'outil '$t'" } }
+        }
         if ($fm.Contains('agents')) { Add-Err "$rel : champ 'agents' inexistant côté Copilot CLI (ignoré avec avertissement)" }
         if ($name -eq 'MAINa' -and (Get-ScalarValue $fm['disable-model-invocation']) -ne 'true') {
             Add-Err "$rel : MAINa doit porter 'disable-model-invocation: true' (agent principal uniquement, jamais délégué)"

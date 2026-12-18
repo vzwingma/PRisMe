@@ -301,7 +301,7 @@ Après configuration, vérifier que :
 - [ ] `.claude/CLAUDE.md` existe et est customisé ✅
 - [ ] `.claude/PLANS.md` est accessible ✅
 <!-- claude-only -->
-- [ ] `/agents` liste les 5 agents (modèle, outils) ✅
+- [ ] `/agents` liste les 8 agents (modèle, outils) ✅
 - [ ] `/hooks` affiche le hook `guard.sh` (après redémarrage de session) ✅
 <!-- /claude-only -->
 - [ ] `/maina-help` répond <!-- copilot-only et `copilot --agent MAINa` démarre --> ✅

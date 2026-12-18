@@ -1,6 +1,6 @@
 # Instructions Claude — PRisMe, système multi-agents
 
-> Harnais multi-agents pour Claude Code (CLI, app desktop, IDE) : 5 agents, workflow strict à gates humains.
+> Harnais multi-agents pour Claude Code (CLI, app desktop, IDE) : 8 agents, workflow strict à gates humains.
 > Ce fichier décrit **ce dépôt transverse** ; template pour les projets : `.claude/CLAUDE.template.md`.
 
 ## 🗿 Mode communication
@@ -82,7 +82,7 @@ Chaque agent lit son fichier `.claude/instructions/<rôle>.instructions.md` (`or
 | `adr-writing` | procédure (ARCos, DOCly) | Rédaction ADR, cycle de vie du statut |
 | `parallel-guide` | procédure | Parallélisation au sein d'une phase |
 | `principes-codage` | principes (ARCos, DEVon, QALvin) | Hypothèses explicites, simplicité, diff chirurgical, critères vérifiables |
-| `graphify-usage`, `archify-usage` | outils d'analyse optionnels (5 agents) | Knowledge graph Graphify ; analyse d'architecture + diagrammes Archify (ADR 008) |
+| `graphify-usage`, `archify-usage` | outils d'analyse optionnels (tous agents) | Knowledge graph Graphify ; analyse d'architecture + diagrammes Archify (ADR 008) |
 <!-- claude-only -->| `conventions-<rôle>` | conventions projet | Valeurs projet par agent |<!-- /claude-only -->
 
 ### Commandes
