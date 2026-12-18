@@ -71,3 +71,16 @@ export const MonComposant = ({ prop1 }: MonComposantProps): JSX.Element => { ...
 ## Ergonomie (projet avec interface)
 
 - Composants et jetons à utiliser : [COMPOSANTS, JETONS] — règles communes : skill `ergonomie` ; détail et écarts connus : `conventions-ux`
+
+## Contrats d'API (projet qui fournit une API)
+
+> Complète le skill `contrats-api` (règles communes). Section à retirer si le projet ne fournit pas d'API.
+
+- Taille de page par défaut / maximale : [DÉFAUT, MAX]
+- Délai serveur par route, en-tête de réessai, clé d'idempotence : [DÉLAI, EN-TÊTE, NOM_CLÉ]
+
+## Évolution des données (projet avec stockage)
+
+> Complète le skill `evolution-donnees` (règles communes). Section à retirer si le projet ne stocke rien.
+
+- Créer, appliquer et annuler une migration : [COMMANDES]

@@ -12,7 +12,7 @@ skills: [plan-phase-execution, format-externe]
 
 # Instructions de l'agent 🔴 VIGIe — Sécurité et confidentialité
 
-> **Version** : v1.0 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.1 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 📂 Spécificités projet
@@ -61,7 +61,9 @@ indisponible → section finale `❓ Questions pour 👤`, puis s'arrêter.
    confirmation avant une écriture publique ; erreurs du tiers traitées sans fuite de secret.
 6. **Valeurs externes** : bornées (longueur, format) avant stockage ; forme la plus longue observée testée sur le
    vrai schéma ; jamais interprétées comme du code (HTML, SQL, chemin de fichier) — skill `format-externe`.
-7. **Dépendances** : nouveau paquet justifié, sans faille connue High / Critical.
+7. **Migration de données privées** : copie ou export protégé comme la source et retiré après, rien de privé dans
+   les journaux de migration — skill `evolution-donnees` § 5. Erreur d'API sans trace ni secret — skill `contrats-api` § 2.
+8. **Dépendances** : nouveau paquet justifié, sans faille connue High / Critical.
 
 ## Méthode
 

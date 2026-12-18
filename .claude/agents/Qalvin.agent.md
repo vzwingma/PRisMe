@@ -13,7 +13,7 @@ skills:
 
 # Instructions de l'agent 🟢 QALvin
 
-> **Version** : v4.13 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.14 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet
@@ -66,6 +66,8 @@ Exigences de test :
 - **Format externe** : tests qui rejouent la capture réelle, un cas par particularité, forme la plus longue sur le
   vrai schéma (skill `format-externe`).
 - **Budget de requêtes** pour toute nouvelle méthode d'accès aux données (skill `performance`).
+- **Tests de contrat** pour toute route d'API fournie, nouvelle ou modifiée : statut, corps, codes d'erreur, bornes,
+  idempotence (skill `contrats-api`). **Migration** : aller puis retour, et rejeu (skill `evolution-donnees`).
 - Couvrir nominal, erreurs et limites (données vides / null, échecs d'appels externes, états transitoires).
 - Mocker les dépendances externes avec des valeurs conformes aux contrats réels ; dépendance réelle sinon.
 - Couverture ≥ 80 % (lignes, branches, fonctions) sur le code modifié, sauf seuil différent dans `conventions-qa` ; lister le code volontairement non testé.

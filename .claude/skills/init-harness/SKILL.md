@@ -63,8 +63,10 @@ leurs placeholders :
 | `.claude/skills/conventions-securite/SKILL.md` | 🔴 VIGIe | propriétaire des données, autorisations, secrets, services externes, décisions prises |
 | `.claude/skills/conventions-metier/SKILL.md` | 🟤 MÉTis | sources des règles, expert humain, précisions et arrondis |
 
-Sections transverses : « Performance » (architect, dev, qa ; skill `performance`), « Versions » et « Revues
-spécialisées » (orchestrator ; skill `versions-et-nouveautes`).
+Sections transverses : « Performance » (architect, dev, qa ; skill `performance`), « Contrats d'API »
+(architect, dev, qa ; skill `contrats-api`), « Évolution des données » (architect, dev, qa, securite ; skill
+`evolution-donnees`), « Versions » et « Revues spécialisées » (orchestrator ; skill `versions-et-nouveautes`).
+Projet sans API ou sans stockage : retirer la section correspondante.
 
 Remplacer aussi `[NOM_DU_PROJET]` dans le `description` du frontmatter. Retirer la mention « Template »
 une fois tous les placeholders remplis.

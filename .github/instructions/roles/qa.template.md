@@ -67,3 +67,16 @@ test('affiche le libellé', () => { render(<MonComposant />); expect(screen.getB
 - Volumes de référence : [VOLUMES, ex. lignes par utilisateur et par an]
 - Couche d'accès aux données et outil de comptage des requêtes : [COUCHE, OUTIL]
 - Seuils (pagination, délai d'appel externe) : [SEUILS]
+
+## Contrats d'API (projet qui fournit une API)
+
+> Complète le skill `contrats-api` (règles communes). Section à retirer si le projet ne fournit pas d'API.
+
+- Outil et emplacement des tests de contrat : [OUTIL, CHEMIN]
+
+## Évolution des données (projet avec stockage)
+
+> Complète le skill `evolution-donnees` (règles communes). Section à retirer si le projet ne stocke rien.
+
+- Jeu de données de test pour l'aller-retour (fictif, avec cas limites) : [CHEMIN]
+- Commande de test aller / retour / rejeu : [COMMANDE]

@@ -402,7 +402,7 @@ function Invoke-S1 {
         'maina', 'arcos', 'devon', 'qalvin', 'docly', 'gate-protocol', 'plan-creation',
         'plan-phase-execution', 'adr-writing', 'parallel-guide', 'init-harness',
         'update-harness', 'maina-help', 'uxia', 'vigie', 'metis', 'format-externe',
-        'versions-et-nouveautes', 'ergonomie', 'performance'
+        'versions-et-nouveautes', 'ergonomie', 'performance', 'contrats-api', 'evolution-donnees'
     )
     foreach ($skill in $expectedSkills) {
         Add-Assertion -Scenario $scenario -Assertion "skill découvert : $skill" -Passed ($skillCall.Output -match "(?im)^\s*$([regex]::Escape($skill))\s+-")
