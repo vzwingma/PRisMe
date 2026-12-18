@@ -94,14 +94,23 @@ file 0 'docs/adr/004-choix.md' DOCly Write
 file 0 'docs/plans/README.md' MAINa
 file 0 'docs/adr/004-choix.md' MAINa
 file 2 'src/app.ts' MAINa Write
+file 2 'src/app.ts' UXia
+file 2 'docs/plans/005_reports/PHASE_1_COMPLETION_REPORT.md' UXia Write
+file 2 'README.md' VIGIe
+file 2 'src/app.test.ts' VIGIe Write
+file 2 'docs/ARCHITECTURE.md' METis
+file 2 'src/app.ts' METis Write
 file 0 'src/app.ts'
+run 0 "Write UXia: capture outside project" "{\"tool_name\":\"Write\",\"cwd\":\"$(json_escape "$fixture")\",\"agent_type\":\"UXia\",\"tool_input\":{\"file_path\":\"/elsewhere/scratch/capture.png\",\"content\":\"x\"}}"
 run 0 "Write QALvin: outside project" "{\"tool_name\":\"Write\",\"cwd\":\"$(json_escape "$fixture")\",\"agent_type\":\"QALvin\",\"tool_input\":{\"file_path\":\"/elsewhere/scratch/notes.md\",\"content\":\"x\"}}"
 
 echo "== plugin install (agent prefix, role-boundaries.conf from the plugin)"
 file 2 'src/app.test.ts' prisme:DEVon
 file 0 'src/app.test.ts' prisme:QALvin
+file 2 'src/app.ts' prisme:METis
 mv "$fixture/.claude/hooks/role-boundaries.conf" "$fixture/role-boundaries.conf.bak"
 file 0 'src/app.test.ts' DEVon                                  # no conf, no plugin: unrestricted
+file 0 'src/app.ts' UXia                                       # defect reintroduced: without the conf, UXia could write
 CLAUDE_PLUGIN_ROOT="$repo" file 2 'src/app.test.ts' prisme:DEVon  # falls back to the plugin's conf
 mv "$fixture/role-boundaries.conf.bak" "$fixture/.claude/hooks/role-boundaries.conf"
 

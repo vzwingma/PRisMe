@@ -155,6 +155,15 @@ Assert-Match 'SendMessage warns' "SendMessage.*not projected" $dropWarningText
 Assert-Match 'Skill warns' "Skill.*not projected" $dropWarningText
 Assert-Match 'unknown tool warns' "UnknownTool.*no Copilot mapping" $dropWarningText
 
+Write-Host '== AP 010: Haiku alias and review agents'
+$doclySource = "---${nl}name: DOCly${nl}description: `"Docs`"${nl}model: haiku${nl}tools: Read, Edit, Write, Grep, Glob, Skill${nl}---${nl}${nl}Body${nl}"
+$doclyFm = Get-FrontmatterEntries (Split-Frontmatter (New-CopilotAgentContent -SourceContent $doclySource -Mapping $mapping)).Frontmatter
+Assert-Equal 'haiku alias -> Copilot catalog id' 'claude-haiku-5.5' $doclyFm['model']
+$vigieSource = "---${nl}name: VIGIe${nl}description: `"Revue`"${nl}model: sonnet${nl}tools: Read, Grep, Glob, Bash, Skill${nl}skills:${nl}  - conventions-securite${nl}  - format-externe${nl}  - prisme:format-externe${nl}---${nl}${nl}Body${nl}"
+$vigieFm = Get-FrontmatterEntries (Split-Frontmatter (New-CopilotAgentContent -SourceContent $vigieSource -Mapping $mapping)).Frontmatter
+Assert-Equal 'review agent tools: no edit, no agent' '[read, search, execute]' $vigieFm['tools']
+Assert-Equal 'review agent skills without conventions and plugin duplicates' '[format-externe]' $vigieFm['skills']
+
 $arcosSource = "---${nl}name: ARCos${nl}description: `"Read only`"${nl}model: opus${nl}tools: Read, Grep, Glob, WebFetch, WebSearch${nl}skills:${nl}  - conventions-architect${nl}---${nl}${nl}Body${nl}"
 $arcosOutput = New-CopilotAgentContent -SourceContent $arcosSource -Mapping $mapping
 $arcosFm = Get-FrontmatterEntries (Split-Frontmatter $arcosOutput).Frontmatter
@@ -362,6 +371,17 @@ Assert-True 'tool defect makes check fail' ($toolCheck.ExitCode -ne 0)
 Assert-Match 'check detects tool outside contract' "outil 'vscode' hors contrat" $toolCheck.Output
 Assert-Match 'check detects ARCos edit capability' "ARCos.*outil 'edit'" $toolCheck.Output
 
+$vigiePath = Join-Path $checkRoot '.github\agents\Vigie.agent.md'
+$vigieOriginal = Get-TestFileText $vigiePath
+$vigieMutated = $vigieOriginal -replace '(?m)^tools: \[read, search, execute\]\r?$', 'tools: [read, search, execute, edit]'
+Write-TestFile -Path $vigiePath -Content $vigieMutated
+Assert-True 'VIGIe defect was injected in copy' ($vigieMutated -ne $vigieOriginal)
+$reviewCheck = Invoke-TestPowerShell -ScriptPath $checkScript -Arguments @('-SkipSync')
+Write-CheckEvidence -Label 'review agent' -Result $reviewCheck -Pattern 'VIGIe'
+Assert-True 'review agent defect makes check fail' ($reviewCheck.ExitCode -ne 0)
+Assert-Match 'check detects review agent edit capability' "VIGIe \(revue, lecture seule\).*outil 'edit'" $reviewCheck.Output
+Write-TestFile -Path $vigiePath -Content $vigieOriginal
+
 $devonPath = Join-Path $checkRoot '.github\agents\Devon.agent.md'
 $devonMutated = (Get-TestFileText $devonPath) -replace '(?m)^tools:.*\r?\n', ''
 Write-TestFile -Path $devonPath -Content $devonMutated
@@ -422,6 +442,8 @@ $coverageCases = @(
     'Harness paths: anchored, any-depth, glob, negation, and plain file',
     'Harness paths: recursion pruning before returned file enumeration',
     'check-harness: out-of-contract tool and ARCos mutation',
+    'Sync: haiku alias and review agent projection (AP 010)',
+    'check-harness: review agent edit capability (AP 010)',
     'check-harness: missing tools',
     'check-harness: raw alias and wrong model case',
     'check-harness: agents field, MAINa flag, skills drift, orphan skill, and stale rendering',

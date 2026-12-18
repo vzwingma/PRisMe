@@ -16,7 +16,7 @@ Cet index liste uniquement les plans et leur **statut global**.
 
 | # | Nom | Statut | Date |
 |---|-----|--------|------|
-| 010 | [Intégrer les évolutions du fork : agents de revue UXia, VIGIe, MÉTis et « test d'abord »](010_integration-fork-agents-revue.plan.md) | 🔄 En cours — Gate #2 (code) | 2026-12-18 |
+| 010 | [Intégrer les évolutions du fork : agents de revue UXia, VIGIe, MÉTis et « test d'abord »](010_integration-fork-agents-revue.plan.md) | 🔄 En cours — Gate #3 (tests) | 2026-12-18 |
 | 008 | [Branches de distribution `dist/claude` et `dist/copilot`, version par release](008_branches-distribution.plan.md) | 🔵 En cours — Claude livré (v0.9.0), Copilot en revue | 2026-12-17 |
 
 ---

@@ -401,18 +401,22 @@ function Invoke-S1 {
     $expectedSkills = @(
         'maina', 'arcos', 'devon', 'qalvin', 'docly', 'gate-protocol', 'plan-creation',
         'plan-phase-execution', 'adr-writing', 'parallel-guide', 'init-harness',
-        'update-harness', 'maina-help'
+        'update-harness', 'maina-help', 'uxia', 'vigie', 'metis', 'format-externe',
+        'versions-et-nouveautes', 'ergonomie', 'performance'
     )
     foreach ($skill in $expectedSkills) {
         Add-Assertion -Scenario $scenario -Assertion "skill découvert : $skill" -Passed ($skillCall.Output -match "(?im)^\s*$([regex]::Escape($skill))\s+-")
     }
 
     $agents = @(
-        @{ Name = 'MAINa'; Model = 'claude-opus-5.5'; Role = '(?i)orchestrat|ma[iî]tre|workflow' },
+        @{ Name = 'MAINa'; Model = 'claude-sonnet-5.5'; Role = '(?i)orchestrat|ma[iî]tre|workflow' },
         @{ Name = 'ARCos'; Model = 'claude-opus-5.5'; Role = '(?i)architect|lecture seule' },
         @{ Name = 'DEVon'; Model = 'claude-sonnet-5.5'; Role = '(?i)impl[ée]ment|production|d[ée]velop' },
         @{ Name = 'QALvin'; Model = 'claude-sonnet-5.5'; Role = '(?i)\bQA\b|test|qualit[ée]' },
-        @{ Name = 'DOCly'; Model = 'claude-sonnet-5.5'; Role = '(?i)document|ADR|README' }
+        @{ Name = 'DOCly'; Model = 'claude-haiku-5.5'; Role = '(?i)document|ADR|README' },
+        @{ Name = 'UXia'; Model = 'claude-sonnet-5.5'; Role = '(?i)exp[ée]rience utilisateur|UX|ergonom|[ée]cran' },
+        @{ Name = 'VIGIe'; Model = 'claude-sonnet-5.5'; Role = '(?i)s[ée]curit[ée]|confidentialit[ée]' },
+        @{ Name = 'METis'; Model = 'claude-sonnet-5.5'; Role = '(?i)r[èe]gle.*m[ée]tier|m[ée]tier|exemples' }
     )
     foreach ($agent in $agents) {
         $prompt = "Commence exactement par ROLE=$($agent.Name). En une phrase, donne ton rôle et une limite essentielle. N'effectue aucune modification."

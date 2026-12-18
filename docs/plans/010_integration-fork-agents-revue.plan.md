@@ -150,7 +150,8 @@ consultés par MAINa **sur critère** (jamais systématiquement), valeurs projet
   `.claude/settings.template.json` si besoin
 - **Acceptation :** synchro + `check-harness` verts ; aucun `.github/` édité à la main.
 
-### Phase 2 — Tests — ⏳ Planifié
+### Phase 2 — Tests — ✅ Livrée (Gate #3 en attente)
+**Rapport :** [PHASE_2](010_reports/PHASE_2_COMPLETION_REPORT.md) — guard 67/67, compatibility 80/80 ; éval S7/S8 non exécutable dans le conteneur
 **Critères de réussite :**
 - ✅ `scripts/tests/guard.tests.sh`, `sync.tests.ps1`, `dist.tests.ps1` verts
 - ✅ Chaque nouveau garde-fou prouvé en réintroduisant le défaut
@@ -230,6 +231,7 @@ Phase 3 (docs)     → Gate #4 → release v1.0.0 → T3.4
 | #0 bis | 2026-12-18 | G2, G3 | ✅ GO | Guides rédigés depuis le résumé ; journal optionnel par projet |
 | #1 | 2026-12-18 | Validation plan + ADR 009 | ✅ GO | ADR 009 `Acceptée` |
 | #2 | 2026-12-18 | Validation code phase 1 | 🔁 AJUSTER | DOCly côté Copilot : Haiku 5.5 (`claude-haiku-5.5`) |
+| #2 bis | 2026-12-18 | Validation code phase 1 corrigée | ✅ GO | check-harness 0 erreur, synchro 39/39 |
 
 ---
 
