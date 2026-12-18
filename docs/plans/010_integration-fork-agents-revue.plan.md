@@ -168,7 +168,8 @@ consultés par MAINa **sur critère** (jamais systématiquement), valeurs projet
 - **Agent :** 🟢 QALvin · **Fichier(s) :** `scripts/tests/eval-scenarios.ps1`, `eval-copilot-scenarios.ps1`
 - **Couvrir :** 8 agents et leurs modèles ; scénario « correctif » : MAINa délègue d'abord à QALvin.
 
-### Phase 3 — Documentation et release — ⏳ Planifié
+### Phase 3 — Documentation et release — ✅ Livrée (Gate #4 en attente)
+**Rapport :** [PHASE_3](010_reports/PHASE_3_COMPLETION_REPORT.md) — check-harness 0 erreur ; T3.4 : 2 guides candidats (API, évolution des données)
 
 #### T3.1 - Mettre à jour la vue transverse
 - **Agent :** 🟣 DOCly · **Fichier(s) :** `.claude/CLAUDE.md`, `.claude/CLAUDE.template.md`, `.claude/agents/README.md`,
@@ -232,6 +233,7 @@ Phase 3 (docs)     → Gate #4 → release v1.0.0 → T3.4
 | #1 | 2026-12-18 | Validation plan + ADR 009 | ✅ GO | ADR 009 `Acceptée` |
 | #2 | 2026-12-18 | Validation code phase 1 | 🔁 AJUSTER | DOCly côté Copilot : Haiku 5.5 (`claude-haiku-5.5`) |
 | #2 bis | 2026-12-18 | Validation code phase 1 corrigée | ✅ GO | check-harness 0 erreur, synchro 39/39 |
+| #3 | 2026-12-18 | Validation tests phase 2 | ✅ GO | guard 67/67, compatibility 80/80 ; S7/S8 à lancer sur poste authentifié |
 
 ---
 

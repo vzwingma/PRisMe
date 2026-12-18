@@ -57,7 +57,11 @@ Nouveau projet
             ├── 🟠 ARCos  ← conventions-architect + docs/ARCHITECTURE.md
             ├── 🔵 DEVon  ← conventions-dev
             ├── 🟢 QALvin ← conventions-qa
-            └── 🟣 DOCly  ← conventions-doc
+            ├── 🟣 DOCly  ← conventions-doc
+            └── revues sur critère (lecture seule, ADR 009) :
+                ├── 🟡 UXia   ← conventions-ux + skill ergonomie
+                ├── 🔴 VIGIe  ← conventions-securite + skill format-externe
+                └── 🟤 MÉTis  ← conventions-metier
 ```
 
 ### Principes architecturaux
@@ -88,8 +92,8 @@ dérive. VS Code et cloud agent sont hors périmètre de cette vérification. Vo
 
 Le mapping dérive `Read` → `read`, `Grep`/`Glob` → `search`, `WebFetch`/`WebSearch` → `web`, `Edit`/`Write`
 → `edit`, `Bash` → `execute`, `TodoWrite` → `todo` et `Agent` → `agent`. `AskUserQuestion`, `SendMessage`
-et `Skill` sont signalés et non projetés. ARCos reçoit `[read, search, web]`. Les alias source donnent
-`opus` → `claude-opus-5.5` et `sonnet` → `claude-sonnet-5.5`; un modèle inconnu peut avertir, revenir au
+et `Skill` sont signalés et non projetés. ARCos reçoit `[read, search, web]` ; UXia, VIGIe et MÉTis jamais `edit` ni `agent`. Les alias source donnent
+`opus` → `claude-opus-5.5`, `sonnet` → `claude-sonnet-5.5` et `haiku` → `claude-haiku-5.5` ; un modèle inconnu peut avertir, revenir au
 défaut et conserver un code `0`.
 
 Le champ Claude `skills:` devient le champ Copilot `skills:` (préchargement vérifié avec la CLI `1.0.128-0`,
@@ -169,7 +173,7 @@ Les règles absolues de `CLAUDE.md` sont **appliquées par l'outil**, pas seulem
 |---|---|---|
 | `permissions.deny` / `ask` | `.claude/settings.json` (template : `settings.template.json`) | Commandes destructives Bash/PowerShell, fichiers sensibles (`.env*`), chemins `.copilotignore` (`Read()`/`Edit()`, best-effort sur Grep/Glob) ; `git rm` → confirmation |
 | Hook `PreToolUse` | `.claude/hooks/guard.sh` | Formes invisibles aux règles (`sh -c "rm …"`, `/bin/rm`, `git -C . reset --hard`, SQL `DROP`/`TRUNCATE`/`DELETE` sans `WHERE`), commandes et écritures visant `.copilotignore` |
-| Frontières de rôle | `.claude/hooks/role-boundaries.conf` (lu par le hook) | DEVon ≠ tests/docs, QALvin = tests seulement, DOCly = docs seulement, MAINa = plans + statut ADR (champ `agent_type`) |
+| Frontières de rôle | `.claude/hooks/role-boundaries.conf` (lu par le hook) | DEVon ≠ tests/docs, QALvin = tests seulement, DOCly = docs seulement, MAINa = plans + statut ADR, UXia / VIGIe / METis = aucune écriture (champ `agent_type`) |
 
 Hook en bash pur (aucun sous-processus, ~0,2 s par appel sous Git Bash), limité à Bash/PowerShell/Edit/Write/NotebookEdit ;
 tests : `bash scripts/tests/guard.tests.sh`. Côté Copilot CLI, aucune garde native déterministe n'est annoncée :
@@ -264,6 +268,7 @@ bloquent si ce contrôle échoue, refusent l'écrasement et publient via `.parti
 | Version | Date | Changements majeurs |
 |---|---|---|
 | v5.0 | 2026-10-12 | Claude-first (ADR 003) : `.claude/` source, Copilot généré, OpenCode retiré ; agents à frontmatter natif ; conventions par rôle en skills préchargés ; commandes `/init-harness`, `/update-harness` ; garde-fous déterministes (`settings.json` + hook `guard.sh`, frontières de rôle) ; gates outillés (`gate-protocol`, handoff) ; contrôles automatiques (`check-harness`, CI) |
+| AP 010 | 2026-12-18 | 8 agents : 🟡 UXia, 🔴 VIGIe, 🟤 MÉTis (revues sur critère, lecture seule, ADR 009) ; correctif « test d'abord » ; skills `format-externe`, `versions-et-nouveautes`, `ergonomie`, `performance` ; MAINa `sonnet`, DOCly `haiku` |
 | AP 006 | 2026-10-15 | Projection documentée et vérifiée pour GitHub Copilot CLI uniquement ; limites de guards, exclusions, rôles, skills, modèles et gates explicitées ; versions d'agents inchangées |
 | v4.0 | 2026-06-29 | Modèle miroir : `.github/` source → `.claude/` généré (sync) ; ADR 002 ; ARCos recentré (MAINa crée le plan) |
 | v3.2 | 2026-06-25 | Ajout MAINa (maître-orchestrateur) ; rationalisation agents ; skills `maina-help`, `compact-context` |

@@ -11,7 +11,8 @@
 ### Pourquoi ce nom
 
 - **Prisme** : une demande entre, et elle est décomposée en couleurs, une par agent (⚫ MAINa, 🟠 ARCos,
-  🔵 DEVon, 🟢 QALvin, 🟣 DOCly). L'équipe peut grandir sans changer de nom : chaque nouvel agent ajoute une couleur.
+  🔵 DEVon, 🟢 QALvin, 🟣 DOCly, 🟡 UXia, 🔴 VIGIe, 🟤 MÉTis). L'équipe peut grandir sans changer de nom : chaque
+  nouvel agent ajoute une couleur.
 - **PR is Me** : la pull request, c'est moi. Aucun agent n'avance sans décision explicite du 👤 Développeur humain
   à chaque gate.
 
@@ -24,6 +25,9 @@
 | 🔵 **DEVon** | Implémentation de la phase validée, par le plus petit changement complet | code de production |
 | 🟢 **QALvin** | Tests : nominal, erreurs, cas limites, couverture | tests |
 | 🟣 **DOCly** | Documentation : README, `docs/`, ADR | documentation |
+| 🟡 **UXia** | Expérience utilisateur, si un écran change : parcours au cadrage, revue dans l'application lancée | rien (revue) |
+| 🔴 **VIGIe** | Sécurité et confidentialité, si accès, données privées, secrets ou tiers sont touchés : revue du diff | rien (revue) |
+| 🟤 **MÉTis** | Règles métier, si une règle documentée est touchée : exemples chiffrés, vérification des tests | rien (revue) |
 
 Chaque agent est cantonné à son périmètre par le garde-fou (`.claude/hooks/guard.sh` + `role-boundaries.conf`).
 
@@ -32,21 +36,25 @@ Chaque agent est cantonné à son périmètre par le garde-fou (`.claude/hooks/g
 ```
 👤 besoin → ⚫ MAINa + 🟠 ARCos (options)  → Gate #0 choix de solution
           → ⚫ MAINa (Plan d'Action, ADR)  → Gate #1 validation du plan
-          → 🔵 DEVon (code + revue auto)    → Gate #2 validation du code
-          → 🟢 QALvin (tests)               → Gate #3 validation des tests
+            [bug : 🟢 QALvin écrit d'abord le test qui le reproduit]
+          → 🔵 DEVon (code + revue auto)    → [🟡 UXia, 🔴 VIGIe] → Gate #2 validation du code
+          → 🟢 QALvin (tests)               → [🟤 MÉTis]          → Gate #3 validation des tests
           → 🟣 DOCly (docs, ADR acceptée)   → Gate #4 clôture
 ```
 
 À chaque gate, MAINa présente le livrable et ses preuves, puis demande **GO / AJUSTER / STOP**. Aucun gate n'est
-sauté ni présumé (skill `gate-protocol`).
+sauté ni présumé (skill `gate-protocol`). UXia, VIGIe et MÉTis ne sont consultées que si leur sujet est touché ;
+alors leur revue n'est jamais sautée (ADR 009).
 
 ### Ce que fournit le plugin `prisme`
 
 - les 8 agents : `prisme:MAINa`, `prisme:ARCos`, `prisme:DEVon`, `prisme:QALvin`, `prisme:DOCly`, `prisme:UXia`, `prisme:VIGIe`, `prisme:METis` ;
 - les commandes : `/prisme:maina`, `/prisme:arcos`, `/prisme:devon`, `/prisme:qalvin`, `/prisme:docly`,
-  `/prisme:maina-help`, `/prisme:init-harness`, `/prisme:update-harness` ;
+  `/prisme:uxia`, `/prisme:vigie`, `/prisme:metis`, `/prisme:maina-help`, `/prisme:init-harness`,
+  `/prisme:update-harness` ;
 - les procédures préchargées par les agents : `plan-creation`, `plan-phase-execution`, `gate-protocol`,
-  `parallel-guide`, `adr-writing`, `principes-codage` ;
+  `parallel-guide`, `adr-writing`, `principes-codage`, `format-externe`, `versions-et-nouveautes` ;
+- les guides optionnels `ergonomie` et `performance` (règles mesurables) ;
 - les usages d'outils d'analyse **optionnels**, invoqués si l'outil est présent : `graphify-usage` (knowledge
   graph Graphify), `archify-usage` (analyse d'architecture et diagrammes Archify) ;
 - le garde-fou `PreToolUse` (commandes destructives, chemins exclus, frontières de rôle).

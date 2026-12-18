@@ -47,9 +47,9 @@ Rôle : Comprendre besoin, créer le Plan d'Action, orchestrer workflow strict, 
 3. Gate #0 → Choix solution par développeur
 4. MAINa → Crée le Plan d'Action
 5. Gate #1 → Validation plan
-6. DEVon → Implémentation
+6. DEVon → Implémentation (bug : test rouge de QALvin d'abord) + revues UXia / VIGIe si concernées
 7. Gate #2 → Validation code
-8. QALvin → Tests
+8. QALvin → Tests + vérification MÉTis si concernée
 9. Gate #3 → Validation tests
 10. DOCly → Documentation
 11. Gate #4 → Clôture
@@ -149,6 +149,36 @@ Rôle : Documentation après code + tests validés.
 
 ---
 
+### 🟡 [UXia](./Uxia.agent.md) — Expérience utilisateur (sur critère)
+
+**Quand** : un écran est créé ou modifié ; audit d'une page : `/uxia`
+
+Rôle : parcours et écrans au cadrage (avec ARCos) ; revue dans l'application lancée avant Gate #2 (largeurs
+téléphone / ordinateur, thèmes, mesures DOM, check-list du skill `ergonomie`). Constats classés avec preuve.
+- ❌ N'écrit aucun fichier du dépôt (hook `deny *`)
+
+---
+
+### 🔴 [VIGIe](./Vigie.agent.md) — Sécurité et confidentialité (sur critère)
+
+**Quand** : authentification, autorisations, isolation, données privées, secrets, service externe, valeur externe
+stockée ; audit : `/vigie`
+
+Rôle : revue du diff avant Gate #2 sur 7 points de contrôle, constats avec `fichier:ligne` et scénario.
+- ❌ N'écrit aucun fichier, n'affiche jamais un secret
+
+---
+
+### 🟤 [MÉTis](./Metis.agent.md) — Règles métier (sur critère)
+
+**Quand** : une règle métier documentée est touchée ; analyse : `/metis`
+
+Rôle : règles citées avec leur source et exemples d'acceptation chiffrés au cadrage ; vérification des tests avant
+Gate #3 (résultat exact, précision).
+- ❌ N'invente jamais une règle ; n'écrit aucun fichier
+
+---
+
 ## 📋 Workflow typique
 
 ```
@@ -160,9 +190,9 @@ Rôle : Documentation après code + tests validés.
     ↓
 ⚫ MAINa crée Plan d'Action → ✅ validation développeur (Gate #1)
     ↓
-🔵 DEVon implémente → ✅ validation développeur (Gate #2)
+🔵 DEVon implémente (+ 🟡 UXia, 🔴 VIGIe) → ✅ validation développeur (Gate #2)
     ↓
-🟢 QALvin écrit tests → ✅ validation développeur (Gate #3)
+🟢 QALvin écrit tests (+ 🟤 MÉTis) → ✅ validation développeur (Gate #3)
     ↓
 🟣 DOCly synchronise docs → ✅ validation développeur (Gate #4)
     ↓

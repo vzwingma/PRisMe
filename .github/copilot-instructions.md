@@ -32,6 +32,9 @@ Créés dans même lot que implémentation, pas après coup.
 | 🔵 **DEVon** | Implémentation dans le périmètre du plan | Code + preuves (build, lint, tests existants) |
 | 🟢 **QALvin** | Tests nominal / erreurs / limites | Tests verts, couverture, détection de régression |
 | 🟣 **DOCly** | Documentation | README, `docs/`, ADR à jour |
+| 🟡 **UXia** | Expérience utilisateur, sur critère (écran touché), lecture seule | Parcours au cadrage, revue dans l'app lancée avant Gate #2 |
+| 🔴 **VIGIe** | Sécurité et confidentialité, sur critère (accès, secrets, tiers…), lecture seule | Revue du diff avant Gate #2 |
+| 🟤 **MÉTis** | Règles métier, sur critère (règle documentée), lecture seule | Exemples chiffrés au cadrage, vérification des tests avant Gate #3 |
 
 Configuration (modèle, outils, skills Copilot préchargés) : [`agents/README.md`](agents/README.md) · versions : [`CHANGELOG.md`](CHANGELOG.md).
 Les sous-agents ne s'adressent pas au 👤 : questions + bloc `handoff` rendus à MAINa, qui les pose au gate.
@@ -41,10 +44,11 @@ Les sous-agents ne s'adressent pas au 👤 : questions + bloc `handoff` rendus �
 ## 🔄 Workflow strict
 
 1. **Cadrage** (👤) → besoin + critères d'acceptation
-2. **Analyse solutions** (ARCos) → ≥ 2 options + recommandation → **Gate #0** (choix solution)
+2. **Analyse solutions** (ARCos, + UXia / MÉTis sur critère) → ≥ 2 options + recommandation → **Gate #0** (choix solution)
 3. **Plan d'Action** (MAINa, skill `plan-creation`) + ADR `Proposée` → **Gate #1** (validation plan)
-4. **Implémentation** (DEVon) → revue auto code + sécurité → **Gate #2** (validation code)
-5. **Tests** (QALvin) → **Gate #3** (validation tests)
+   - Bug : QALvin écrit d'abord le test qui le reproduit (rouge), DEVon corrige sans le modifier
+4. **Implémentation** (DEVon) → revue auto code + sécurité, revues UXia / VIGIe sur critère → **Gate #2** (validation code)
+5. **Tests** (QALvin) → vérification MÉTis sur critère → **Gate #3** (validation tests)
 6. **Documentation** (DOCly) → **Gate #4** (validation doc + clôture)
 
 Gates : skill `gate-protocol` (preuves exigées, `GO` / `AJUSTER` / `STOP`, journal des gates dans le plan).
@@ -77,6 +81,9 @@ Chaque agent lit son fichier `.github/instructions/<rôle>.instructions.md` (`or
 | `parallel-guide` | procédure | Parallélisation au sein d'une phase |
 | `principes-codage` | principes (ARCos, DEVon, QALvin) | Hypothèses explicites, simplicité, diff chirurgical, critères vérifiables |
 | `graphify-usage`, `archify-usage` | outils d'analyse optionnels (tous agents) | Knowledge graph Graphify ; analyse d'architecture + diagrammes Archify (ADR 008) |
+| `format-externe` | procédure (ARCos, DEVon, QALvin, VIGIe) | Format tiers capturé avant de coder, tests depuis la capture, bornes |
+| `versions-et-nouveautes` | procédure (DEVon, QALvin, DOCly, MAINa) | SemVer, CHANGELOG, journal des nouveautés optionnel, contrôle au Gate #4 |
+| `ergonomie`, `performance` | guides optionnels (UXia, ARCos, DEVon, QALvin) | Règles mesurables d'interface et de performance (ADR 009) |
 
 ### Commandes
 
@@ -84,6 +91,7 @@ Chaque agent lit son fichier `.github/instructions/<rôle>.instructions.md` (`or
 |---|---|
 | `/maina <besoin>` | Orchestration complète (session courante en mode MAINa) |
 | `/arcos`, `/devon`, `/qalvin`, `/docly` `<demande>` | Lance l'agent sur la demande |
+| `/uxia`, `/vigie`, `/metis` `<cible>` | Audit UX, sécurité ou règles métier hors workflow |
 | `/maina-help` | Aide workflow + commandes |
 | `/init-harness`, `/update-harness` | Initialiser / auditer le harnais dans un projet |
 

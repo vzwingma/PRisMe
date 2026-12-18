@@ -57,6 +57,7 @@ Lancer `/init-harness` : analyse du code, génération de `copilot-instructions.
 - `DEVon` pour implémenter
 - `QALvin` pour tester
 - `DOCly` pour documenter
+- `UXia`, `VIGIe`, `METis` pour relire (UX, sécurité, règles métier), en lecture seule
 
 ---
 
@@ -71,12 +72,15 @@ Lancer `/init-harness` : analyse du code, génération de `copilot-instructions.
 | **Devon.agent.md** (🔵 DEVon) | Implémenteur | « Implémente cette fonctionnalité » |
 | **Qalvin.agent.md** (🟢 QALvin) | QA / tests | « Écris des tests pour… » |
 | **Docly.agent.md** (🟣 DOCly) | Documentation | « Mets à jour la documentation » |
+| **Uxia.agent.md** (🟡 UXia) | Revue UX, consultée sur critère | « Revue UX de… », écran créé ou modifié |
+| **Vigie.agent.md** (🔴 VIGIe) | Revue sécurité et confidentialité, sur critère | « Revue sécurité de… », accès, secrets, tiers |
+| **Metis.agent.md** (🟤 MÉTis) | Règles métier, sur critère | « Quelles règles métier sont touchées… », calcul à vérifier |
 
 Les agents restent focalisés sur leurs instructions d'exécution ; la vue transverse est documentée ici.
 
 ### Conventions projet
 
-Un fichier par rôle (`orchestrator`, `architect`, `dev`, `qa`, `doc`) : `.github/instructions/roles/<rôle>.md`,
+Un fichier par rôle (`orchestrator`, `architect`, `dev`, `qa`, `doc`, `ux`, `securite`, `metier`) : `.github/instructions/roles/<rôle>.md`,
 créé depuis `<rôle>.template.md` par `/init-harness`, lu uniquement par l'agent du rôle.
 
 ### Commandes (`.github/skills/`)
@@ -87,6 +91,7 @@ créé depuis `<rôle>.template.md` par `/init-harness`, lu uniquement par l'age
 | `/update-harness` | Auditer et mettre à jour les instructions et conventions depuis le code |
 | `/maina-help` | Aide du workflow MAINa |
 | `/maina`, `/arcos`, `/devon`, `/qalvin`, `/docly` | Activer un agent sur une demande |
+| `/uxia`, `/vigie`, `/metis` | Audit UX, sécurité ou règles métier hors workflow |
 
 
 ### Plans et gouvernance
@@ -102,10 +107,10 @@ créé depuis `<rôle>.template.md` par `/init-harness`, lu uniquement par l'age
 ## 🤝 Relations entre agents
 
 1. 👤 **Développeur humain** : cadre le besoin et valide chaque livrable clé.
-2. ⚫ **MAINa** consulte 🟠 **ARCos**, qui compare les options et recommande → ✅ **Gate #0** (choix de solution).
+2. ⚫ **MAINa** consulte 🟠 **ARCos** (et 🟡 **UXia** / 🟤 **MÉTis** si un écran ou une règle métier est touché), qui compare les options et recommande → ✅ **Gate #0** (choix de solution).
 3. ⚫ **MAINa** crée le Plan d'Action (et l'ADR si décision majeure) → ✅ **Gate #1** (plan).
-4. 🔵 **DEVon** implémente selon le plan, revue automatique → ✅ **Gate #2** (code).
-5. 🟢 **QALvin** écrit et exécute les tests → ✅ **Gate #3** (tests).
+4. 🔵 **DEVon** implémente selon le plan (bug : après le test rouge de 🟢 **QALvin**), revue automatique, revues 🟡 **UXia** / 🔴 **VIGIe** si concernées → ✅ **Gate #2** (code).
+5. 🟢 **QALvin** écrit et exécute les tests, vérification 🟤 **MÉTis** si concernée → ✅ **Gate #3** (tests).
 6. 🟣 **DOCly** synchronise la documentation → ✅ **Gate #4** (clôture).
 
 Passages : `MAINa` ↔ `ARCos` → plan → `DEVon` → `QALvin` → `DOCly`, avec retour au 👤 à chaque gate
