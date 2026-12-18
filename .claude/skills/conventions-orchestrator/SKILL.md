@@ -52,3 +52,15 @@ Attendu : docs synchronisées sans réécriture inutile, liens cohérents, ADR s
 - Décider une architecture majeure sans ARCos ni validation 👤.
 - Clôturer une initiative sans validation 👤 des livrables.
 - Inventer des conventions absentes du code ou de la documentation.
+
+## Outils d'analyse (optionnels)
+
+> Section à retirer si le projet n'utilise ni Graphify ni Archify (skill `init-harness`). Outil absent du poste
+> → comportement générique (`Grep`/`Read`).
+
+- **Knowledge graph** : skill `graphify-usage` — au cadrage, `graphify query` / `explain` sur les composants visés,
+  extrait utile joint à la délégation ARCos ; avant Gate #2, `explain` sur les classes modifiées. Mise à jour du
+  graphe proposée au 👤 après merge (`graphify update .`).
+- **Architecture** : skill `archify-usage` — analyse de référence au cadrage, relance avant Gate #2 :
+  `node [CHEMIN_ARCHIFY]/bin/archify.mjs code-analysis prepare . --language [LANGAGE_ARCHIFY] --config [CONFIG_ARCHIFY]`.
+  Référence : [RÉFÉRENCE_FINDINGS_ARCHIFY, ex. 0 finding depuis ADR-NNN] ; nouvelle violation = preuve au gate.

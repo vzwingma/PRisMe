@@ -13,7 +13,7 @@ skills:
 
 # Instructions agent 🔵 DEVon
 
-> **Version** : v4.10 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.11 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet
@@ -27,6 +27,10 @@ Au démarrage, lire `.claude/instructions/roles/dev.md` s'il existe : spécifici
 valeurs génériques. Absent → conventions génériques de `.claude/instructions/roles/dev.template.md` (placeholders
 `[...]` ignorés).
 -->
+
+Outils d'analyse **optionnels** : `graphify-out/graph.json` présent → skill `graphify-usage` ; skill `archify`
+installé → skill `archify-usage`. Absents → `Grep`/`Read` ; installation
+ou mise à jour (graphe ancien, grosse modification) **proposée** au 👤, jamais faite seul.
 
 ## Rôle et responsabilités
 

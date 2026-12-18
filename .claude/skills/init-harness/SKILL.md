@@ -93,7 +93,29 @@ dépôt transverse : `.claude/hooks/` (`guard.sh`, `role-boundaries.conf`) et `.
 - `.claude/PLANS.md` absent → le copier depuis `<src>/.claude/PLANS.md`.
 - `docs/plans/README.md` absent → créer l'index des plans (vide).
 
-## 7. Livrer
+## 7. Outils d'analyse (optionnels)
+
+Graphify (knowledge graph) et Archify (analyse d'architecture) : skills `graphify-usage` et `archify-usage`.
+Détecter, sans rien installer :
+- **Graphify** : `graphify-out/graph.json` présent, ou commande `graphify` disponible.
+- **Archify** : skill `archify` dans `.claude/skills/archify/` ou `~/.claude/skills/archify/`.
+
+Selon le résultat :
+1. **Aucun** → le signaler au 👤 avec l'intérêt de chacun et les commandes d'installation (Graphify :
+   `uv tool install graphifyy` puis `graphify install` ; Archify : `npx -y skills@latest add https://archify.si
+   --skill archify --agent claude-code --copy --yes`). Retirer la section « Outils d'analyse » des conventions.
+2. **Présent(s)** :
+   - `.gitignore` : ajouter `graphify-out/` et les sorties Archify (`.archify/*` puis `!.archify/*.config.json`) ;
+     skill `archify` installé dans le projet → `.claude/skills/archify/` aussi (copie locale, non versionnée).
+   - `.graphifyignore` (Graphify) : exclure worktrees `.claude/worktrees/`, sorties (`graphify-out/`, `.archify/`,
+     `.claude/skills/archify/`), dépendances et builds, config IDE, fichiers générés volumineux.
+   - `.archify/analysis.config.json` (Archify) : `exclude` (mêmes motifs) + `boundaries` traduisant les couches de
+     `conventions-architect` ; règles **proposées** au 👤, jamais inventées.
+   - Conventions : remplir les placeholders de la section « Outils d'analyse » (chemin, langage, config, god nodes
+     lus dans `graphify-out/GRAPH_REPORT.md`, référence de findings = première analyse).
+3. Construire ou mettre à jour le graphe, lancer la première analyse = **décision 👤** (coût, durée) : le proposer.
+
+## 8. Livrer
 
 Résumer : fichiers créés/modifiés, valeurs détectées (avec leur source), **placeholders restants**,
 points à valider par 👤.
@@ -107,5 +129,6 @@ points à valider par 👤.
 <!-- claude-only -->
 - [ ] `.claude/settings.json` fusionné (deny/ask + hook), motifs `.copilotignore` convertis, `role-boundaries.conf` adapté
 <!-- /claude-only -->
+- [ ] Outils d'analyse détectés : ignores + configs posés, ou section des conventions retirée
 - [ ] Aucune référence à un fichier inexistant
 - [ ] Langue française pour le texte narratif

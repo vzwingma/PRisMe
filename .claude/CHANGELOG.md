@@ -5,6 +5,30 @@
 
 ---
 
+## Outils d'analyse Graphify et Archify — 2026-12-18
+
+- Deux skills génériques, **optionnels** (issue #4, plan 009, ADR 008) : `graphify-usage` (knowledge graph
+  `graphify-out/`) et `archify-usage` (analyse d'architecture `code-analysis` + diagrammes). Non préchargés :
+  invoqués seulement si l'outil est présent ; absent → `Grep`/`Read`. Installation ou
+  mise à jour (graphe ancien, grosse modification) proposée au 👤, jamais faite par un agent.
+- ⚫ MAINa v1.11, 🟠 ARCos v4.13, 🔵 DEVon v4.11, 🟢 QALvin v4.12, 🟣 DOCly v4.9 : pointeur vers ces skills dans
+  « Spécificités projet ». Valeurs projet (god nodes, couches, langage, référence de findings) : nouvelle section
+  « Outils d'analyse » des conventions par rôle.
+- `gate-protocol` : revue avant Gate #2 enrichie (analyse Archify relancée, `graphify explain` sur les classes
+  modifiées). `/init-harness` détecte les outils, pose ignores et configs ; `/update-harness` signale les écarts
+  et les skills projet en double.
+
+---
+
+## Archivage des plans complétés — 2026-12-18
+
+- ⚫ MAINa v1.10 : au `GO` du Gate #4, le plan devient seule trace de l'initiative. Bilan utile des rapports repris
+  dans le plan (section « 🧾 Bilan »), liens vers les rapports passés en permalien git, plan déplacé dans
+  `docs/plans/archive/`, dossier `<NO>_reports/` retiré par `git rm` (seule exception à « jamais supprimer »,
+  confirmée par 👤). Procédure : skill `gate-protocol` § « Archivage à la clôture » ; `PLANS.md` aligné.
+
+---
+
 ## Plugin GitHub Copilot CLI — 2026-12-17
 
 - Le harnais est aussi un plugin **GitHub Copilot CLI** `prisme@vzwingma` : marketplace
@@ -141,6 +165,8 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v1.6 → v1.7** (principes de codage, 2026-12-14) : Intake : critères d'acceptation vérifiables, hypothèses et interprétations explicitées (skill `principes-codage`).
 - **v1.7 → v1.8** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `agents:` retiré, `disable-model-invocation: true` (agent principal uniquement), `skills: [plan-creation, gate-protocol]`, conventions `.github/instructions/roles/orchestrator.md`, délégation par l'outil `agent`. -->
 - **v1.8 → v1.9** (outils MCP du projet, 2026-12-17) : <!-- claude-only -->Champ `tools` retiré : l'agent hérite de tous les outils de la session, dont les serveurs MCP déclarés par le projet (AWS, MongoDB Atlas, SonarQube…), sans nom de serveur dans le harnais.<!-- /claude-only --><!-- copilot-literal aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`). -->
+- **v1.9 → v1.10** (archivage des plans, 2026-12-18) : au `GO` du Gate #4, archivage du plan (bilan repris, liens en permalien git, `git mv` vers `archive/`) et retrait de ses rapports par `git rm` (skill `gate-protocol`).
+- **v1.10 → v1.11** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 
 ---
 
@@ -171,6 +197,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.9 → v4.10** (principes de codage, 2026-12-14) : Skill `principes-codage` préchargé ; interprétations et hypothèses explicitées ; option la plus simple toujours comparée ; flexibilité seulement si demandée.
 - **v4.10 → v4.11** (2026-12-15) : Construire vs acheter : ordre de réutilisation explicite (projet → standard → dépendance installée → nouvelle dépendance).
 - **v4.11 → v4.12** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [adr-writing, plan-phase-execution, principes-codage]` ; conventions `.github/instructions/roles/architect.md`. -->
+- **v4.12 → v4.13** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 
 ---
 
@@ -196,6 +223,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.7 → v4.8** (2026-12-15) : Mode « dev senior paresseux » (inspiré de Ponytail) : périmètre + impacts avant d'écrire, plus petit changement complet par ordre de réutilisation, correctif à la cause racine après recherche des appelants, raccourcis commentés, garde-fous jamais sacrifiés ; livrable terminé par ce qui est écarté ou non vérifié et les risques.
 - **v4.8 → v4.9** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [plan-phase-execution, principes-codage]` ; conventions `.github/instructions/roles/dev.md`. -->
 - **v4.9 → v4.10** (outils MCP du projet, 2026-12-17) : <!-- claude-only -->Champ `tools` retiré : l'agent hérite de tous les outils de la session, dont les serveurs MCP déclarés par le projet (AWS, MongoDB Atlas, SonarQube…), sans nom de serveur dans le harnais.<!-- /claude-only --><!-- copilot-literal aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`). -->
+- **v4.10 → v4.11** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 
 ---
 
@@ -223,6 +251,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.8 → v4.9** (principes de codage, 2026-12-14) : Skill `principes-codage` préchargé : un test par critère d'acceptation, test qui reproduit le bug, pas de tests spéculatifs.
 - **v4.9 → v4.10** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [plan-phase-execution, principes-codage]` ; seuil de couverture lu dans `.github/instructions/roles/qa.md` (ex-skill `conventions-qa`). -->
 - **v4.10 → v4.11** (outils MCP du projet, 2026-12-17) : <!-- claude-only -->Champ `tools` retiré : l'agent hérite de tous les outils de la session, dont les serveurs MCP déclarés par le projet (AWS, MongoDB Atlas, SonarQube…), sans nom de serveur dans le harnais.<!-- /claude-only --><!-- copilot-literal aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`). -->
+- **v4.11 → v4.12** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 
 ---
 
@@ -246,4 +275,5 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.5 → v4.6** (audit des prompts du 2026-12-14) : méthodologie, double checklist et cas génériques condensés en priorité, exigences et sortie.
 - **v4.6 → v4.7** (plugin `vzw-agents`, 2026-12-14) : Skills génériques préchargés aussi sous leur nom qualifié `vzw-agents:` (plugin).
 - **v4.7 → v4.8** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [plan-phase-execution, adr-writing]` ; conventions `.github/instructions/roles/doc.md`. -->
+- **v4.8 → v4.9** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 
