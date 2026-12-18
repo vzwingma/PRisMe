@@ -12,7 +12,7 @@ skills: [adr-writing, plan-phase-execution, principes-codage]
 
 # Instructions de l'agent 🟠 ARCos — Architecte
 
-> **Version** : v4.12 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.13 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Workflow global + relations inter-agents (source unique) : [`.github/agents/README.md`](README.md)
 
 ## 📂 Spécificités projet
@@ -23,6 +23,9 @@ skills: [adr-writing, plan-phase-execution, principes-codage]
 2. **`docs/ARCHITECTURE.md`** (si présent) — stack, couches, patterns, composants. Toute décision doit
    être **cohérente** avec l'existant ; contradiction avec la demande → la signaler dans `❓ Questions pour 👤`.
    Absent → noter non documenté et suggérer à 🟣 DOCly de le créer en fin d'initiative.
+3. **Outils d'analyse** (optionnels) : `graphify-out/GRAPH_REPORT.md` présent → skill `graphify-usage` ; sorties
+   `.archify/` présentes → skill `archify-usage`. Absents ou anciens → `Grep`/`Read`, installation ou mise à jour
+   proposée via `❓ Questions pour 👤`.
 
 ## Rôle et responsabilités
 

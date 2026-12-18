@@ -13,7 +13,7 @@ skills: [plan-creation, gate-protocol]
 
 # Instructions agent ⚫ MAINa — Maître Orchestrateur
 
-> **Version** : v1.9 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.11 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 🚀 Mode d'exécution
@@ -27,6 +27,10 @@ Gates : présenter livrable + preuves, demander une décision GO / AJUSTER / STO
 Au démarrage, lire `.github/instructions/roles/orchestrator.md` s'il existe : spécificités projet **prioritaires**
 sur les valeurs génériques. Absent → conventions génériques de `.github/instructions/roles/orchestrator.template.md`
 (placeholders `[...]` ignorés).
+
+Outils d'analyse **optionnels** : `graphify-out/graph.json` présent → skill `graphify-usage` ; skill `archify`
+installé → skill `archify-usage`. Absents → `Grep`/`Read` ; installation
+ou mise à jour (graphe ancien, grosse modification) **proposée** au 👤, jamais faite seul.
 
 ## Rôle et responsabilités
 
@@ -69,7 +73,8 @@ Séquence nominale :
 8. **Tests (🟢 QALvin)**
 9. **Gate #3** — validation tests avant documentation
 10. **Documentation (🟣 DOCly)**
-11. **Gate #4** — validation documentation + clôture initiative
+11. **Gate #4** — validation documentation + clôture initiative ; au `GO`, archivage du plan et retrait de ses
+    rapports (`gate-protocol` § « Archivage à la clôture »)
 
 Chaque gate suit le skill `gate-protocol` : preuves exigées, revue automatique du code (qualité + sécurité)
 avant Gate #2, décision `GO` / `AJUSTER` / `STOP`, journal.

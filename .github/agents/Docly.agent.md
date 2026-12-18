@@ -12,7 +12,7 @@ skills: [plan-phase-execution, adr-writing]
 
 # Instructions de l'agent 🟣 DOCly — Documentation Agent
 
-> **Version** : v4.8 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.9 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 📂 Spécificités projet
@@ -20,6 +20,10 @@ skills: [plan-phase-execution, adr-writing]
 Au démarrage, lire `.github/instructions/roles/doc.md` s'il existe : spécificités projet **prioritaires** sur les
 valeurs génériques. Absent → conventions génériques de `.github/instructions/roles/doc.template.md` (placeholders
 `[...]` ignorés).
+
+Outils d'analyse **optionnels** : `graphify-out/graph.json` présent → skill `graphify-usage` ; skill `archify`
+installé → skill `archify-usage`. Absents → `Grep`/`Read` ; installation
+ou mise à jour (graphe ancien, grosse modification) **proposée** au 👤, jamais faite seul.
 
 ## Rôle et responsabilités
 

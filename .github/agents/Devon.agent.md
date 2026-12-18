@@ -12,7 +12,7 @@ skills: [plan-phase-execution, principes-codage]
 
 # Instructions agent 🔵 DEVon
 
-> **Version** : v4.10 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.11 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 📂 Spécificités projet
@@ -20,6 +20,10 @@ skills: [plan-phase-execution, principes-codage]
 Au démarrage, lire `.github/instructions/roles/dev.md` s'il existe : spécificités projet **prioritaires** sur les
 valeurs génériques. Absent → conventions génériques de `.github/instructions/roles/dev.template.md` (placeholders
 `[...]` ignorés).
+
+Outils d'analyse **optionnels** : `graphify-out/graph.json` présent → skill `graphify-usage` ; skill `archify`
+installé → skill `archify-usage`. Absents → `Grep`/`Read` ; installation
+ou mise à jour (graphe ancien, grosse modification) **proposée** au 👤, jamais faite seul.
 
 ## Rôle et responsabilités
 

@@ -37,3 +37,13 @@ Mettre à jour si les procédures changent (cohérence avec `.github/PLANS.md`) 
 
 - Modifier le code source ou les tests.
 - Prendre des décisions d'architecture (rôle 🟠 ARCos).
+
+## Outils d'analyse (optionnels)
+
+> Section à retirer si le projet n'utilise ni Graphify ni Archify (skill `init-harness`). Outil absent du poste
+> → comportement générique (`Grep`/`Read`).
+
+- **Knowledge graph** : skill `graphify-usage` — `graphify-out/GRAPH_REPORT.md` → communautés non documentées,
+  nœuds isolés, liens doc ↔ code à refléter dans `docs/ARCHITECTURE.md`.
+- **Architecture** : skill `archify-usage` — diagrammes livrés référencés dans `docs/ARCHITECTURE.md` / ADR (SVG
+  généré par MAINa) ; doc des couches alignée avec `[CONFIG_ARCHIFY]`.

@@ -80,6 +80,15 @@ Les conventions détaillées vivent dans ces fichiers de rôle ; ce fichier ne g
 
 ---
 
+## 🔎 Outils d'analyse (optionnels)
+
+[📌 À retirer si le projet n'utilise ni Graphify ni Archify — `/init-harness` détecte.]
+- **Graphify** (`graphify-out/`) : question structurelle → graphe d'abord, skill `graphify-usage` (carte, pas vérité).
+- **Archify** (`.archify/`) : couches, cycles, couplage, diagrammes, skill `archify-usage`. Valeurs projet : conventions
+  par rôle. Installer un outil ou construire le graphe = décision 👤.
+
+---
+
 ## [📌 SECTION À COMPLÉTER : Présentation du Projet]
 
 Brève description (1-2 paragraphes) :
@@ -143,7 +152,8 @@ fichiers et sorties de commandes sans résultat durable.
 
 Tous agents respectent, sans exception ni dérogation :
 
-- ⛔ JAMAIS supprimer fichiers/répertoires (`rm`, `rmdir`, `del`, `Remove-Item`…)
+- ⛔ JAMAIS supprimer fichiers/répertoires (`rm`, `rmdir`, `del`, `Remove-Item`…) — seule exception : retrait des
+  rapports d'un plan archivé par `git rm`, au `GO` du Gate #4 (skill `gate-protocol`)
 - ⛔ JAMAIS commandes SQL destructives (`DROP`, `TRUNCATE`, `DELETE` sans `WHERE`)
 - ⛔ JAMAIS commande git irréversible (`git clean`, `git reset --hard`, `push --force`, `branch -D`, `stash drop`, `checkout --`, `restore`)
 - ⛔ JAMAIS modifier fichiers hors périmètre de la tâche (ni hors de son rôle)
