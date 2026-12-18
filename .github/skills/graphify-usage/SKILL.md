@@ -1,6 +1,6 @@
 ---
 name: graphify-usage
-description: "Usage du knowledge graph Graphify (graphify-out/) par les 5 agents, si présent dans le projet : consulter le graphe avant d'explorer le code (impact, appelants, dépendances, liens doc ↔ code), commandes par rôle, limites (graphe = carte, pas vérité). Outil optionnel : absent → Grep/Read."
+description: "Usage du knowledge graph Graphify (graphify-out/) par les agents, si présent dans le projet : consulter le graphe avant d'explorer le code (impact, appelants, dépendances, liens doc ↔ code), commandes par rôle, limites (graphe = carte, pas vérité). Outil optionnel : absent → Grep/Read."
 ---
 
 # Skill : Knowledge graph Graphify

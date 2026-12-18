@@ -23,7 +23,7 @@ et des conventions par rôle pour refléter l'état réel du projet.
 ## 2. Lire les instructions existantes
 
 - `.github/copilot-instructions.md` : sections présentes, infos obsolètes, sections « à compléter ».
-- Conventions par rôle : `.github/instructions/roles/{orchestrator,architect,dev,qa,doc}.md` (créer depuis
+- Conventions par rôle : `.github/instructions/roles/{orchestrator,architect,dev,qa,doc,ux,securite,metier}.md` (créer depuis
   `roles/<rôle>.template.md` si absent). Ancien format `.github/instructions/<rôle>.instructions.md` (chargé dans
   toutes les sessions) → proposer la migration vers `roles/<rôle>.md`.
 

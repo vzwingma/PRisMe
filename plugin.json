@@ -1,6 +1,6 @@
 {
   "name": "prisme",
-  "version": "0.11.0",
+  "version": "1.0.0",
   "description": "PRisMe (« PR is Me » : l'humain garde la main). Agents communs MAINa, ARCos, DEVon, QALvin et DOCly, skills d'orchestration (plans d'action, gates humains, ADR) et garde-fou preToolUse, pour GitHub Copilot CLI.",
   "author": {
     "name": "vzwingma",
