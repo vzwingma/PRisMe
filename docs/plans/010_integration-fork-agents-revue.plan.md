@@ -49,7 +49,7 @@ Option unique pour l'architecture des agents (cohérente ADR 003, 008) : agents 
 consultés par MAINa **sur critère** (jamais systématiquement), valeurs projet dans un skill
 `conventions-<rôle>` (pattern PRisMe), et non dans `instructions/roles/*.md` du fork. Restent à trancher au Gate #0 :
 
-- **G1 — Forme des guides ergonomie / performance** (recommandation : skills génériques optionnels
+- **G1 — Forme des guides ergonomie / performance** — ✅ tranché 2026-12-18 : skills optionnels ( skills génériques optionnels
   `ergonomie` et `performance`, non préchargés, invoqués par les agents concernés ; valeurs et écarts du projet
   dans `conventions-<rôle>` ; même modèle qu'ADR 008). Alternative : modèles `docs/*.template.md` copiés par
   `/init-harness` dans chaque projet.
@@ -135,8 +135,8 @@ consultés par MAINa **sur critère** (jamais systématiquement), valeurs projet
 
 #### T1.6 - Guides ergonomie et performance (forme selon G1)
 - **Agent :** 🔵 DEVon
-- **Fichier(s) :** selon G1 : `.claude/skills/{ergonomie,performance}/SKILL.md` + section dans
-  `conventions-{ux,dev,qa,architect}`, ou `docs/{ergonomie,performance}.template.md`
+- **Fichier(s) :** `.claude/skills/{ergonomie,performance}/SKILL.md` (optionnels, non préchargés, G1) + section
+  « Ergonomie » / « Performance » dans `conventions-{ux,dev,qa,architect}`
 - **Implémenter :** règles **mesurables** (cible tactile, `scrollWidth`, un aller-retour base par méthode, pas de
   requête en boucle, délai sur appel externe, volumes à 3 ans) ; partie commune / partie projet.
 - **Acceptation :** chaque règle vérifiable par une mesure ou un test.
@@ -225,7 +225,7 @@ Phase 3 (docs)     → Gate #4 → release v1.0.0 → T3.4
 
 | Gate | Date | Objet | Décision 👤 | Notes |
 |---|---|---|---|---|
-| #0 | 2026-12-18 | Périmètre du fork | ✅ GO partiel | Points 1-5, 8 retenus ; 2c, 2d, 6, 7, 9 écartés ; G1-G3 ouverts |
+| #0 | 2026-12-18 | Périmètre du fork | ✅ GO partiel | Points 1-5, 8 retenus ; 2c, 2d, 6, 7, 9 écartés ; G1 = skills optionnels ; G2, G3 ouverts |
 | #1 | — | Validation plan | ⏳ En attente | — |
 
 ---
