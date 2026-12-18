@@ -23,7 +23,7 @@ Les Plans d'Action vivent dans `docs/plans/`, hors du dossier protégé (ADR 004
 │   ├── Devon.agent.md      # 🔵 implémentation
 │   ├── Qalvin.agent.md     # 🟢 tests
 │   └── Docly.agent.md      # 🟣 documentation
-├── skills/                 # 31 skills : commandes, procédures, conventions par rôle
+├── skills/                 # 33 skills : commandes, procédures, conventions par rôle
 ├── CHANGELOG.md            # historique des versions des agents
 ├── PLANS.md                # guide des Plans d'Action
 ├── README.md               # ce fichier

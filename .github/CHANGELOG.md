@@ -5,6 +5,18 @@
 
 ---
 
+## Guides contrats d'API et évolution des données — 2026-12-18
+
+- Deux skills génériques **optionnels**, non préchargés (issues #13, #14, plan 011), même forme que `ergonomie` /
+  `performance` : `contrats-api` (API fournie : erreurs à code stable, pagination bornée, versionnage et changements
+  cassants, idempotence, délais et réessais, tests de contrat) et `evolution-donnees` (étendre puis contracter,
+  aller-retour et rejeu testés, volumes et durée, reprise des données existantes, aucune perte sans décision 👤).
+- 🟠 ARCos v4.15, 🔵 DEVon v4.13, 🟢 QALvin v4.14, 🔴 VIGIe v1.1 : pointeur vers ces skills. Valeurs projet :
+  sections « Contrats d'API » et « Évolution des données » des `conventions-{architect,dev,qa}`
+  (+ `conventions-securite` pour les données).
+
+---
+
 ## Agents de revue et « test d'abord » — 2026-12-18
 
 - Trois agents de revue **en lecture seule**, consultés par ⚫ MAINa **sur critère** (plan 010, ADR 009, repris d'un
@@ -195,6 +207,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.11 → v4.12** (migration Copilot CLI, 2026-12-15) : `skills: [adr-writing, plan-phase-execution, principes-codage]` ; conventions `.github/instructions/roles/architect.md`.
 - **v4.12 → v4.13** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 - **v4.13 → v4.14** (agents de revue, 2026-12-18, plan 010) : cadrage : format externe → capture en 1re tâche (`format-externe`), volumes chiffrés et listes bornées (`performance`), revues spécialisées à prévoir.
+- **v4.14 → v4.15** (guides API et données, 2026-12-18, plan 011) : cadrage : API fournie → routes listées, changement compatible / cassant (`contrats-api`) ; données stockées modifiées → changements classés, volume et durée, perte = décision 👤 (`evolution-donnees`).
 
 ---
 
@@ -222,6 +235,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.9 → v4.10** (outils MCP du projet, 2026-12-17) : aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`).
 - **v4.10 → v4.11** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 - **v4.11 → v4.12** (agents de revue, 2026-12-18, plan 010) : correctif = faire passer le test rouge de QALvin sans le modifier ; `format-externe`, `performance`, version + CHANGELOG à chaque `feat`/`fix`, check-list `ergonomie` si IHM.
+- **v4.12 → v4.13** (guides API et données, 2026-12-18, plan 011) : API fournie (`contrats-api`) et migration de données (`evolution-donnees`, étendre puis contracter, comptage avant / après).
 
 ---
 
@@ -251,6 +265,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.10 → v4.11** (outils MCP du projet, 2026-12-17) : aucun changement côté Copilot (`tools` fixé dans `scripts/copilot-mapping.psd1`).
 - **v4.11 → v4.12** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 - **v4.12 → v4.13** (agents de revue, 2026-12-18, plan 010) : intervient avant DEVon pour un correctif (test rouge) ; exemples MÉTis, tests depuis capture, budget de requêtes ; correctif prouvé en réintroduisant le défaut.
+- **v4.13 → v4.14** (guides API et données, 2026-12-18, plan 011) : tests de contrat (`contrats-api`) ; migration testée aller-retour et rejeu (`evolution-donnees`).
 
 ---
 
@@ -288,6 +303,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 ## 🔴 VIGIe
 
 - **v1.0** (agents de revue, 2026-12-18, plan 010) : création, d'après le fork — revue sécurité / confidentialité du diff avant Gate #2 (7 points de contrôle), constats avec `fichier:ligne` et scénario, aucune écriture (hook) ; conventions `conventions-securite`, commande `/vigie`.
+- **v1.0 → v1.1** (guides API et données, 2026-12-18, plan 011) : point 7 « migration de données privées » (`evolution-donnees` § 5, `contrats-api` § 2) ; dépendances deviennent le point 8.
 
 ---
 

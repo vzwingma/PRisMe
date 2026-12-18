@@ -17,7 +17,7 @@ skills:
 
 # Instructions de l'agent 🟠 ARCos — Architecte
 
-> **Version** : v4.14 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.15 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Workflow global + relations inter-agents (source unique) : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet
@@ -66,6 +66,9 @@ section finale `❓ Questions pour 👤`, puis s'arrêter. MAINa conduit le gate
      **capture comme première tâche** (skill `format-externe`).
    - **Volumes chiffrés** pour toute donnée stockée (lignes par utilisateur et par an, volume à 3 ans) et listes
      **bornées** (pagination, période, agrégat) — skill `performance`.
+   - **API fournie** (route nouvelle ou modifiée) → routes listées, changement classé compatible / cassant — skill
+     `contrats-api`. **Données stockées modifiées** → changements classés (ajout / transformation / retrait), volume
+     et durée estimés, perte possible = décision 👤 — skill `evolution-donnees`.
    - **Revues spécialisées** à prévoir : écran → 🟡 UXia ; accès, données privées, secrets, tiers en écriture,
      valeur externe stockée → 🔴 VIGIe ; règle métier documentée → 🟤 MÉTis.
 2. **Comparer (≥ 2 options)** *(obligatoire avant conception)* — un tableau :

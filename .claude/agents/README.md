@@ -186,7 +186,7 @@ téléphone / ordinateur, thèmes, mesures DOM, check-list du skill `ergonomie`)
 **Quand** : authentification, autorisations, isolation, données privées, secrets, service externe, valeur externe
 stockée ; audit : `/vigie`
 
-Rôle : revue du diff avant Gate #2 sur 7 points de contrôle, constats avec `fichier:ligne` et scénario.
+Rôle : revue du diff avant Gate #2 sur 8 points de contrôle, constats avec `fichier:ligne` et scénario.
 - ❌ N'écrit aucun fichier, n'affiche jamais un secret
 
 ---

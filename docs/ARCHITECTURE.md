@@ -141,12 +141,12 @@ reçoit `disable-model-invocation: true` (agent principal uniquement, jamais dé
 | Agent | Fichier | Version | Modèle | Rôle |
 |---|---|---|---|---|
 | ⚫ MAINa | `Maina.agent.md` | v1.12 | `sonnet` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
-| 🟠 ARCos | `Arcos.agent.md` | v4.14 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
-| 🔵 DEVon | `Devon.agent.md` | v4.12 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
-| 🟢 QALvin | `Qalvin.agent.md` | v4.13 | `sonnet` | Tests et couverture |
+| 🟠 ARCos | `Arcos.agent.md` | v4.15 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
+| 🔵 DEVon | `Devon.agent.md` | v4.13 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
+| 🟢 QALvin | `Qalvin.agent.md` | v4.14 | `sonnet` | Tests et couverture |
 | 🟣 DOCly | `Docly.agent.md` | v4.10 | `haiku` | Documentation, ADR |
 | 🟡 UXia | `Uxia.agent.md` | v1.0 | `sonnet` | Revue UX dans l'application lancée (sur critère, lecture seule) |
-| 🔴 VIGIe | `Vigie.agent.md` | v1.0 | `sonnet` | Revue sécurité et confidentialité du diff (sur critère, lecture seule) |
+| 🔴 VIGIe | `Vigie.agent.md` | v1.1 | `sonnet` | Revue sécurité et confidentialité du diff (sur critère, lecture seule) |
 | 🟤 MÉTis | `Metis.agent.md` | v1.0 | `sonnet` | Règles métier : exemples chiffrés, vérification des tests (sur critère, lecture seule) |
 
 Outils et skills Claude préchargés par agent : [`.claude/agents/README.md`](../.claude/agents/README.md).

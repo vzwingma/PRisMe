@@ -109,7 +109,7 @@ Sans plugin (copie manuelle des fichiers) : [`QUICK_START_CLAUDE.md`](QUICK_STAR
 .
 ├── .claude/                    # SOURCE : harnais Claude Code
 │   ├── agents/                 # 8 agents (*.agent.md) + README
-│   ├── skills/                 # 31 skills : commandes, procédures, conventions-<rôle> (templates)
+│   ├── skills/                 # 33 skills : commandes, procédures, conventions-<rôle> (templates)
 │   ├── hooks/                  # guard.sh, hooks.json (plugin), role-boundaries.conf
 │   ├── CLAUDE.md               # instructions de ce dépôt
 │   ├── CLAUDE.template.md      # template pour les projets
