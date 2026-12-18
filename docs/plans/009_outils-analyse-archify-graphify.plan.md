@@ -20,10 +20,11 @@ génériques dans le plugin, valeurs propres au projet dans les conventions.
   `.graphifyignore`, `.archify/analysis.config.json` proposé depuis `conventions-architect`, rien installé.
 - **`/update-harness`** : écarts outils ↔ conventions, skills projet en double.
 
-## Hypothèses (à confirmer au Gate #1)
+## Décisions de cadrage (👤, 2026-12-18)
 
-1. Outils jamais installés par un agent ; `/init-harness` propose les commandes.
-2. Ni `/graphify` complet ni installation par sous-agent ; ARCos et DOCly lisent les sorties, demandent à MAINa.
+1. Outils optionnels ; tout agent peut **proposer** leur installation au 👤, sans l'installer lui-même.
+2. Les agents peuvent **proposer** la mise à jour du graphe ou d'une analyse de référence lorsqu'ils sont anciens
+   ou après une grosse modification ; exécution = décision 👤. ARCos et DOCly (sans `Bash`) passent par MAINa.
 3. Release suivante en `0.10.0` (nouvelle fonctionnalité).
 
 ## Critères d'acceptation

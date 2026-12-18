@@ -34,7 +34,8 @@ langage, chemin de config). Chaque nouveau projet les recopie, avec risque de d�
 (`user-invocable: false`), **non préchargés** : chaque agent les invoque seulement si l'outil est présent
 (`graphify-out/graph.json`, skill `archify` installé). Les valeurs propres au projet vont dans une nouvelle section
 « Outils d'analyse » des templates `conventions-<rôle>`, remplie par `/init-harness`. Les outils restent
-**optionnels** : absent → `Grep`/`Read` ; aucun agent ne les installe ni ne reconstruit le graphe sans décision 👤.
+**optionnels** : absent → `Grep`/`Read`. Les agents **proposent** au 👤 l'installation d'un outil utile absent, et la
+mise à jour d'un graphe ou d'une analyse anciens (ou après une grosse modification) ; aucun ne l'exécute sans décision 👤.
 
 ---
 

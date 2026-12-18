@@ -9,7 +9,8 @@
 
 - Deux skills génériques, **optionnels** (issue #4, plan 009, ADR 008) : `graphify-usage` (knowledge graph
   `graphify-out/`) et `archify-usage` (analyse d'architecture `code-analysis` + diagrammes). Non préchargés :
-  invoqués seulement si l'outil est présent ; absent → `Grep`/`Read`, jamais installé par un agent.
+  invoqués seulement si l'outil est présent ; absent → `Grep`/`Read`. Installation ou
+  mise à jour (graphe ancien, grosse modification) proposée au 👤, jamais faite par un agent.
 - ⚫ MAINa v1.11, 🟠 ARCos v4.13, 🔵 DEVon v4.11, 🟢 QALvin v4.12, 🟣 DOCly v4.9 : pointeur vers ces skills dans
   « Spécificités projet ». Valeurs projet (god nodes, couches, langage, référence de findings) : nouvelle section
   « Outils d'analyse » des conventions par rôle.

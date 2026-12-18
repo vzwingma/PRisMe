@@ -29,7 +29,8 @@ valeurs génériques. Absent → conventions génériques de `.claude/instructio
 -->
 
 Outils d'analyse **optionnels** : `graphify-out/graph.json` présent → skill `graphify-usage` ; skill `archify`
-installé → skill `archify-usage`. Absents → `Grep`/`Read`, sans les installer.
+installé → skill `archify-usage`. Absents → `Grep`/`Read` ; installation
+ou mise à jour (graphe ancien, grosse modification) **proposée** au 👤, jamais faite seul.
 
 ## Rôle et responsabilités
 

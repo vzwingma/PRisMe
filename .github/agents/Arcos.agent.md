@@ -24,7 +24,8 @@ skills: [adr-writing, plan-phase-execution, principes-codage]
    être **cohérente** avec l'existant ; contradiction avec la demande → la signaler dans `❓ Questions pour 👤`.
    Absent → noter non documenté et suggérer à 🟣 DOCly de le créer en fin d'initiative.
 3. **Outils d'analyse** (optionnels) : `graphify-out/GRAPH_REPORT.md` présent → skill `graphify-usage` ; sorties
-   `.archify/` présentes → skill `archify-usage`. Absents → `Grep`/`Read`.
+   `.archify/` présentes → skill `archify-usage`. Absents ou anciens → `Grep`/`Read`, installation ou mise à jour
+   proposée via `❓ Questions pour 👤`.
 
 ## Rôle et responsabilités
 
