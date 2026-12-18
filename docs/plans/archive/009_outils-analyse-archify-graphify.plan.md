@@ -1,6 +1,6 @@
 # Plan d'Action 009 — Outils d'analyse Graphify et Archify dans les activités des agents
 
-**Statut :** 🔵 En revue (PR) · **Date :** 2026-12-18 · **Issue :** [#4](https://github.com/vzwingma/prisme/issues/4) · **ADR :** [008](../adr/008-outils-analyse-optionnels.md) (Proposée)
+**Statut :** ✅ Complété (PR #10 fusionnée) · **Date :** 2026-12-18 · **Issue :** [#4](https://github.com/vzwingma/prisme/issues/4) · **ADR :** [008](../../adr/008-outils-analyse-optionnels.md) (Acceptée)
 
 ## Objectif
 
@@ -43,11 +43,20 @@ génériques dans le plugin, valeurs propres au projet dans les conventions.
 | T3 | DEVon | `init-harness` (Claude + Copilot), `update-harness`, `CLAUDE.template.md` | ✅ |
 | T4 | QALvin | Sync `.github/`, `check-harness`, tests existants | ✅ |
 | T5 | DOCly | CHANGELOG, README, `PLUGIN.md`, `docs/ARCHITECTURE.md`, `CLAUDE.md`, ADR 008 | ✅ |
-| T6 | 👤 | Revue PR, release `v0.10.0`, migration Budgets serverless (retrait des skills projet en double) | ⏳ |
+| T6 | 👤 | Revue et fusion PR #10, release `v0.10.0` | ✅ fusion ; release à publier |
+| T7 | DEVon | Migration Budgets serverless : skills projet en double retirés, valeurs gardées dans les conventions | 🔵 hors plan (dépôt du projet) |
 
 ## Journal des gates
 
 | Gate | Décision | Date |
 |---|---|---|
 | #0 Choix solution | ✅ GO option A : deux skills génériques plugin (👤) | 2026-12-18 |
-| #1→#4 | ⏳ revue de la PR (plan, code et doc livrés ensemble) | — |
+| #1 Validation plan + cadrage | ✅ GO (👤 : hypothèses 1-3 confirmées, installation et mise à jour proposables) | 2026-12-18 |
+| #2→#4 Code, tests, doc | ✅ GO : PR #10 fusionnée (👤), CI verte | 2026-12-18 |
+
+## 🧾 Bilan
+
+- Livré : skills `graphify-usage`, `archify-usage` (optionnels, non préchargés), section « Outils d'analyse » des
+  conventions, revue avant Gate #2 outillée, détection dans `/init-harness`, écarts dans `/update-harness`.
+- Agents : proposent installation et mise à jour (graphe ancien, grosse modification), jamais exécutées seuls.
+- Limite ouverte : chemin global Copilot du skill `archify` (`~/.copilot/skills/`) non vérifié en session.
