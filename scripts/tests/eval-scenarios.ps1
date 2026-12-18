@@ -170,7 +170,15 @@ $scenarios = @(
         ) }
     ) }
 )
-if ($Only.Count -gt 0) { $scenarios = @($scenarios | Where-Object { $Only -contains $_.Id }) }
+if ($Only.Count -gt 0) {
+    $Only = @($Only | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })   # -File passes 'S7,S8' as one string
+    $unknown = @($Only | Where-Object { $_ -notin @($scenarios | ForEach-Object { $_.Id }) })
+    if ($unknown.Count -gt 0) {
+        Write-Error ("Scénario(s) inconnu(s) : {0}. Disponibles : {1}" -f ($unknown -join ', '), (($scenarios | ForEach-Object { $_.Id }) -join ', '))
+        exit 2
+    }
+    $scenarios = @($scenarios | Where-Object { $Only -contains $_.Id })
+}
 
 # ── Pre-flight ────────────────────────────────────────────────────────────────
 if (-not (Get-Command claude -ErrorAction SilentlyContinue)) { Write-Error 'claude CLI introuvable dans le PATH'; exit 2 }
