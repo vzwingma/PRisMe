@@ -49,6 +49,10 @@ réellement utilisés (nommage, injection, gestion d'erreurs, structure, mocks, 
 - Versions de dépendances, commandes, chemins : à jour ?
 - Placeholders `[...]` non remplis → les lister.
 - Workflow cohérent avec ⚫ MAINa comme point d'entrée et les gates #0 → #4.
+- Outils d'analyse : Graphify / Archify présents mais section « Outils d'analyse » des conventions absente ou vide
+  (ou l'inverse) ; couches de la config Archify divergentes de `conventions-architect` ; skills projet
+  `graphify-usage` / `archify-usage` en double de ceux du plugin → proposer de ne garder que les valeurs projet
+  dans les conventions.
 
 ## 5. Règles de rédaction
 

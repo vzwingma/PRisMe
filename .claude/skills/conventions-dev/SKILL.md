@@ -50,3 +50,14 @@ export const MonComposant = ({ prop1 }: MonComposantProps): JSX.Element => { ...
 - Modifier les fichiers de test `[MOTIF_FICHIERS_TEST]` (rôle 🟢 QALvin).
 - Mettre à jour `README.md`, `docs/` ou les instructions d'agents (rôle 🟣 DOCly).
 - Introduire une dépendance ou un pattern structurant sans tâche 🟠 ARCos dans le Plan d'Action.
+
+## Outils d'analyse (optionnels)
+
+> Section à retirer si le projet n'utilise ni Graphify ni Archify (skill `init-harness`). Outil absent du poste
+> → comportement générique (`Grep`/`Read`).
+
+- **Knowledge graph** : skill `graphify-usage` — avant de toucher [GOD_NODES] ou un module partagé, `graphify explain`
+  / `graphify path` ; impacts hors périmètre → `handoff`.
+- **Architecture** : skill `archify-usage` — après implémentation, relancer l'analyse (`--language [LANGAGE_ARCHIFY]
+  --config [CONFIG_ARCHIFY]`) → zéro nouvelle violation `architecture/boundary` ni cycle ; `counts` avant/après
+  dans le `handoff`. Jamais masquer une violation dans la config.

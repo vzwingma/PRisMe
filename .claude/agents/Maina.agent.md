@@ -13,7 +13,7 @@ skills:
 
 # Instructions agent ⚫ MAINa — Maître Orchestrateur
 
-> **Version** : v1.10 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.11 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 🚀 Mode d'exécution
@@ -46,6 +46,10 @@ Au démarrage, lire `.claude/instructions/roles/orchestrator.md` s'il existe : s
 sur les valeurs génériques. Absent → conventions génériques de `.claude/instructions/roles/orchestrator.template.md`
 (placeholders `[...]` ignorés).
 -->
+
+Outils d'analyse **optionnels** : `graphify-out/graph.json` présent → skill `graphify-usage` ; skill `archify`
+installé → skill `archify-usage`. Absents → `Grep`/`Read` ; installation
+ou mise à jour (graphe ancien, grosse modification) **proposée** au 👤, jamais faite seul.
 
 ## Rôle et responsabilités
 

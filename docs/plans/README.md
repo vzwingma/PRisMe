@@ -16,6 +16,7 @@ Cet index liste uniquement les plans et leur **statut global**.
 
 | # | Nom | Statut | Date |
 |---|-----|--------|------|
+| 009 | [Outils d'analyse Graphify et Archify dans les agents](009_outils-analyse-archify-graphify.plan.md) | 🔵 En revue (PR) | 2026-12-18 |
 | 008 | [Branches de distribution `dist/claude` et `dist/copilot`, version par release](008_branches-distribution.plan.md) | 🔵 En cours — Claude livré (v0.9.0), Copilot en revue | 2026-12-17 |
 
 ---

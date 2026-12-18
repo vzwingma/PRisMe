@@ -18,7 +18,7 @@ Le plugin apporte, sans rien copier dans les projets :
 - les skills génériques (toutes sauf `conventions-*`) : `/prisme:maina`, `/prisme:arcos`, `/prisme:devon`, `/prisme:qalvin`, `/prisme:docly`,
   `/prisme:maina-help`, `/prisme:init-harness`, `/prisme:update-harness`, plus les procédures préchargées
   (`plan-creation`, `plan-phase-execution`, `gate-protocol`, `parallel-guide`, `adr-writing`,
-  `principes-codage`) ;
+  `principes-codage`) et les usages d'outils d'analyse optionnels (`graphify-usage`, `archify-usage`) ;
 - le garde-fou `PreToolUse` (`.claude/hooks/hooks.json` → `guard.sh`).
 
 Restent **propres à chaque projet** (créés par `/prisme:init-harness`) : `.claude/CLAUDE.md`, les skills
