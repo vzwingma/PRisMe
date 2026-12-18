@@ -2,7 +2,7 @@
 
 **Document :** `docs/plans/011_guides-contrats-api-evolution-donnees.plan.md`
 **Date de création :** 2026-12-18
-**Statut :** 🔵 En cours — Gate #2
+**Statut :** 🔵 En cours — Gate #3
 **Objectif Prioritaire :** MEDIUM
 **Issues :** [#13](https://github.com/vzwingma/PRisMe/issues/13) (contrats d'API), [#14](https://github.com/vzwingma/PRisMe/issues/14) (évolution des données)
 **ADR associé :** aucun nouveau — même forme que les guides `ergonomie` / `performance`, déjà décidée
@@ -39,7 +39,7 @@ Outcomes mesurables :
 
 ## 🛠️ Phases
 
-### Phase 1 — Harnais : skills, conventions, agents — 🔍 En revue (Gate #2)
+### Phase 1 — Harnais : skills, conventions, agents — ✅ Livrée
 **Preuves :** synchro 57 fichiers, `check-harness` 0 erreur (33 skills), tests compatibility 80/80, sync 39/39, dist 89/89, guard 67/67 ; grep techno : 0.
 **Écart :** CHANGELOG, versions dans `docs/ARCHITECTURE.md`, compteurs « 33 skills » et index des plans mis à jour dès la phase 1 (contrôlés par `check-harness`), comme au plan 010 ; `.claude/agents/README.md` : VIGIe « 8 points de contrôle ».
 **Contexte :** tout s'écrit dans `.claude/` ; `.github/` régénéré par `scripts/sync-claude-to-github.ps1`.
@@ -72,7 +72,8 @@ Outcomes mesurables :
   (skills attendus)
 - **Acceptation :** synchro + `check-harness` verts ; aucun `.github/` édité à la main.
 
-### Phase 2 — Tests — ⏳ À faire
+### Phase 2 — Tests — 🔍 En revue (Gate #3)
+**Preuves :** `.github/skills/{contrats-api,evolution-donnees}/SKILL.md` projetés à l'identique ; compatibility 80/80, sync 39/39, dist 89/89, guard 67/67 ; CI PR #16 verte (Check, GitGuardian). Scénario S1 Copilot (`eval-copilot-scenarios.ps1`) attend les 2 skills : à lancer sur un poste authentifié.
 #### T2.1 - Vérifier la projection et la cohérence
 - **Agent :** 🟢 QALvin · **Commandes :** `scripts/tests/*.tests.ps1`, `scripts/tests/guard.tests.sh`, `check-harness.ps1`
 - **Couvrir :** les 2 skills projetés dans `.github/skills/` ; tests existants verts.
@@ -124,3 +125,4 @@ Phase 3 → Gate #4 → archivage, fermeture #13 et #14
 | Gate | Date | Objet | Décision 👤 | Notes |
 |---|---|---|---|---|
 | #0 + #1 | 2026-12-18 | Forme des guides + plan 011 | ✅ GO | Option A : 2 skills séparés ; pas de nouvel ADR |
+| #2 | 2026-12-18 | Validation code phase 1 | ✅ GO | check-harness 0 erreur, 33 skills |
