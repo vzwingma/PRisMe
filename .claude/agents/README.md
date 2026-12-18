@@ -38,7 +38,7 @@ aucune affirmation de support ou de parité ne s'applique à ces surfaces.
 | 🟠 ARCos | `claude-opus-5.5` | `read, search, web` (lecture seule) | `adr-writing`, `plan-phase-execution`, `principes-codage` |
 | 🔵 DEVon | `claude-sonnet-5.5` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
 | 🟢 QALvin | `claude-sonnet-5.5` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
-| 🟣 DOCly | `claude-haiku-4.5` | `read, edit, search` | `plan-phase-execution`, `adr-writing` |
+| 🟣 DOCly | `claude-haiku-5.5` | `read, edit, search` | `plan-phase-execution`, `adr-writing` |
 | 🟡 UXia | `claude-sonnet-5.5` | `read, search, execute, web` | `plan-phase-execution` |
 | 🔴 VIGIe | `claude-sonnet-5.5` | `read, search, execute` | `plan-phase-execution`, `format-externe` |
 | 🟤 MÉTis (`METis`) | `claude-sonnet-5.5` | `read, search, execute` | `plan-phase-execution` |
