@@ -5,9 +5,9 @@
 ---
 
 **Date :** 2026-12-18
-**Statut :** Acceptée (Gate #1, 2026-12-18)
+**Statut :** Acceptée (Gate #1, 2026-12-18 ; plan clos au Gate #4)
 **Décideurs :** 👤 Développeur humain
-**Plan :** [010](../plans/010_integration-fork-agents-revue.plan.md)
+**Plan :** [010](../plans/archive/010_integration-fork-agents-revue.plan.md)
 
 ---
 

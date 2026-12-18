@@ -1,10 +1,10 @@
 # Plan d'Action 010 — Intégrer les évolutions du fork : agents de revue UXia, VIGIe, MÉTis et « test d'abord »
 
-**Document :** `docs/plans/010_integration-fork-agents-revue.plan.md`
+**Document :** `docs/plans/archive/010_integration-fork-agents-revue.plan.md`
 **Date de création :** 2026-12-18
-**Statut :** 🔄 En cours — Phase 1
+**Statut :** ✅ Complété
 **Objectif Prioritaire :** HIGH
-**ADR associé :** [`docs/adr/009-agents-revue-specialises.md`](../adr/009-agents-revue-specialises.md) — `Acceptée` (Gate #1, 2026-12-18)
+**ADR associé :** [`docs/adr/009-agents-revue-specialises.md`](../../adr/009-agents-revue-specialises.md) — `Acceptée` (Gate #1, 2026-12-18)
 
 ---
 
@@ -62,8 +62,8 @@ consultés par MAINa **sur critère** (jamais systématiquement), valeurs projet
 
 ## 🛠️ Phases
 
-### Phase 1 — Harnais : agents, skills, workflow — ✅ Livrée (Gate #2 en attente)
-**Rapport :** [PHASE_1](010_reports/PHASE_1_COMPLETION_REPORT.md) — check-harness 0 erreur ; écart : compteurs et tables contrôlés mis à jour dès la phase 1
+### Phase 1 — Harnais : agents, skills, workflow — ✅ Livrée
+**Rapport :** [PHASE_1](https://github.com/vzwingma/PRisMe/blob/e65789a2c5bf25bb6bd005709f51bf01cc59b8bb/docs/plans/010_reports/PHASE_1_COMPLETION_REPORT.md) — check-harness 0 erreur ; écart : compteurs et tables contrôlés mis à jour dès la phase 1
 **Contexte :** tout s'écrit dans `.claude/` ; `.github/` est régénéré (`scripts/sync-claude-to-github.ps1`), jamais édité.
 **Critères de réussite :**
 - ✅ 8 agents `.claude/agents/*.agent.md` avec `> **Version**`, couleur, modèle et skills préchargés
@@ -150,8 +150,8 @@ consultés par MAINa **sur critère** (jamais systématiquement), valeurs projet
   `.claude/settings.template.json` si besoin
 - **Acceptation :** synchro + `check-harness` verts ; aucun `.github/` édité à la main.
 
-### Phase 2 — Tests — ✅ Livrée (Gate #3 en attente)
-**Rapport :** [PHASE_2](010_reports/PHASE_2_COMPLETION_REPORT.md) — guard 67/67, compatibility 80/80 ; éval S7/S8 non exécutable dans le conteneur
+### Phase 2 — Tests — ✅ Livrée
+**Rapport :** [PHASE_2](https://github.com/vzwingma/PRisMe/blob/e65789a2c5bf25bb6bd005709f51bf01cc59b8bb/docs/plans/010_reports/PHASE_2_COMPLETION_REPORT.md) — guard 67/67, compatibility 80/80 ; éval S7/S8 non exécutable dans le conteneur
 **Critères de réussite :**
 - ✅ `scripts/tests/guard.tests.sh`, `sync.tests.ps1`, `dist.tests.ps1` verts
 - ✅ Chaque nouveau garde-fou prouvé en réintroduisant le défaut
@@ -168,8 +168,8 @@ consultés par MAINa **sur critère** (jamais systématiquement), valeurs projet
 - **Agent :** 🟢 QALvin · **Fichier(s) :** `scripts/tests/eval-scenarios.ps1`, `eval-copilot-scenarios.ps1`
 - **Couvrir :** 8 agents et leurs modèles ; scénario « correctif » : MAINa délègue d'abord à QALvin.
 
-### Phase 3 — Documentation et release — ✅ Livrée (Gate #4 en attente)
-**Rapport :** [PHASE_3](010_reports/PHASE_3_COMPLETION_REPORT.md) — check-harness 0 erreur ; T3.4 : 2 guides candidats (API, évolution des données)
+### Phase 3 — Documentation et release — ✅ Livrée
+**Rapport :** [PHASE_3](https://github.com/vzwingma/PRisMe/blob/e65789a2c5bf25bb6bd005709f51bf01cc59b8bb/docs/plans/010_reports/PHASE_3_COMPLETION_REPORT.md) — check-harness 0 erreur ; T3.4 : 2 guides candidats (API, évolution des données)
 
 #### T3.1 - Mettre à jour la vue transverse
 - **Agent :** 🟣 DOCly · **Fichier(s) :** `.claude/CLAUDE.md`, `.claude/CLAUDE.template.md`, `.claude/agents/README.md`,
@@ -234,6 +234,25 @@ Phase 3 (docs)     → Gate #4 → release v1.0.0 → T3.4
 | #2 | 2026-12-18 | Validation code phase 1 | 🔁 AJUSTER | DOCly côté Copilot : Haiku 5.5 (`claude-haiku-5.5`) |
 | #2 bis | 2026-12-18 | Validation code phase 1 corrigée | ✅ GO | check-harness 0 erreur, synchro 39/39 |
 | #3 | 2026-12-18 | Validation tests phase 2 | ✅ GO | guard 67/67, compatibility 80/80 ; S7/S8 à lancer sur poste authentifié |
+| #4 | 2026-12-18 | Validation doc + clôture | ✅ GO | Plan archivé, rapports retirés ; release v1.0.0 par 👤 |
+
+---
+
+## 🧾 Bilan
+
+- **Livré** : 8 agents (🟡 UXia, 🔴 VIGIe, 🟤 MÉTis en lecture seule, consultées sur critère) ; « test d'abord » pour
+  un bug ; skills `format-externe`, `versions-et-nouveautes`, `ergonomie`, `performance` ; conventions
+  `conventions-{ux,securite,metier}` ; commandes `/uxia`, `/vigie`, `/metis` ; MAINa `sonnet`, DOCly `haiku`
+  (Copilot `claude-haiku-5.5`, choix 👤 au Gate #2).
+- **Garde-fous vérifiés** : `role-boundaries.conf` `deny *` pour les 3 agents (7 cas de test échouent si la règle est
+  retirée) ; `check-harness` refuse `edit` / `agent` à un agent de revue.
+- **Limites ouvertes** :
+  - le hook ne couvre que `Edit` / `Write` / `NotebookEdit` : une écriture par `Bash` d'un agent de revue n'est pas bloquée ;
+  - scénarios S7 / S8 (`eval-scenarios.ps1`) et éval Copilot (8 agents) non exécutés : Claude Code non authentifié
+    dans le conteneur, à lancer sur un poste ;
+  - guides `ergonomie` / `performance` rédigés depuis le résumé du fork (fichiers d'origine non fournis).
+- **Suites possibles** (T3.4, ARCos) : guides « contrats d'API » et « évolution des données » ; observabilité plus tard.
+- **Écart au plan** : compteurs, CHANGELOG et table d'agents mis à jour dès la phase 1 (contrôlés par `check-harness`).
 
 ---
 
