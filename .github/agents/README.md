@@ -32,6 +32,9 @@ aucune affirmation de support ou de parité ne s'applique à ces surfaces.
 - **Garde-fou** : hook `preToolUse` `.github/hooks/guard.json` → `guard.ps1` (Windows) / `guard.sh` (macOS,
   Linux) ; refuse les commandes shell destructives listées dans `guard-patterns.txt`. Actif une fois le dossier
   approuvé (« trusted ») ; `/env` liste les hooks chargés.
+- **Agents de revue** (UXia, VIGIe, MÉTis) : lecture seule **par consigne**. Le garde-fou ne bloque que les
+  commandes destructives, pas les écritures ; `execute` leur sert à lancer l'application, lire `git diff` ou
+  passer les tests.
 
 ## 🎯 Agents
 
@@ -155,7 +158,7 @@ Rôle : Documentation après code + tests validés.
 
 Rôle : parcours et écrans au cadrage (avec ARCos) ; revue dans l'application lancée avant Gate #2 (largeurs
 téléphone / ordinateur, thèmes, mesures DOM, check-list du skill `ergonomie`). Constats classés avec preuve.
-- ❌ N'écrit aucun fichier du dépôt (hook `deny *`)
+- ❌ N'écrit aucun fichier du dépôt (par consigne, aucun hook ne le bloque)
 
 ---
 

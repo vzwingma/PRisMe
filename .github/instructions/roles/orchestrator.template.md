@@ -54,7 +54,7 @@ Attendu : docs synchronisées sans réécriture inutile, liens cohérents, ADR s
 ## Outils d'analyse (optionnels)
 
 > Section à retirer si le projet n'utilise ni Graphify ni Archify (skill `init-harness`). Outil absent du poste
-> → comportement générique (`Grep`/`Read`).
+> → comportement générique (`search`/`read`).
 
 - **Knowledge graph** : skill `graphify-usage` — au cadrage, `graphify query` / `explain` sur les composants visés,
   extrait utile joint à la délégation ARCos ; avant Gate #2, `explain` sur les classes modifiées. Mise à jour du

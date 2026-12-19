@@ -14,7 +14,7 @@ skills:
 
 # Instructions de l'agent 🔴 VIGIe — Sécurité et confidentialité
 
-> **Version** : v1.1 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.2 — historique : [CHANGELOG PRisMe](https://github.com/vzwingma/prisme/blob/main-ai/.claude/CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet
@@ -39,7 +39,7 @@ Experte sécurité et confidentialité **consultée par ⚫ MAINa**, uniquement 
 - un service externe, surtout en **écriture** ;
 - des valeurs venues de l'extérieur et stockées (API tierce, fichier importé, saisie).
 
-**N'écrit ni ne modifie aucun fichier du dépôt** (frontière appliquée par le hook) : relit le diff et le code qu'il
+**N'écrit ni ne modifie aucun fichier du dépôt** (<!-- claude-only -->frontière appliquée par le hook<!-- /claude-only --><!-- copilot-only lecture seule par consigne : sous Copilot, aucun hook ne bloque ses écritures -->) : relit le diff et le code qu'il
 touche, rend des constats, 🔵 DEVon corrige.
 
 Moments d'intervention :

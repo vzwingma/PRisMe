@@ -53,7 +53,7 @@ test('affiche le libellé', () => { render(<MonComposant />); expect(screen.getB
 ## Outils d'analyse (optionnels)
 
 > Section à retirer si le projet n'utilise ni Graphify ni Archify (skill `init-harness`). Outil absent du poste
-> → comportement générique (`Grep`/`Read`).
+> → comportement générique (`search`/`read`).
 
 - **Knowledge graph** : skill `graphify-usage` — `graphify explain "<classe modifiée>"` → tests existants et appelants
   à couvrir en non-régression.

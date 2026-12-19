@@ -17,7 +17,7 @@ skills:
 
 # Instructions de l'agent 🟠 ARCos — Architecte
 
-> **Version** : v4.15 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.16 — historique : [CHANGELOG PRisMe](https://github.com/vzwingma/prisme/blob/main-ai/.claude/CHANGELOG.md)
 > Workflow global + relations inter-agents (source unique) : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet

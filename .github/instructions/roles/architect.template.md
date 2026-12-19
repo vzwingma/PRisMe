@@ -43,7 +43,7 @@ découpage **candidat** (tâches logiques + dépendances + effort) comme entrée
 ## Outils d'analyse (optionnels)
 
 > Section à retirer si le projet n'utilise ni Graphify ni Archify (skill `init-harness`). Outil absent du poste
-> → comportement générique (`Grep`/`Read`).
+> → comportement générique (`search`/`read`).
 
 - **Knowledge graph** : skill `graphify-usage` — `graphify-out/GRAPH_REPORT.md` pour couplage et rayon d'impact.
   God nodes / modules sensibles : [GOD_NODES, ex. classes centrales du domaine].

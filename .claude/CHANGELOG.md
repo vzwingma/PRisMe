@@ -5,6 +5,25 @@
 
 ---
 
+## Paquet Copilot corrigé (revue d'un dépôt cible) — 2026-12-19
+
+- **Paquet et `dist/`** : `CHANGELOG.md` (historique de PRisMe) et `README.copilot.md` (guide de ce dépôt) ne sont
+  plus distribués ; les agents lient leur historique en absolu. Côté Copilot, le modèle d'architecture est livré
+  sous le nom `docs/ARCHITECTURE.template.md` (généré ici en `ARCHITECTURE.copilot.template.md`).
+- **Synchro** : références `conventions-<rôle>` converties aussi dans les modèles de rôle ; noms d'outils Claude
+  cités (`Bash`, `Read`, `Grep`…) convertis en alias Copilot (`execute`, `read`, `search`…).
+- **`/init-harness`** (Copilot) : conventions des 8 rôles (`ux`, `securite`, `metier` compris) ; check-list
+  « 8 rôles » (Claude et Copilot) ; template d'instructions : 8 rôles.
+- **Agents de revue** (UXia, VIGIe, MÉTis) : sous Copilot, lecture seule **par consigne** (aucun hook ne bloque
+  leurs écritures). MAINa : consigne VIGIe « points de contrôle 1-8 ».
+- **Garde-fou Copilot** : `guard.json` se replie sur `.github/hooks` quand `COPILOT_HOOK_DIR` est absent (VS Code :
+  le hook échouait et refusait toutes les commandes shell).
+- **Archivage** : sous Copilot, le garde-fou refuse toujours `git rm` (motif `rm`) : 👤 lance la commande.
+- **Diagrammes** : 8 agents, lancement neutre (`--agent MAINa`), commandes `/maina-help`, `/init-harness`, `/uxia`,
+  `/vigie`, `/metis`.
+
+---
+
 ## Nom du fichier d'architecture en mode Copilot — 2026-12-19
 
 - `init-harness` : `docs/ARCHITECTURE.md` créé **sous ce nom exact** depuis le modèle (jamais `ARCHITECTURE.copilot.md`) ;
@@ -200,6 +219,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v1.9 → v1.10** (archivage des plans, 2026-12-18) : au `GO` du Gate #4, archivage du plan (bilan repris, liens en permalien git, `git mv` vers `archive/`) et retrait de ses rapports par `git rm` (skill `gate-protocol`).
 - **v1.10 → v1.11** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 - **v1.11 → v1.12** (agents de revue, 2026-12-18, plan 010) : modèle `sonnet` ; revues 🟡 UXia / 🔴 VIGIe / 🟤 MÉTis sur critère (table, délégations) ; correctif « test d'abord » (QALvin avant DEVon) ; Gate #4 : version + CHANGELOG (skill `versions-et-nouveautes`) (ADR 009).
+- **v1.12 → v1.13** (paquet Copilot, 2026-12-19) : lien d'historique absolu (CHANGELOG non distribué) ; consigne VIGIe : points de contrôle 1-8 (VIGIe v1.1 en compte 8).
 
 ---
 
@@ -233,6 +253,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.12 → v4.13** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 - **v4.13 → v4.14** (agents de revue, 2026-12-18, plan 010) : cadrage : format externe → capture en 1re tâche (`format-externe`), volumes chiffrés et listes bornées (`performance`), revues spécialisées à prévoir.
 - **v4.14 → v4.15** (guides API et données, 2026-12-18, plan 011) : cadrage : API fournie → routes listées, changement compatible / cassant (`contrats-api`) ; données stockées modifiées → changements classés, volume et durée, perte = décision 👤 (`evolution-donnees`).
+- **v4.15 → v4.16** (paquet Copilot, 2026-12-19) : lien d'historique absolu (CHANGELOG non distribué).
 
 ---
 
@@ -261,6 +282,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.10 → v4.11** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 - **v4.11 → v4.12** (agents de revue, 2026-12-18, plan 010) : correctif = faire passer le test rouge de QALvin sans le modifier ; `format-externe`, `performance`, version + CHANGELOG à chaque `feat`/`fix`, check-list `ergonomie` si IHM.
 - **v4.12 → v4.13** (guides API et données, 2026-12-18, plan 011) : API fournie (`contrats-api`) et migration de données (`evolution-donnees`, étendre puis contracter, comptage avant / après).
+- **v4.13 → v4.14** (paquet Copilot, 2026-12-19) : lien d'historique absolu (CHANGELOG non distribué).
 
 ---
 
@@ -291,6 +313,7 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.11 → v4.12** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 - **v4.12 → v4.13** (agents de revue, 2026-12-18, plan 010) : intervient avant DEVon pour un correctif (test rouge) ; exemples MÉTis, tests depuis capture, budget de requêtes ; correctif prouvé en réintroduisant le défaut.
 - **v4.13 → v4.14** (guides API et données, 2026-12-18, plan 011) : tests de contrat (`contrats-api`) ; migration testée aller-retour et rejeu (`evolution-donnees`).
+- **v4.14 → v4.15** (paquet Copilot, 2026-12-19) : lien d'historique absolu (CHANGELOG non distribué).
 
 ---
 
@@ -316,12 +339,14 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 - **v4.7 → v4.8** (migration Copilot CLI, 2026-12-15) : <!-- claude-only -->aucun changement côté Claude (projection Copilot uniquement).<!-- /claude-only --><!-- copilot-literal `skills: [plan-phase-execution, adr-writing]` ; conventions `.github/instructions/roles/doc.md`. -->
 - **v4.8 → v4.9** (outils d'analyse, 2026-12-18) : « Spécificités projet » → skills optionnels `graphify-usage` / `archify-usage` si l'outil est présent (`graphify-out/`, skill `archify`) ; absent → `Grep`/`Read`, sans installation (ADR 008).
 - **v4.9 → v4.10** (agents de revue, 2026-12-18, plan 010) : modèle `haiku` ; relecture CHANGELOG / journal des nouveautés (`versions-et-nouveautes`) ; mise à jour des conventions changées par 👤.
+- **v4.10 → v4.11** (paquet Copilot, 2026-12-19) : lien d'historique absolu (CHANGELOG non distribué).
 
 ---
 
 ## 🟡 UXia
 
 - **v1.0** (agents de revue, 2026-12-18, plan 010) : création, d'après le fork (base MAINa v1.4) — parcours et écrans au cadrage, revue dans l'application lancée (largeurs, thèmes, mesures), constats classés, aucune écriture (hook) ; conventions `conventions-ux`, skill `ergonomie`, commande `/uxia`.
+- **v1.0 → v1.1** (paquet Copilot, 2026-12-19) : lien d'historique absolu (CHANGELOG non distribué) ; Copilot : lecture seule par consigne (aucun hook n'y bloque ses écritures).
 
 ---
 
@@ -329,9 +354,11 @@ Audit de compatibilité du harnais (porté depuis Claude Code) avec GitHub Copil
 
 - **v1.0** (agents de revue, 2026-12-18, plan 010) : création, d'après le fork — revue sécurité / confidentialité du diff avant Gate #2 (7 points de contrôle), constats avec `fichier:ligne` et scénario, aucune écriture (hook) ; conventions `conventions-securite`, commande `/vigie`.
 - **v1.0 → v1.1** (guides API et données, 2026-12-18, plan 011) : point 7 « migration de données privées » (`evolution-donnees` § 5, `contrats-api` § 2) ; dépendances deviennent le point 8.
+- **v1.1 → v1.2** (paquet Copilot, 2026-12-19) : lien d'historique absolu (CHANGELOG non distribué) ; Copilot : lecture seule par consigne (aucun hook n'y bloque ses écritures).
 
 ---
 
 ## 🟤 METis
 
 - **v1.0** (agents de revue, 2026-12-18, plan 010) : création (🟤 MÉTis), d'après le fork — règles métier citées avec source, exemples d'acceptation chiffrés au cadrage, vérification des tests avant Gate #3, aucune écriture (hook) ; conventions `conventions-metier`, commande `/metis`.
+- **v1.0 → v1.1** (paquet Copilot, 2026-12-19) : lien d'historique absolu (CHANGELOG non distribué) ; Copilot : lecture seule par consigne (aucun hook n'y bloque ses écritures).

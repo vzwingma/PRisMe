@@ -48,6 +48,7 @@ cp -r .github/agents .github/skills .github/hooks <votre_projet>/.github/
 mkdir -p <votre_projet>/.github/instructions/roles <votre_projet>/docs/adr
 cp .github/instructions/roles/*.template.md <votre_projet>/.github/instructions/roles/
 cp .github/PLANS.md .github/copilot-instructions.template.md <votre_projet>/.github/
+# Depuis un clone de vzwingma/prisme (et non le paquet) : docs/ARCHITECTURE.copilot.template.md
 -->
 cp docs/ARCHITECTURE.template.md <votre_projet>/docs/
 cp docs/adr/ADR-TEMPLATE.md <votre_projet>/docs/adr/
@@ -243,7 +244,7 @@ cp copilot-templates/docs/adr/ADR-TEMPLATE.md mon-projet/docs/adr/
 
 ### Q: Est-ce que je dois tout copier ?
 A: Non ! Minimum requis :
-- `.claude/agents/` (5 fichiers)
+- `.claude/agents/` (8 agents + README)
 <!-- claude-only -->
 - `.claude/skills/` (un dossier par skill avec `SKILL.md`, conventions par rôle incluses)
 <!-- /claude-only -->
@@ -293,7 +294,7 @@ A: Libre d'utilisation — c'est un dépôt de templates transverse.
 
 Après configuration, vérifier que :
 
-- [ ] `.claude/agents/` a 5 fichiers ✅
+- [ ] `.claude/agents/` a 8 agents (`*.agent.md`) ✅
 - [ ] `.claude/skills/` présent (dossiers avec `SKILL.md`) ✅
 <!-- claude-only -->
 - [ ] Conventions par rôle remplies (aucun `[NOM_DU_PROJET]` restant) ✅

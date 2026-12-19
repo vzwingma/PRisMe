@@ -42,6 +42,9 @@ Write-Host '== ConvertTo-CopilotRoleReference'
 Assert-Equal 'conventions skill -> role file' 'seuil `.github/instructions/roles/qa.md`' (ConvertTo-CopilotRoleReference 'seuil `conventions-qa`')
 Assert-Equal 'generic role placeholder' '(`.github/instructions/roles/<rôle>.md`)' (ConvertTo-CopilotRoleReference '(`conventions-<rôle>`)')
 Assert-Equal 'agents index link' '[`.github/agents/README.md`](README.md)' (ConvertTo-CopilotRoleReference '[`.github/README.md`](../README.md)')
+Assert-Equal 'quoted tool names -> Copilot aliases' 'Absents → `search`/`read` ; outil `execute`, `edit`, `web`, `todo`' (ConvertTo-CopilotRoleReference 'Absents → `Grep`/`Read` ; outil `Bash`, `Write`, `WebFetch`, `TodoWrite`')
+Assert-Equal 'unquoted tool words kept' 'Read the file, Bash script, `Agent`' (ConvertTo-CopilotRoleReference 'Read the file, Bash script, `Agent`')
+Assert-Equal 'architecture template name kept' 'docs/ARCHITECTURE.template.md' (ConvertTo-CopilotText 'docs/ARCHITECTURE.template.md')
 
 Write-Host '== Format-QuoteBlock'
 Assert-Equal 'greedy wrap with prefix' "> aaa bbb${nl}> ccc" (Format-QuoteBlock -Text 'aaa bbb ccc' -Width 9)
@@ -86,6 +89,8 @@ Write-Host '== New-CopilotInstructionContent'
 $conv = "---${nl}name: conventions-dev${nl}description: `"Conventions DEVon`"${nl}user-invocable: false${nl}---${nl}# Conventions${nl}"
 $out = New-CopilotInstructionContent -SourceContent $conv
 Assert-Equal 'role template frontmatter = description only (no applyTo)' 'description' ((Get-FrontmatterEntries (Split-Frontmatter $out).Frontmatter).Keys -join ',')
+$out = New-CopilotInstructionContent -SourceContent "---${nl}description: `"d`"${nl}---${nl}Voir ``conventions-ux`` ; ``Grep``/``Read``${nl}"
+Assert-True 'role template: conventions reference + tool names converted' ($out.EndsWith("Voir ``.github/instructions/roles/ux.md`` ; ``search``/``read``${nl}"))
 
 Write-Host '== CRLF preserved'
 $crlf = "---`r`nname: a`r`ndescription: `"d`"`r`n---`r`nBody`r`n"

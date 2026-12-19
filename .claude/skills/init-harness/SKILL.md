@@ -135,7 +135,7 @@ points à valider par 👤.
 ## ✅ Checklist
 
 - [ ] `.claude/CLAUDE.md` créé ou fusionné, sections génériques intactes
-- [ ] Conventions des 5 rôles remplies (placeholders restants listés)
+- [ ] Conventions des 8 rôles remplies (placeholders restants listés)
 - [ ] Commandes build/lint/test réelles renseignées
 - [ ] `docs/ARCHITECTURE.md` (nom exact, aucun doublon `ARCHITECTURE.copilot.md`) et `docs/adr/` présents
 <!-- claude-only -->
