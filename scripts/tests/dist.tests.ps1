@@ -38,7 +38,7 @@ Assert-True 'fichiers produits' ($files.Count -gt 20)
 foreach ($forbidden in @('.github/', 'scripts/', 'tests/', 'docs/plans/', 'docs/audits/')) {
     Assert-True "aucun fichier sous $forbidden" (-not ($files | Where-Object { $_.StartsWith($forbidden) }))
 }
-foreach ($forbidden in @('.claude/CLAUDE.md', '.claude/settings.json', 'docs/ARCHITECTURE.md', 'docs/ARCHITECTURE.copilot.template.md', '.claude-plugin/marketplace.json')) {
+foreach ($forbidden in @('.claude/CLAUDE.md', '.claude/settings.json', '.claude/CHANGELOG.md', 'docs/ARCHITECTURE.md', 'docs/ARCHITECTURE.copilot.template.md', '.claude-plugin/marketplace.json')) {
     Assert-True "absent : $forbidden" (-not ($files -contains $forbidden))
 }
 Assert-True 'aucun SKILL.copilot.md' (-not ($files | Where-Object { $_ -like '*SKILL.copilot.md' }))
@@ -72,14 +72,17 @@ $filesC = @(Get-ChildItem -LiteralPath $outC -Recurse -File -Force | ForEach-Obj
 foreach ($forbidden in @('.claude/', '.claude-plugin/', 'scripts/', 'tests/', 'docs/plans/', '.github/workflows/', '.github/plugin/')) {
     Assert-True "aucun fichier sous $forbidden" (-not ($filesC | Where-Object { $_.StartsWith($forbidden) }))
 }
-foreach ($forbidden in @('.github/copilot-instructions.md', 'docs/ARCHITECTURE.md', 'docs/ARCHITECTURE.template.md', 'PLUGIN.md')) {
+foreach ($forbidden in @('.github/copilot-instructions.md', '.github/CHANGELOG.md', '.github/README.copilot.md', 'docs/ARCHITECTURE.md', 'docs/ARCHITECTURE.copilot.template.md', 'PLUGIN.md')) {
     Assert-True "absent : $forbidden" (-not ($filesC -contains $forbidden))
 }
 foreach ($required in @('plugin.json', '.github/hooks/guard.json', '.github/hooks/guard.sh', '.github/hooks/guard.ps1', '.github/hooks/guard-patterns.txt',
-        '.github/copilot-instructions.template.md', '.github/PLANS.md', 'docs/ARCHITECTURE.copilot.template.md', 'docs/adr/ADR-TEMPLATE.md',
+        '.github/copilot-instructions.template.md', '.github/PLANS.md', 'docs/ARCHITECTURE.template.md', 'docs/adr/ADR-TEMPLATE.md',
         '.github/instructions/roles/dev.template.md', 'QUICK_START_COPILOT.md')) {
     Assert-True "présent : $required" ($filesC -contains $required)
 }
+Assert-Equal 'modèle d''architecture Copilot livré sous ARCHITECTURE.template.md' `
+    (Get-Content -LiteralPath (Join-Path $repoRoot 'docs/ARCHITECTURE.copilot.template.md') -Raw) `
+    (Get-Content -LiteralPath (Join-Path $outC 'docs/ARCHITECTURE.template.md') -Raw)
 Assert-Equal 'agents copiés' (@(Get-ChildItem (Join-Path $repoRoot '.github/agents') -Filter '*.agent.md').Count) (@($filesC | Where-Object { $_ -like '.github/agents/*.agent.md' }).Count)
 $manC = Get-Content -LiteralPath (Join-Path $outC 'plugin.json') -Raw | ConvertFrom-Json
 Assert-Equal 'version injectée (copilot)' '0.9.1' $manC.version

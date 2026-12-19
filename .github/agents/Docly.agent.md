@@ -12,7 +12,7 @@ skills: [plan-phase-execution, adr-writing]
 
 # Instructions de l'agent 🟣 DOCly — Documentation Agent
 
-> **Version** : v4.10 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.11 — historique : [CHANGELOG PRisMe](https://github.com/vzwingma/prisme/blob/main-ai/.github/CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 📂 Spécificités projet
@@ -22,7 +22,7 @@ valeurs génériques. Absent → conventions génériques de `.github/instructio
 `[...]` ignorés).
 
 Outils d'analyse **optionnels** : `graphify-out/graph.json` présent → skill `graphify-usage` ; skill `archify`
-installé → skill `archify-usage`. Absents → `Grep`/`Read` ; installation
+installé → skill `archify-usage`. Absents → `search`/`read` ; installation
 ou mise à jour (graphe ancien, grosse modification) **proposée** au 👤, jamais faite seul.
 
 ## Rôle et responsabilités

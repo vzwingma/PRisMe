@@ -13,7 +13,7 @@ skills:
 
 # Instructions agent 🔵 DEVon
 
-> **Version** : v4.13 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.14 — historique : [CHANGELOG PRisMe](https://github.com/vzwingma/prisme/blob/main-ai/.claude/CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet

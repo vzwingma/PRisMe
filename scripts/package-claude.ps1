@@ -6,7 +6,7 @@
     Included:
       - .claude/agents/, .claude/skills/ (without SKILL.copilot.md variants), .claude/hooks/
       - .claude/settings.template.json   (permissions + guard hook, merged by /init-harness)
-      - .claude/CLAUDE.template.md, CHANGELOG.md, PLANS.md, README.md
+      - .claude/CLAUDE.template.md, PLANS.md, README.md
       - docs/ARCHITECTURE.template.md, docs/adr/ADR-TEMPLATE.md, docs/diagrams/
       - QUICK_START_CLAUDE.md
 
@@ -50,7 +50,6 @@ $items = @(
     @{ Path = '.claude/hooks' }
     @{ Path = '.claude/settings.template.json' }
     @{ Path = '.claude/CLAUDE.template.md' }
-    @{ Path = '.claude/CHANGELOG.md' }
     @{ Path = '.claude/PLANS.md' }
     @{ Path = '.claude/README.md' }
     @{ Path = 'docs/ARCHITECTURE.template.md' }

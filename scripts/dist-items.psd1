@@ -13,7 +13,6 @@
             @{ Path = '.claude/hooks' }
             @{ Path = '.claude/settings.template.json' }
             @{ Path = '.claude/CLAUDE.template.md' }
-            @{ Path = '.claude/CHANGELOG.md' }
             @{ Path = '.claude/PLANS.md' }
             @{ Path = '.claude/README.md' }
             @{ Path = 'docs/ARCHITECTURE.template.md' }
@@ -37,10 +36,8 @@
             @{ Path = '.github/hooks' }
             @{ Path = '.github/instructions' }
             @{ Path = '.github/copilot-instructions.template.md' }
-            @{ Path = '.github/CHANGELOG.md' }
             @{ Path = '.github/PLANS.md' }
-            @{ Path = '.github/README.copilot.md' }
-            @{ Path = 'docs/ARCHITECTURE.copilot.template.md' }
+            @{ Path = 'docs/ARCHITECTURE.copilot.template.md'; Dest = 'docs/ARCHITECTURE.template.md' }
             @{ Path = 'docs/adr/ADR-TEMPLATE.md' }
             @{ Path = 'docs/diagrams'; Optional = $true }
             @{ Path = 'README.md' }

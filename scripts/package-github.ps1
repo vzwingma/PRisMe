@@ -8,12 +8,14 @@
     Included:
       - .github/agents/, .github/skills/, .github/instructions/roles/ (role convention templates),
         .github/hooks/ (preToolUse guard)
-      - .github/copilot-instructions.template.md, CHANGELOG.md, PLANS.md, README.copilot.md
-      - docs/ARCHITECTURE.copilot.template.md (generated), docs/adr/ADR-TEMPLATE.md, docs/diagrams/
+      - .github/copilot-instructions.template.md, PLANS.md
+      - docs/ARCHITECTURE.copilot.template.md (generated), shipped as docs/ARCHITECTURE.template.md,
+        docs/adr/ADR-TEMPLATE.md, docs/diagrams/
       - QUICK_START_COPILOT.md
 
     Excluded (specific to this repository):
-      - .github/copilot-instructions.md, .github/workflows/
+      - .github/copilot-instructions.md, .github/workflows/, .github/CHANGELOG.md and .github/README.copilot.md
+        (history and guide of this repository)
       - docs/ARCHITECTURE.md, docs/adr/NNN-*.md, .claude/, scripts/, root README.md
 
     ZIP entries use forward slashes (portable unzip). check-harness.ps1 must pass first (blocking), and an
@@ -51,10 +53,8 @@ $items = @(
     @{ Path = '.github/instructions' }
     @{ Path = '.github/hooks' }
     @{ Path = '.github/copilot-instructions.template.md' }
-    @{ Path = '.github/CHANGELOG.md' }
     @{ Path = '.github/PLANS.md' }
-    @{ Path = '.github/README.copilot.md' }
-    @{ Path = 'docs/ARCHITECTURE.copilot.template.md' }
+    @{ Path = 'docs/ARCHITECTURE.copilot.template.md'; Dest = 'docs/ARCHITECTURE.template.md' }
     @{ Path = 'docs/adr/ADR-TEMPLATE.md' }
     @{ Path = 'docs/diagrams'; Optional = $true }
     @{ Path = 'QUICK_START_COPILOT.md' }

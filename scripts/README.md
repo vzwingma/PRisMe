@@ -32,16 +32,19 @@ Utilitaires PowerShell (compatibles Windows PowerShell 5.1 et PowerShell 7).
 | `CHANGELOG.md`, `PLANS.md` | idem | Substitution texte |
 | `README.md` | `README.copilot.md` | Substitution texte ; nom distinct car un `.github/README.md` masquerait le README racine sur GitHub |
 | `QUICK_START_CLAUDE.md` (racine) | `QUICK_START_COPILOT.md` | Substitution texte ; fichier généré |
-| `docs/ARCHITECTURE.template.md` (hors `.claude/`) | `docs/ARCHITECTURE.copilot.template.md` | Substitution texte ; fichier généré (chemins Copilot), seul template d'architecture du package Copilot |
+| `docs/ARCHITECTURE.template.md` (hors `.claude/`) | `docs/ARCHITECTURE.copilot.template.md` | Substitution texte ; fichier généré (chemins Copilot), livré sous le nom `docs/ARCHITECTURE.template.md` dans le package et `dist/copilot` |
 
 Fichiers présents dans `.github/{agents,skills,instructions,prompts,hooks}` sans source : signalés **ORPHAN** (jamais supprimés).
 
-Agents et skills reçoivent en plus : `` `conventions-<rôle>` `` → `` `.github/instructions/roles/<rôle>.md` `` et lien
-`[`.github/README.md`](../README.md)` → `[`.github/agents/README.md`](README.md)` (le README `.github/` n'est pas copié dans les projets).
+Agents, skills et modèles de rôle reçoivent en plus : `` `conventions-<rôle>` `` → `` `.github/instructions/roles/<rôle>.md` ``,
+lien `[`.github/README.md`](../README.md)` → `[`.github/agents/README.md`](README.md)` (le README `.github/` n'est pas
+copié dans les projets) et noms d'outils Claude cités entre backticks → alias Copilot (`` `Bash` `` → `` `execute` ``,
+`` `Read` `` → `` `read` ``, `` `Grep` ``/`` `Glob` `` → `` `search` ``, `` `Edit` ``/`` `Write` `` → `` `edit` ``,
+`` `WebFetch` ``/`` `WebSearch` `` → `` `web` ``, `` `TodoWrite` `` → `` `todo` ``).
 
 #### Substitution texte
 
-Tokens délimités, dans cet ordre : `.claude/` → `.github/` · `QUICK_START_CLAUDE` → `QUICK_START_COPILOT` · `CLAUDE.template.md` → `copilot-instructions.template.md` · `CLAUDE.md` → `copilot-instructions.md` · `ARCHITECTURE.template.md` → `ARCHITECTURE.copilot.template.md` · `Claude Code` → `GitHub Copilot` · mot `Claude` → `Copilot` **sauf** noms de modèles (`Claude Sonnet/Opus/Haiku/Fable`).
+Tokens délimités, dans cet ordre : `.claude/` → `.github/` · `QUICK_START_CLAUDE` → `QUICK_START_COPILOT` · `CLAUDE.template.md` → `copilot-instructions.template.md` · `CLAUDE.md` → `copilot-instructions.md` · `Claude Code` → `GitHub Copilot` · mot `Claude` → `Copilot` **sauf** noms de modèles (`Claude Sonnet/Opus/Haiku/Fable`).
 
 #### Blocs spécifiques plateforme
 
@@ -106,9 +109,10 @@ est écrite dans un fichier `.partial`, puis renommée après succès.
 ```
 
 Inclus : `.claude/agents/`, `skills/` (sans variantes `SKILL.copilot.md`), `hooks/`, `settings.template.json`,
-`CLAUDE.template.md`, `CHANGELOG.md`, `PLANS.md`, `README.md` · `docs/ARCHITECTURE.template.md`,
+`CLAUDE.template.md`, `PLANS.md`, `README.md` · `docs/ARCHITECTURE.template.md`,
 `docs/adr/ADR-TEMPLATE.md`, `docs/diagrams/` · `QUICK_START_CLAUDE.md`.
-Exclus (propres à ce dépôt) : `.claude/CLAUDE.md`, `settings.json`, `plans/`, `docs/ARCHITECTURE.md`, ADR du dépôt.
+Exclus (propres à ce dépôt) : `.claude/CLAUDE.md`, `CHANGELOG.md` (historique de PRisMe, lié en absolu par les
+agents), `settings.json`, `plans/`, `docs/ARCHITECTURE.md`, ADR du dépôt.
 
 ### `package-github.ps1` → `dist/copilot-templates-<yyyyMMdd>.zip` (lancer le sync avant)
 
@@ -117,7 +121,9 @@ Exclus (propres à ce dépôt) : `.claude/CLAUDE.md`, `settings.json`, `plans/`,
 ```
 
 Inclus : `.github/agents/`, `skills/`, `instructions/roles/`, `hooks/`, `copilot-instructions.template.md`,
-`CHANGELOG.md`, `PLANS.md`, `README.md` · mêmes templates `docs/` · `QUICK_START_COPILOT.md`.
+`PLANS.md` · `docs/ARCHITECTURE.copilot.template.md` **sous le nom** `docs/ARCHITECTURE.template.md`,
+`docs/adr/ADR-TEMPLATE.md`, `docs/diagrams/` · `QUICK_START_COPILOT.md`.
+Exclus : `CHANGELOG.md` et `README.copilot.md` (historique et guide de ce dépôt, pas d'un projet).
 
 ### `build-dist-branch.ps1` → contenu d'une branche de distribution (AP 008)
 

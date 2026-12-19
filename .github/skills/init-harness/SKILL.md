@@ -16,7 +16,8 @@ Consignes de l'utilisateur (optionnel) : $ARGUMENTS
 >   sont copiés tels quels : ce skill ne les modifie pas.
 >
 > Modèles requis dans `<src>` : `.github/PLANS.md`, `.github/copilot-instructions.template.md`,
-> `.github/instructions/roles/{orchestrator,architect,dev,qa,doc}.template.md`, `docs/ARCHITECTURE.copilot.template.md`,
+> `.github/instructions/roles/{orchestrator,architect,dev,qa,doc,ux,securite,metier}.template.md`,
+> `docs/ARCHITECTURE.template.md` (dans un clone de vzwingma/prisme : `docs/ARCHITECTURE.copilot.template.md`),
 > `docs/adr/ADR-TEMPLATE.md`. Absents → lister les fichiers manquants et s'arrêter.
 
 ## 1. Détecter l'état du projet
@@ -52,9 +53,25 @@ Sources utiles : `README.md`, manifestes de dépendances, config lint/format, CI
 
 ## 4. Remplir les conventions par rôle
 
-Pour chaque rôle `orchestrator`, `architect`, `dev`, `qa`, `doc` : copier
-`<src>/.github/instructions/roles/<rôle>.template.md` en `.github/instructions/roles/<rôle>.md` (sans `.template`),
-puis remplir ses placeholders avec les valeurs de l'étape 2.
+Pour chacun des 8 rôles : copier `<src>/.github/instructions/roles/<rôle>.template.md` en
+`.github/instructions/roles/<rôle>.md` (sans `.template`), puis remplir ses placeholders avec les valeurs de
+l'étape 2.
+
+| Rôle (fichier) | Agent | Valeurs clés |
+|---|---|---|
+| `orchestrator` | ⚫ MAINa | commandes de vérification, règles d'orchestration propres au projet |
+| `architect` | 🟠 ARCos | couches, état partagé, accès données, routage, bibliothèques autorisées |
+| `dev` | 🔵 DEVon | stack + versions, commandes build/lint/test, nommage, patterns |
+| `qa` | 🟢 QALvin | framework de test, commandes, mocks, seuil de couverture |
+| `doc` | 🟣 DOCly | fichiers de doc, langue, changelog, diagrammes |
+| `ux` | 🟡 UXia | lancement de l'app, largeurs, thèmes, comptes de test, écarts d'ergonomie (sans interface → « Sans objet ») |
+| `securite` | 🔴 VIGIe | propriétaire des données, autorisations, secrets, services externes, décisions prises |
+| `metier` | 🟤 MÉTis | sources des règles, expert humain, précisions et arrondis |
+
+Sections transverses : « Performance » (architect, dev, qa ; skill `performance`), « Contrats d'API »
+(architect, dev, qa ; skill `contrats-api`), « Évolution des données » (architect, dev, qa, securite ; skill
+`evolution-donnees`), « Versions » et « Revues spécialisées » (orchestrator ; skill `versions-et-nouveautes`).
+Projet sans API ou sans stockage : retirer la section correspondante.
 
 Ne pas ajouter `applyTo` ni renommer en `*.instructions.md` : ces fichiers ne doivent pas être chargés
 automatiquement par Copilot ; chaque agent lit uniquement le sien.
@@ -63,7 +80,7 @@ Valeur non déterminable depuis le code → conserver le placeholder et le signa
 
 ## 5. Documentation de base
 
-- `docs/ARCHITECTURE.md` absent → le créer depuis `<src>/docs/ARCHITECTURE.copilot.template.md` **sous ce nom exact**
+- `docs/ARCHITECTURE.md` absent → le créer depuis le modèle d'architecture de `<src>` **sous ce nom exact**
   (sans `.template` ni suffixe d'outil : jamais `docs/ARCHITECTURE.copilot.md`), puis le remplir.
   Modèle copié dans `docs/` du projet (copie du dépôt transverse) → signaler à 👤 qu'il peut être retiré.
 - `docs/ARCHITECTURE.copilot.md` présent (doublon d'une ancienne initialisation) → reprendre son contenu dans
@@ -103,7 +120,7 @@ points à valider par 👤.
 ## ✅ Checklist
 
 - [ ] `.github/copilot-instructions.md` créé ou fusionné, sections génériques intactes
-- [ ] Conventions des 5 rôles remplies dans `.github/instructions/roles/<rôle>.md` (placeholders restants listés)
+- [ ] Conventions des 8 rôles remplies dans `.github/instructions/roles/<rôle>.md` (placeholders restants listés)
 - [ ] Ancien format `.github/instructions/<rôle>.instructions.md` signalé s'il existe
 - [ ] Commandes build/lint/test réelles renseignées
 - [ ] `docs/ARCHITECTURE.md` (nom exact, aucun doublon `ARCHITECTURE.copilot.md`) et `docs/adr/` présents

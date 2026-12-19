@@ -22,9 +22,12 @@ Les Plans d'Action vivent dans `docs/plans/`, hors du dossier protégé (ADR 004
 │   ├── Arcos.agent.md      # 🟠 architecture (consulté par MAINa, lecture seule)
 │   ├── Devon.agent.md      # 🔵 implémentation
 │   ├── Qalvin.agent.md     # 🟢 tests
-│   └── Docly.agent.md      # 🟣 documentation
-├── skills/                 # 33 skills : commandes, procédures, conventions par rôle
-├── CHANGELOG.md            # historique des versions des agents
+│   ├── Docly.agent.md      # 🟣 documentation
+│   ├── Uxia.agent.md       # 🟡 revue UX (sur critère, lecture seule)
+│   ├── Vigie.agent.md      # 🔴 revue sécurité (sur critère, lecture seule)
+│   └── Metis.agent.md      # 🟤 règles métier (sur critère, lecture seule)
+├── skills/                 # skills : commandes, procédures, guides, conventions par rôle
+├── CHANGELOG.md            # historique des versions des agents (dépôt PRisMe seulement, non distribué)
 ├── PLANS.md                # guide des Plans d'Action
 ├── README.md               # ce fichier
 ├── copilot-instructions.md               # instructions de ce dépôt
