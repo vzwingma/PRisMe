@@ -136,7 +136,6 @@ function ConvertTo-CopilotText {
     $r = $r.Replace('QUICK_START_CLAUDE', 'QUICK_START_COPILOT')
     $r = $r.Replace('CLAUDE.template.md', 'copilot-instructions.template.md')
     $r = $r.Replace('CLAUDE.md', 'copilot-instructions.md')
-    $r = $r.Replace('ARCHITECTURE.template.md', 'ARCHITECTURE.copilot.template.md')
 
     $r = $r.Replace('Claude Code', 'GitHub Copilot')
     $r = [regex]::Replace($r, '\bClaude\b(?!\s+(Sonnet|Opus|Haiku|Fable)\b)', 'Copilot')
@@ -258,6 +257,11 @@ function New-SkillPreloadNotice {
     return Format-QuoteBlock -Text $text -Newline $Newline
 }
 
+$script:ProseToolMap = @{
+    Bash = 'execute'; Read = 'read'; Grep = 'search'; Glob = 'search'; Edit = 'edit'; Write = 'edit'
+    WebFetch = 'web'; WebSearch = 'web'; TodoWrite = 'todo'
+}
+
 function ConvertTo-CopilotRoleReference {
     <#
     .SYNOPSIS
@@ -269,6 +273,9 @@ function ConvertTo-CopilotRoleReference {
 
     $r = [regex]::Replace($Content, '`conventions-([\w<>-]+)`', '`.github/instructions/roles/$1.md`')
     $r = $r.Replace('[`.github/README.md`](../README.md)', '[`.github/agents/README.md`](README.md)')
+    # Claude tool names quoted in prose (`Bash`, `Read`…) -> Copilot tool aliases (same table as ToolMap).
+    $r = [regex]::Replace($r, '`(Bash|Read|Grep|Glob|Edit|Write|WebFetch|WebSearch|TodoWrite)`', {
+        param($m) '`' + $script:ProseToolMap[$m.Groups[1].Value] + '`' })
     return $r
 }
 
@@ -384,7 +391,7 @@ function New-CopilotInstructionContent {
     $out = [ordered]@{}
     $out['description'] = ConvertTo-CopilotText $src['description']
 
-    return (ConvertTo-FrontmatterBlock -Entries $out -Newline $nl) + (ConvertTo-CopilotText $parts.Body)
+    return (ConvertTo-FrontmatterBlock -Entries $out -Newline $nl) + (ConvertTo-CopilotRoleReference (ConvertTo-CopilotText $parts.Body))
 }
 
 # ── File writers ──────────────────────────────────────────────────────────────

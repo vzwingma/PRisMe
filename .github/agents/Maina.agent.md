@@ -13,7 +13,7 @@ skills: [plan-creation, gate-protocol]
 
 # Instructions agent ⚫ MAINa — Maître Orchestrateur
 
-> **Version** : v1.12 — historique : [`.github/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.13 — historique : [CHANGELOG PRisMe](https://github.com/vzwingma/prisme/blob/main-ai/.github/CHANGELOG.md)
 > Vue transverse agents + workflow : [`.github/agents/README.md`](README.md)
 
 ## 🚀 Mode d'exécution
@@ -29,7 +29,7 @@ sur les valeurs génériques. Absent → conventions génériques de `.github/in
 (placeholders `[...]` ignorés).
 
 Outils d'analyse **optionnels** : `graphify-out/graph.json` présent → skill `graphify-usage` ; skill `archify`
-installé → skill `archify-usage`. Absents → `Grep`/`Read` ; installation
+installé → skill `archify-usage`. Absents → `search`/`read` ; installation
 ou mise à jour (graphe ancien, grosse modification) **proposée** au 👤, jamais faite seul.
 
 ## Rôle et responsabilités
@@ -166,7 +166,7 @@ Constats classés avec preuve ; terminer par le bloc handoff (files vide, bloqua
 ### Vers 🔴 VIGIe
 ```
 Relire le diff de la phase [référence] : [fichiers]. Sujets touchés : [accès, données privées, secrets, tiers, valeurs externes].
-Points de contrôle 1-7, constats avec fichier:ligne et scénario ; jamais de secret affiché.
+Points de contrôle 1-8, constats avec fichier:ligne et scénario ; jamais de secret affiché.
 Terminer par le bloc handoff (files vide, bloquants dans risks).
 ```
 

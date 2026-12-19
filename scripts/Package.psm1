@@ -28,8 +28,9 @@ function Assert-HarnessCheck {
 function New-HarnessPackage {
     <#
     .PARAMETER RepoRoot   Repository root.
-    .PARAMETER Items      Array of @{ Path = 'relative/src'; Optional = $true|$false }. Folders are copied
-                          recursively, keeping their relative path.
+    .PARAMETER Items      Array of @{ Path = 'relative/src'; Optional = $true|$false; Dest = 'relative/entry' }.
+                          Folders are copied recursively, keeping their relative path. Dest (single file only):
+                          entry name in the archive when it differs from Path.
     .PARAMETER Exclude    File name patterns excluded everywhere (e.g. 'SKILL.copilot.md').
     .PARAMETER ZipPath    Output ZIP path. An existing archive is never overwritten (error).
     #>
@@ -66,6 +67,7 @@ function New-HarnessPackage {
             foreach ($pattern in $Exclude) { if ($f.Name -like $pattern) { $skip = $true } }
             if ($skip) { continue }
             $entry = $f.FullName.Substring($RepoRoot.Length).TrimStart('\', '/').Replace('\', '/')
+            if ($item.ContainsKey('Dest')) { $entry = $item.Dest }   # single file stored under another name
             $files.Add([pscustomobject]@{ Source = $f.FullName; Entry = $entry })
         }
     }

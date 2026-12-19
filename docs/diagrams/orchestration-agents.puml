@@ -17,18 +17,27 @@ participant "ARCos\nArchitecture" as Arcos
 participant "DEVon\nImplementation" as Devon
 participant "QALvin\nTests / QA" as Qalvin
 participant "DOCly\nDocumentation" as Docly
+participant "UXia\nRevue UX (sur critere)" as Uxia
+participant "VIGIe\nRevue securite (sur critere)" as Vigie
+participant "METis\nRegles metier (sur critere)" as Metis
 participant "Commandes" as Commands
 database "Livrables" as Deliverables
 
 == Entree et cadrage ==
 
-Human -> Maina : Cadre le besoin\n(objectif, contraintes, priorites)
-Human -> Commands : Commande optionnelle\n/maina, /maina-help, /init-harness
-Commands --> Maina : Contexte operationnel\net regles de workflow
+Human -> Maina : Lance MAINa en agent principal (--agent MAINa)\npuis cadre le besoin (objectif, contraintes, priorites)
+Human -> Commands : Commande optionnelle\n/maina-help, /init-harness, /uxia, /vigie, /metis
+Commands --> Human : Aide, initialisation du projet\nou audit hors workflow
 
 Maina -> Arcos : Delegue analyse architecture\n(options, risques, recommandation)
 Arcos --> Maina : Recommandation technique\nperimetre, compromis, impacts
 Arcos -> Deliverables : Produit / met a jour\nnotes architecture, ADR si necessaire
+opt Ecran touche / regle metier documentee
+  Maina -> Uxia : Parcours et ecrans au cadrage
+  Maina -> Metis : Regles citees, exemples chiffres
+  Uxia --> Maina : Proposition de parcours (lecture seule)
+  Metis --> Maina : Criteres d'acceptation chiffres (lecture seule)
+end
 
 Maina -> Deliverables : Redige Plan d'Action\nphases, criteres d'acceptation, gates
 Maina -> Human : Soumet le Plan d'Action\na validation humaine
@@ -48,6 +57,12 @@ end
 Maina -> Devon : Delegue implementation\nselon le plan valide
 Devon -> Deliverables : Implemente le livrable Code\n(changements source, config, scripts)
 Devon --> Maina : Notifie fin d'implementation\navec resume et points d'attention
+opt Ecran touche / acces, secrets, tiers
+  Maina -> Uxia : Revue dans l'application lancee
+  Maina -> Vigie : Revue securite du diff
+  Uxia --> Maina : Constats classes (lecture seule)
+  Vigie --> Maina : Constats fichier:ligne (lecture seule)
+end
 Maina -> Human : Demande validation de phase\nimplementation
 Human --> Maina : Valide ou demande correction
 
@@ -73,6 +88,10 @@ alt Anomalies detectees
   Qalvin --> Maina : Validation QA confirmee
 end
 
+opt Regle metier documentee
+  Maina -> Metis : Verifie que les tests couvrent les exemples
+  Metis --> Maina : Exemples couverts ou ecarts (lecture seule)
+end
 Maina -> Human : Soumet resultats QA\na validation humaine
 Human --> Maina : Validation explicite
 

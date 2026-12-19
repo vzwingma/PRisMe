@@ -30,7 +30,8 @@ cp -r .github/agents .github/skills .github/hooks <votre_projet>/.github/
 mkdir -p <votre_projet>/.github/instructions/roles <votre_projet>/docs/adr
 cp .github/instructions/roles/*.template.md <votre_projet>/.github/instructions/roles/
 cp .github/PLANS.md .github/copilot-instructions.template.md <votre_projet>/.github/
-cp docs/ARCHITECTURE.copilot.template.md <votre_projet>/docs/
+# Depuis un clone de vzwingma/prisme (et non le paquet) : docs/ARCHITECTURE.copilot.template.md
+cp docs/ARCHITECTURE.template.md <votre_projet>/docs/
 cp docs/adr/ADR-TEMPLATE.md <votre_projet>/docs/adr/
 ```
 
@@ -179,13 +180,13 @@ A:
 git clone <ce_repo> copilot-templates
 cp -r copilot-templates/.github/* mon-projet/.github/
 mkdir -p mon-projet/docs/adr
-cp copilot-templates/docs/ARCHITECTURE.copilot.template.md mon-projet/docs/
+cp copilot-templates/docs/ARCHITECTURE.template.md mon-projet/docs/
 cp copilot-templates/docs/adr/ADR-TEMPLATE.md mon-projet/docs/adr/
 ```
 
 ### Q: Est-ce que je dois tout copier ?
 A: Non ! Minimum requis :
-- `.github/agents/` (5 fichiers)
+- `.github/agents/` (8 agents + README)
 - `.github/skills/` (un dossier par skill avec `SKILL.md`)
 - `.github/hooks/` (garde-fou)
 - `.github/instructions/roles/*.template.md` (5 conventions par rôle)
@@ -225,7 +226,7 @@ A: Libre d'utilisation — c'est un dépôt de templates transverse.
 
 Après configuration, vérifier que :
 
-- [ ] `.github/agents/` a 5 fichiers ✅
+- [ ] `.github/agents/` a 8 agents (`*.agent.md`) ✅
 - [ ] `.github/skills/` présent (dossiers avec `SKILL.md`) ✅
 - [ ] `.github/hooks/guard.json` présent et listé par `/env` (dossier approuvé) ✅
 - [ ] Conventions par rôle remplies dans `.github/instructions/roles/<rôle>.md` (aucun `[NOM_DU_PROJET]` restant) ✅

@@ -52,7 +52,7 @@ export const MonComposant = ({ prop1 }: MonComposantProps): JSX.Element => { ...
 ## Outils d'analyse (optionnels)
 
 > Section à retirer si le projet n'utilise ni Graphify ni Archify (skill `init-harness`). Outil absent du poste
-> → comportement générique (`Grep`/`Read`).
+> → comportement générique (`search`/`read`).
 
 - **Knowledge graph** : skill `graphify-usage` — avant de toucher [GOD_NODES] ou un module partagé, `graphify explain`
   / `graphify path` ; impacts hors périmètre → `handoff`.
@@ -70,7 +70,7 @@ export const MonComposant = ({ prop1 }: MonComposantProps): JSX.Element => { ...
 
 ## Ergonomie (projet avec interface)
 
-- Composants et jetons à utiliser : [COMPOSANTS, JETONS] — règles communes : skill `ergonomie` ; détail et écarts connus : `conventions-ux`
+- Composants et jetons à utiliser : [COMPOSANTS, JETONS] — règles communes : skill `ergonomie` ; détail et écarts connus : `.github/instructions/roles/ux.md`
 
 ## Contrats d'API (projet qui fournit une API)
 

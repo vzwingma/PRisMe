@@ -13,7 +13,7 @@ skills:
 
 # Instructions de l'agent 🟢 QALvin
 
-> **Version** : v4.14 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.15 — historique : [CHANGELOG PRisMe](https://github.com/vzwingma/prisme/blob/main-ai/.claude/CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet

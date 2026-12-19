@@ -4,8 +4,11 @@ flowchart TD
   Arcos[🟠 ARCos<br/>Architecture]
   Devon[🔵 DEVon<br/>Implementation]
   Qalvin[🟢 QALvin<br/>Tests / QA]
-  Docly[🟣DOCly<br/>Documentation]
-  Commands[Commandes /maina, /init-harness]
+  Docly[🟣 DOCly<br/>Documentation]
+  Uxia[🟡 UXia<br/>Revue UX, sur critere]
+  Vigie[🔴 VIGIe<br/>Revue securite, sur critere]
+  Metis[🟤 METis<br/>Regles metier, sur critere]
+  Commands[Commandes /maina-help, /init-harness,<br/>/uxia, /vigie, /metis]
   ValidCommande[Validation]
 
   subgraph Deliverables[Livrables]
@@ -19,10 +22,10 @@ flowchart TD
     FinalSummary[(Synthese finale)]
   end
 
-  Human -->|Cadre le besoin| Maina
+  Human -->|Lance en agent principal, cadre le besoin| Maina
   Human -->|Valide| ActionPlan
   Human -->|Declenche| Commands
-  Commands -->|Active workflow| Maina
+  Commands -->|Aide, initialisation, audit| Human
 
 Human -->|Relis et valide| ValidCommande
 ValidCommande -->|Décision| Maina
@@ -31,6 +34,9 @@ ValidCommande -->|Décision| Maina
   Maina -->|Delegue implementation| Devon
   Maina -->|Delegue validation| Qalvin
   Maina -->|Delegue documentation| Docly
+  Maina -.->|Consulte si ecran touche| Uxia
+  Maina -.->|Consulte si acces, secrets, tiers| Vigie
+  Maina -.->|Consulte si regle metier| Metis
 
   Arcos -->|Livre| Architecture
   Arcos -->|Livre si necessaire| Adr
@@ -39,6 +45,9 @@ ValidCommande -->|Décision| Maina
   Qalvin -->|Livre| Tests
   Qalvin -->|Livre| QaReport
   Docly -->|Livre| Documentation
+  Uxia -->|Constats, lecture seule| Maina
+  Vigie -->|Constats, lecture seule| Maina
+  Metis -->|Exemples chiffres, lecture seule| Maina
   Maina -->|Livre| FinalSummary
 
 
@@ -52,6 +61,9 @@ ValidCommande -->|Décision| Maina
   classDef devon fill:#3b82f6,stroke:#1e40af,color:#ffffff,stroke-width:2px
   classDef qalvin fill:#22c55e,stroke:#166534,color:#111111,stroke-width:2px
   classDef docly fill:#8b5cf6,stroke:#5b21b6,color:#ffffff,stroke-width:2px
+  classDef uxia fill:#facc15,stroke:#a16207,color:#111111,stroke-width:2px
+  classDef vigie fill:#ef4444,stroke:#991b1b,color:#ffffff,stroke-width:2px
+  classDef metis fill:#a16207,stroke:#713f12,color:#ffffff,stroke-width:2px
   classDef command fill:#e0f2fe,stroke:#0369a1,color:#0f172a,stroke-width:2px
   classDef deliverable fill:#fff7ed,stroke:#c2410c,color:#7c2d12,stroke-width:2px
 
@@ -61,6 +73,9 @@ ValidCommande -->|Décision| Maina
   class Devon devon
   class Qalvin qalvin
   class Docly docly
+  class Uxia uxia
+  class Vigie vigie
+  class Metis metis
   class Commands command
   class ValidCommande command
   class ActionPlan,Architecture,Adr,Code,Tests,QaReport,Documentation,FinalSummary deliverable

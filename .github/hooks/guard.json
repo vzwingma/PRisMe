@@ -5,8 +5,8 @@
       {
         "type": "command",
         "matcher": "bash|powershell",
-        "bash": "bash \"$COPILOT_HOOK_DIR/guard.sh\"",
-        "powershell": "& (Join-Path $env:COPILOT_HOOK_DIR 'guard.ps1')",
+        "bash": "bash \"${COPILOT_HOOK_DIR:-.github/hooks}/guard.sh\"",
+        "powershell": "& (Join-Path $(if ($env:COPILOT_HOOK_DIR) { $env:COPILOT_HOOK_DIR } else { '.github/hooks' }) 'guard.ps1')",
         "timeoutSec": 10
       }
     ]

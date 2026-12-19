@@ -14,7 +14,7 @@ skills:
 
 # Instructions de l'agent 🟣 DOCly — Documentation Agent
 
-> **Version** : v4.10 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v4.11 — historique : [CHANGELOG PRisMe](https://github.com/vzwingma/prisme/blob/main-ai/.claude/CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 📂 Spécificités projet

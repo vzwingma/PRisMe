@@ -140,14 +140,14 @@ reçoit `disable-model-invocation: true` (agent principal uniquement, jamais dé
 
 | Agent | Fichier | Version | Modèle | Rôle |
 |---|---|---|---|---|
-| ⚫ MAINa | `Maina.agent.md` | v1.12 | `sonnet` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
-| 🟠 ARCos | `Arcos.agent.md` | v4.15 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
-| 🔵 DEVon | `Devon.agent.md` | v4.13 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
-| 🟢 QALvin | `Qalvin.agent.md` | v4.14 | `sonnet` | Tests et couverture |
-| 🟣 DOCly | `Docly.agent.md` | v4.10 | `haiku` | Documentation, ADR |
-| 🟡 UXia | `Uxia.agent.md` | v1.0 | `sonnet` | Revue UX dans l'application lancée (sur critère, lecture seule) |
-| 🔴 VIGIe | `Vigie.agent.md` | v1.1 | `sonnet` | Revue sécurité et confidentialité du diff (sur critère, lecture seule) |
-| 🟤 MÉTis | `Metis.agent.md` | v1.0 | `sonnet` | Règles métier : exemples chiffrés, vérification des tests (sur critère, lecture seule) |
+| ⚫ MAINa | `Maina.agent.md` | v1.13 | `sonnet` | Maître orchestrateur — agent principal de session, crée le Plan d'Action, tient les gates |
+| 🟠 ARCos | `Arcos.agent.md` | v4.16 | `opus` | Architecte en lecture seule : ≥ 2 options + recommandation |
+| 🔵 DEVon | `Devon.agent.md` | v4.14 | `sonnet` | Implémentation + preuves (build, lint, tests existants) |
+| 🟢 QALvin | `Qalvin.agent.md` | v4.15 | `sonnet` | Tests et couverture |
+| 🟣 DOCly | `Docly.agent.md` | v4.11 | `haiku` | Documentation, ADR |
+| 🟡 UXia | `Uxia.agent.md` | v1.1 | `sonnet` | Revue UX dans l'application lancée (sur critère, lecture seule) |
+| 🔴 VIGIe | `Vigie.agent.md` | v1.2 | `sonnet` | Revue sécurité et confidentialité du diff (sur critère, lecture seule) |
+| 🟤 MÉTis | `Metis.agent.md` | v1.1 | `sonnet` | Règles métier : exemples chiffrés, vérification des tests (sur critère, lecture seule) |
 
 Outils et skills Claude préchargés par agent : [`.claude/agents/README.md`](../.claude/agents/README.md).
 Les sous-agents n'ont pas accès à `AskUserQuestion` : ils remontent leurs questions (`❓ Questions pour 👤`)
@@ -189,7 +189,7 @@ du harnais. `.copilotignore` n'est pas documenté comme mécanisme CLI ; `/dist/
 | `.claude/skills/plan-creation/templates/plan.template.md` | Modèle de Plan d'Action (avec journal des gates) |
 | `.claude/skills/plan-phase-execution/templates/phase-report.template.md` | Modèle de rapport de phase |
 | `docs/ARCHITECTURE.template.md` | Template `docs/ARCHITECTURE.md` (source, chemins Claude) |
-| `docs/ARCHITECTURE.copilot.template.md` | Même template généré pour Copilot CLI (chemins `.github/`) — ne pas éditer |
+| `docs/ARCHITECTURE.copilot.template.md` | Même template généré pour Copilot CLI (chemins `.github/`), livré sous le nom `docs/ARCHITECTURE.template.md` (paquet, `dist/copilot`) — ne pas éditer |
 | `docs/adr/ADR-TEMPLATE.md` | Template ADR |
 | `.claude/settings.template.json` | Permissions + hook de garde à fusionner dans `.claude/settings.json` |
 
