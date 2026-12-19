@@ -48,6 +48,8 @@ réellement utilisés (nommage, injection, gestion d'erreurs, structure, mocks, 
 - Conventions présentes dans le code mais absentes des instructions → proposer l'ajout.
 - Versions de dépendances, commandes, chemins : à jour ?
 - Placeholders `[...]` non remplis → les lister.
+- Doublon `docs/ARCHITECTURE.copilot.md` à côté de `docs/ARCHITECTURE.md` → proposer de reprendre son contenu dans
+  `docs/ARCHITECTURE.md` ; 👤 retire le doublon.
 - Workflow cohérent avec ⚫ MAINa comme point d'entrée et les gates #0 → #4.
 - Outils d'analyse : Graphify / Archify présents mais section « Outils d'analyse » des conventions absente ou vide
   (ou l'inverse) ; couches de la config Archify divergentes de `conventions-architect` ; skills projet
