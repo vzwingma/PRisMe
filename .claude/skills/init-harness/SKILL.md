@@ -26,6 +26,9 @@ Consignes de l'utilisateur (optionnel) : $ARGUMENTS
   dans les conventions par rôle (étape 4), puis signaler à 👤 que ces fichiers peuvent être retirés.
 - **Plans dans `.claude/plans/`** (ancien emplacement, chemin protégé : chaque écriture demande confirmation) →
   proposer `git mv .claude/plans docs/plans` et mettre à jour les liens (ADR 004 du dépôt transverse).
+- **Historique des agents** : `.claude/CHANGELOG.md` laissé par une ancienne copie (titre « Agents — Historique des
+  versions ») → il n'est plus livré (il reste dans vzwingma/prisme) : le signaler à 👤, qui décide de le garder ou
+  de le retirer ; ne pas le supprimer soi-même ni s'en servir comme CHANGELOG du projet.
 
 ## 2. Analyser le projet
 

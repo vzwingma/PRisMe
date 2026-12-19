@@ -25,13 +25,18 @@ Consignes de l'utilisateur (optionnel) : $ARGUMENTS
 - **Nouveau** : pas de `.claude/CLAUDE.md` → partir de `<src>/.claude/CLAUDE.template.md`.
 - **Existant** : `.claude/CLAUDE.md` présent → **conserver** ses sections projet, ne remplacer que les
   sections génériques (agents, workflow, plans) par celles du template.
-- **Ancien format** : fichiers `.claude/instructions/{orchestrator,architect,dev,qa,doc}.instructions.md` présents →
+- **Ancien format** : fichiers `.claude/instructions/<rôle>.instructions.md` présents (8 rôles :
+  `{orchestrator,architect,dev,qa,doc,ux,securite,metier}`, ou tout autre `*.instructions.md` propre à un agent) →
   Copilot les charge dans **toutes** les sessions (motif `*.instructions.md`). Reprendre leurs valeurs dans
   `.claude/instructions/roles/<rôle>.md` (étape 4), puis signaler à 👤 que ces anciens fichiers peuvent être retirés
   (ne pas les supprimer soi-même — règles absolues).
 - **Plans dans `.claude/plans/`** (ancien emplacement) → proposer `git mv .claude/plans docs/plans` et mettre à jour
   les liens.
-- **Garde-fou** : `.claude/hooks/guard.json` absent → le signaler (à copier depuis le dépôt transverse).
+- **Garde-fou** : copie du dépôt transverse (hors plugin) et `.claude/hooks/guard.json` absent → le signaler (à
+  copier depuis le paquet). Plugin : garde-fou fourni par le plugin, rien à vérifier dans le projet.
+- **Historique des agents** : `.claude/CHANGELOG.md` laissé par une ancienne copie (titre « Agents — Historique des
+  versions ») → il n'est plus livré (il reste dans vzwingma/prisme) : le signaler à 👤, qui décide de le garder ou
+  de le retirer ; ne pas le supprimer soi-même ni s'en servir comme CHANGELOG du projet.
 
 ## 2. Analyser le projet
 
@@ -124,7 +129,8 @@ points à valider par 👤.
 - [ ] Ancien format `.claude/instructions/<rôle>.instructions.md` signalé s'il existe
 - [ ] Commandes build/lint/test réelles renseignées
 - [ ] `docs/ARCHITECTURE.md` (nom exact, aucun doublon `ARCHITECTURE.copilot.md`) et `docs/adr/` présents
-- [ ] Garde-fou `.claude/hooks/guard.json` présent (sinon signalé)
+- [ ] Garde-fou : plugin → fourni par le plugin, rien dans le projet ; copie → `.claude/hooks/guard.json` présent
+  (sinon signalé)
 - [ ] Outils d'analyse détectés : ignores + configs posés, ou section des fichiers de rôle retirée
 - [ ] Aucune référence à un fichier inexistant
 - [ ] Langue française pour le texte narratif

@@ -5,6 +5,19 @@
 
 ---
 
+## Paquet Copilot : seconde revue — 2026-12-19
+
+- **Historique des agents non livré** (choix maintenu) : `versions-et-nouveautes` distingue le CHANGELOG **du projet**
+  de l'historique PRisMe ; `/init-harness` signale une ancienne copie sans la supprimer ; guide de démarrage :
+  section « Mettre à jour une installation par copie ».
+- **Guide de démarrage** : deux parcours explicites (plugin recommandé → étape 2 ; copie en alternative) ; modèle
+  d'architecture Copilot : une commande pour le paquet, une pour un clone (`ARCHITECTURE.copilot.template.md` copié
+  sous le nom `ARCHITECTURE.template.md`).
+- **`/init-harness`** (Copilot) : garde-fou vérifié seulement hors plugin ; ancien format `*.instructions.md` couvert
+  pour les 8 rôles.
+
+---
+
 ## Paquet Copilot corrigé (revue d'un dépôt cible) — 2026-12-19
 
 - **Paquet et `dist/`** : `CHANGELOG.md` (historique de PRisMe) et `README.copilot.md` (guide de ce dépôt) ne sont

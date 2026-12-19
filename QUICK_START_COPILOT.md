@@ -20,18 +20,23 @@ Puis lancer `/init-harness` dans le projet (modèles lus dans le dossier du plug
 
 ## ⚡ TL;DR — 3 Étapes Rapides
 
-Si vous avez un **nouveau projet** et voulez initialiser Copilot rapidement :
+Si vous avez un **nouveau projet** et voulez initialiser Copilot rapidement. Deux parcours :
 
-### 1️⃣ Copier les Fichiers Essentiels
+- **Plugin installé** (recommandé, ci-dessus) : rien à copier, passer directement à l'étape 2️⃣.
+- **Sans plugin** (alternative) : copier les fichiers depuis le paquet `.zip` ou un clone du dépôt (étape 1️⃣).
+
+### 1️⃣ Sans plugin : copier les fichiers essentiels
 
 ```bash
-# Depuis ce dépôt vers votre projet
+# Depuis le paquet .zip (ou un clone du dépôt) vers votre projet
 cp -r .github/agents .github/skills .github/hooks <votre_projet>/.github/
 mkdir -p <votre_projet>/.github/instructions/roles <votre_projet>/docs/adr
 cp .github/instructions/roles/*.template.md <votre_projet>/.github/instructions/roles/
 cp .github/PLANS.md .github/copilot-instructions.template.md <votre_projet>/.github/
-# Depuis un clone de vzwingma/prisme (et non le paquet) : docs/ARCHITECTURE.copilot.template.md
+# Modèle d'architecture : depuis le paquet .zip
 cp docs/ARCHITECTURE.template.md <votre_projet>/docs/
+# … ou depuis un clone de vzwingma/prisme (même modèle, généré sous un autre nom)
+cp docs/ARCHITECTURE.copilot.template.md <votre_projet>/docs/ARCHITECTURE.template.md
 cp docs/adr/ADR-TEMPLATE.md <votre_projet>/docs/adr/
 ```
 
@@ -60,6 +65,14 @@ Pour une mise à jour après évolution du projet :
 Relire les placeholders `[...]` restants signalés par `/init-harness` et les compléter.
 
 ✅ Votre projet est prêt ! Commencez à utiliser les agents.
+
+### 🔄 Mettre à jour une installation par copie
+
+Recopier les mêmes fichiers (étape 1️⃣), puis lancer `/update-harness`. L'historique des versions des agents
+(`.github/CHANGELOG.md`, et le guide `.github/README.copilot.md`) n'est **pas livré** : il reste dans
+le dépôt [vzwingma/prisme](https://github.com/vzwingma/prisme), où les agents le lient. Une copie laissée par une
+ancienne installation n'est pas le CHANGELOG du projet (skill `versions-et-nouveautes`) : 👤 décide de la garder ou
+de la retirer ; les agents ne la suppriment pas.
 
 ---
 
@@ -178,9 +191,12 @@ frontières DEVon/QALvin/DOCly restent portées par la prose des agents.
 A: 
 ```bash
 git clone <ce_repo> copilot-templates
-cp -r copilot-templates/.github/* mon-projet/.github/
+mkdir -p mon-projet/.github/
+cp -r copilot-templates/.github/{agents,skills,hooks} mon-projet/.github/
+cp -r copilot-templates/.github/instructions mon-projet/.github/
+cp copilot-templates/.github/{PLANS.md,copilot-instructions.template.md} mon-projet/.github/
 mkdir -p mon-projet/docs/adr
-cp copilot-templates/docs/ARCHITECTURE.template.md mon-projet/docs/
+cp copilot-templates/docs/ARCHITECTURE.copilot.template.md mon-projet/docs/ARCHITECTURE.template.md
 cp copilot-templates/docs/adr/ADR-TEMPLATE.md mon-projet/docs/adr/
 ```
 
