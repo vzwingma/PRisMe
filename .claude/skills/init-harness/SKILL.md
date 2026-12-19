@@ -96,7 +96,11 @@ dépôt transverse : `.claude/hooks/` (`guard.sh`, `role-boundaries.conf`) et `.
 
 ## 6. Documentation de base
 
-- `docs/ARCHITECTURE.md` absent → le créer depuis `<src>/docs/ARCHITECTURE.template.md` et le remplir.
+- `docs/ARCHITECTURE.md` absent → le créer depuis `<src>/docs/ARCHITECTURE.template.md` **sous ce nom exact**
+  (sans `.template` ni suffixe d'outil : jamais `docs/ARCHITECTURE.copilot.md`), puis le remplir.
+  Modèle copié dans `docs/` du projet (copie du dépôt transverse) → signaler à 👤 qu'il peut être retiré.
+- `docs/ARCHITECTURE.copilot.md` présent (doublon d'une ancienne initialisation) → reprendre son contenu dans
+  `docs/ARCHITECTURE.md`, puis signaler à 👤 qu'il peut être retiré (ne pas le supprimer soi-même).
 - `docs/adr/` absent → le créer avec `<src>/docs/adr/ADR-TEMPLATE.md`.
 - `.claude/PLANS.md` absent → le copier depuis `<src>/.claude/PLANS.md`.
 - `docs/plans/README.md` absent → créer l'index des plans (vide).
@@ -133,7 +137,7 @@ points à valider par 👤.
 - [ ] `.claude/CLAUDE.md` créé ou fusionné, sections génériques intactes
 - [ ] Conventions des 5 rôles remplies (placeholders restants listés)
 - [ ] Commandes build/lint/test réelles renseignées
-- [ ] `docs/ARCHITECTURE.md` et `docs/adr/` présents
+- [ ] `docs/ARCHITECTURE.md` (nom exact, aucun doublon `ARCHITECTURE.copilot.md`) et `docs/adr/` présents
 <!-- claude-only -->
 - [ ] `.claude/settings.json` fusionné (deny/ask + hook), motifs `.copilotignore` convertis, `role-boundaries.conf` adapté
 <!-- /claude-only -->

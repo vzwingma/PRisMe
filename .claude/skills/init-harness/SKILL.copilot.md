@@ -63,7 +63,11 @@ Valeur non déterminable depuis le code → conserver le placeholder et le signa
 
 ## 5. Documentation de base
 
-- `docs/ARCHITECTURE.md` absent → le créer depuis `<src>/docs/ARCHITECTURE.template.md` et le remplir.
+- `docs/ARCHITECTURE.md` absent → le créer depuis `<src>/docs/ARCHITECTURE.template.md` **sous ce nom exact**
+  (sans `.template` ni suffixe d'outil : jamais `docs/ARCHITECTURE.copilot.md`), puis le remplir.
+  Modèle copié dans `docs/` du projet (copie du dépôt transverse) → signaler à 👤 qu'il peut être retiré.
+- `docs/ARCHITECTURE.copilot.md` présent (doublon d'une ancienne initialisation) → reprendre son contenu dans
+  `docs/ARCHITECTURE.md`, puis signaler à 👤 qu'il peut être retiré (ne pas le supprimer soi-même).
 - `docs/adr/` absent → le créer avec `<src>/docs/adr/ADR-TEMPLATE.md`.
 - `.claude/PLANS.md` absent → le copier depuis `<src>/.claude/PLANS.md`.
 - `docs/plans/README.md` absent → créer l'index des plans (vide).
@@ -102,7 +106,7 @@ points à valider par 👤.
 - [ ] Conventions des 5 rôles remplies dans `.claude/instructions/roles/<rôle>.md` (placeholders restants listés)
 - [ ] Ancien format `.claude/instructions/<rôle>.instructions.md` signalé s'il existe
 - [ ] Commandes build/lint/test réelles renseignées
-- [ ] `docs/ARCHITECTURE.md` et `docs/adr/` présents
+- [ ] `docs/ARCHITECTURE.md` (nom exact, aucun doublon `ARCHITECTURE.copilot.md`) et `docs/adr/` présents
 - [ ] Garde-fou `.claude/hooks/guard.json` présent (sinon signalé)
 - [ ] Outils d'analyse détectés : ignores + configs posés, ou section des fichiers de rôle retirée
 - [ ] Aucune référence à un fichier inexistant

@@ -5,6 +5,14 @@
 
 ---
 
+## Nom du fichier d'architecture en mode Copilot — 2026-12-19
+
+- `init-harness` : `docs/ARCHITECTURE.md` créé **sous ce nom exact** depuis le modèle (jamais `ARCHITECTURE.copilot.md`) ;
+  doublon `docs/ARCHITECTURE.copilot.md` existant → contenu repris dans `docs/ARCHITECTURE.md`, retrait signalé à 👤.
+- `update-harness` : signale ce doublon. En-tête du template d'architecture : nom cible explicite.
+
+---
+
 ## Guides contrats d'API et évolution des données — 2026-12-18
 
 - Deux skills génériques **optionnels**, non préchargés (issues #13, #14, plan 011), même forme que `ergonomie` /
