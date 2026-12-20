@@ -5,6 +5,15 @@
 
 ---
 
+## Guide de démarrage Copilot : troisième revue — 2026-12-20
+
+- FAQ « tout copier » : 8 modèles de conventions (exigés par `/init-harness`), et rien à copier avec le plugin.
+- Vérification rapide : agents, skills et garde-fou contrôlés selon le parcours (plugin ou copie).
+- FAQ de copie : dépôt source nommé (`vzwingma/prisme`) ; le modèle d'architecture Copilot y porte le nom
+  `ARCHITECTURE.copilot.template.md` (paquet `.zip` : étape 1).
+
+---
+
 ## Paquet Copilot : seconde revue — 2026-12-19
 
 - **Historique des agents non livré** (choix maintenu) : `versions-et-nouveautes` distingue le CHANGELOG **du projet**

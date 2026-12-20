@@ -41,7 +41,8 @@ cp docs/adr/ADR-TEMPLATE.md <votre_projet>/docs/adr/
 ```
 
 La cible vérifiée est la CLI Copilot (`1.0.128-0`). VS Code et cloud agent sont hors périmètre.
-Le garde-fou `.github/hooks/` ne s'active qu'une fois le dossier du projet approuvé (« trusted ») par Copilot.
+Le garde-fou (fourni par le plugin, ou `.github/hooks/` copié) ne s'active qu'une fois le dossier du projet approuvé
+(« trusted ») par Copilot.
 
 ### 2️⃣ Initialiser les Instructions
 
@@ -180,7 +181,7 @@ demande une décision `GO` / `AJUSTER` / `STOP`, consignée dans le journal des 
 `AJUSTER` relance le même agent avec vos retours ; rien n'avance sans `GO`.
 
 L'arrêt de MAINa à chaque gate repose sur ses instructions, pas sur une garantie native de la CLI. Le garde-fou
-`.github/hooks/` refuse les commandes shell destructives ; l'exclusion des chemins (`.copilotignore`) et les
+(plugin ou `.github/hooks/`) refuse les commandes shell destructives ; l'exclusion des chemins (`.copilotignore`) et les
 frontières DEVon/QALvin/DOCly restent portées par la prose des agents.
 
 ---
@@ -188,24 +189,28 @@ frontières DEVon/QALvin/DOCly restent portées par la prose des agents.
 ## ❓ FAQ
 
 ### Q: Comment copier rapidement ce dépôt vers mon projet ?
-A: 
+A: Sans plugin, depuis un clone du dépôt source [vzwingma/prisme](https://github.com/vzwingma/prisme) (depuis le
+paquet `.zip`, suivre plutôt l'étape 1️⃣) :
 ```bash
-git clone <ce_repo> copilot-templates
+git clone https://github.com/vzwingma/prisme copilot-templates
 mkdir -p mon-projet/.github/
 cp -r copilot-templates/.github/{agents,skills,hooks} mon-projet/.github/
 cp -r copilot-templates/.github/instructions mon-projet/.github/
 cp copilot-templates/.github/{PLANS.md,copilot-instructions.template.md} mon-projet/.github/
 mkdir -p mon-projet/docs/adr
+# Dans le clone de vzwingma/prisme, le modèle Copilot porte le nom ARCHITECTURE.copilot.template.md
 cp copilot-templates/docs/ARCHITECTURE.copilot.template.md mon-projet/docs/ARCHITECTURE.template.md
 cp copilot-templates/docs/adr/ADR-TEMPLATE.md mon-projet/docs/adr/
 ```
 
 ### Q: Est-ce que je dois tout copier ?
-A: Non ! Minimum requis :
+A: Avec le plugin : rien à copier, `/init-harness` lit les modèles dans le dossier du plugin. Sans plugin, minimum
+requis :
 - `.github/agents/` (8 agents + README)
 - `.github/skills/` (un dossier par skill avec `SKILL.md`)
 - `.github/hooks/` (garde-fou)
-- `.github/instructions/roles/*.template.md` (5 conventions par rôle)
+- `.github/instructions/roles/*.template.md` (8 modèles de conventions : `orchestrator`, `architect`, `dev`, `qa`,
+  `doc`, `ux`, `securite`, `metier`, tous exigés par `/init-harness`)
 - `.github/copilot-instructions.template.md` (`/init-harness` génère `copilot-instructions.md`)
 - `.github/PLANS.md`
 
@@ -242,9 +247,10 @@ A: Libre d'utilisation — c'est un dépôt de templates transverse.
 
 Après configuration, vérifier que :
 
-- [ ] `.github/agents/` a 8 agents (`*.agent.md`) ✅
-- [ ] `.github/skills/` présent (dossiers avec `SKILL.md`) ✅
-- [ ] `.github/hooks/guard.json` présent et listé par `/env` (dossier approuvé) ✅
+- [ ] Agents et skills : plugin → fournis par le plugin, rien dans le projet ; copie → `.github/agents/` a 8 agents
+  (`*.agent.md`) et `.github/skills/` est présent (dossiers avec `SKILL.md`) ✅
+- [ ] Garde-fou listé par `/env` (dossier approuvé) : plugin → fourni par le plugin ; copie →
+  `.github/hooks/guard.json` présent dans le projet ✅
 - [ ] Conventions par rôle remplies dans `.github/instructions/roles/<rôle>.md` (aucun `[NOM_DU_PROJET]` restant) ✅
 - [ ] `.github/copilot-instructions.md` existe et est customisé ✅
 - [ ] `.github/PLANS.md` est accessible ✅
