@@ -1,7 +1,7 @@
 ---
 description: "Implémenteur de code de production. À utiliser pour implémenter une fonctionnalité déjà architecturée ou une tâche T*.* assignée dans un Plan d'Action validé : code dans le périmètre défini, vérifie build/lint/tests existants, puis prépare le relais vers QALvin. N'écrit ni tests ni documentation. Déclencheurs : « implémente cette fonctionnalité », « code cette fonction », « développe selon l'architecture »."
 name: DEVon
-model: Claude Sonnet 5.5 (copilot)
+model: ['Claude Sonnet 5.5 (copilot)', claude-sonnet-5.5, auto]
 tools: [read, edit, execute, search, todo]
 skills: [plan-phase-execution, principes-codage]
 ---

@@ -1,7 +1,7 @@
 ---
 description: "Maître-orchestrateur et point d'entrée principal du système multi-agents. Cadre la demande, consulte ARCos (et UXia, MÉTis selon le sujet), crée le Plan d'Action, délègue DEVon → QALvin → DOCly avec revues UXia / VIGIe / MÉTis sur critère, applique « test d'abord » pour un bug et impose un gate humain 👤 entre chaque phase. Conçu pour tourner comme agent principal de session (gates interactifs), pas comme sous-agent. Aide : /maina-help."
 name: MAINa
-model: Claude Sonnet 5.5 (copilot)
+model: ['Claude Sonnet 5.5 (copilot)', claude-sonnet-5.5, auto]
 disable-model-invocation: true
 tools: [agent, read, search, edit, execute, todo]
 skills: [plan-creation, gate-protocol]
