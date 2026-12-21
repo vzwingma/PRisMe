@@ -70,7 +70,7 @@ l'espace séparateur hors du commentaire (`texte <!-- copilot-only suite -->`).
 | Clé | Rôle |
 |---|---|
 | `Agents.<Nom>` | Champs Copilot par agent (`model`, `tools`, `skills`, autres champs émis après `model`) — **prioritaires**. MAINa : `disable-model-invocation: true` |
-| `ModelMap` | Alias source `opus` → `claude-opus-5.5`, `sonnet` → `claude-sonnet-5.5` |
+| `ModelMap` | Alias source → nom du sélecteur Copilot : `opus` → `Claude Opus 5.5 (copilot)`, `sonnet` → `Claude Sonnet 5.5 (copilot)`, `haiku` → `Claude Haiku 5.5 (copilot)` |
 | `ToolMap` | `Read` → `read`, `Grep`/`Glob` → `search`, `WebFetch`/`WebSearch` → `web`, `Edit`/`Write` → `edit`, `Bash` → `execute`, `TodoWrite` → `todo`, `Agent` → `agent` |
 | `DroppedTools` | `AskUserQuestion`, `SendMessage`, `Skill` : avertissement puis non-projection |
 

@@ -233,7 +233,8 @@ if (Test-Path $githubAgents) {
         }
         if ($fm.Contains('model')) {
             $m = Get-ScalarValue $fm['model']
-            if ($m -cnotmatch '^[a-z][a-z0-9]*(-[a-z0-9.]+)+$' -or $m -cnotmatch '\d') { Add-Err "$rel : 'model' '$m' n'est pas un identifiant de catalogue CLI (ex. claude-sonnet-5.5)" }
+            # VS Code rejects CLI catalog ids ('claude-sonnet-5.5') with '400 The requested model is not supported'.
+            if ($m -cnotmatch '^[A-Z][A-Za-z0-9.]*( [A-Za-z0-9.]+)* \(copilot\)$' -or $m -cnotmatch '\d') { Add-Err "$rel : 'model' '$m' n'est pas un nom de sélecteur Copilot qualifié (ex. Claude Sonnet 5.5 (copilot))" }
         }
         # Copilot 'skills:' = Claude 'skills:' without conventions-<role> and plugin-qualified duplicates.
         $claudeAgent = Join-Path (Join-Path $claude 'agents') $file.Name

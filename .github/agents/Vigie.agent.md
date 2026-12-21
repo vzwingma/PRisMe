@@ -1,7 +1,7 @@
 ---
 description: "Experte sécurité et confidentialité, consultée par MAINa quand une initiative touche authentification, autorisations, isolation des données, données privées, secrets, service externe ou valeurs externes stockées : relit le diff avant le Gate #2 et rend des constats classés avec fichier:ligne et scénario. N'écrit aucun fichier du dépôt. Déclencheurs : « revue sécurité de », « ce changement est-il sûr », « vérifie les autorisations de », « audit confidentialité »."
 name: VIGIe
-model: claude-sonnet-5.5
+model: Claude Sonnet 5.5 (copilot)
 tools: [read, search, execute]
 skills: [plan-phase-execution, format-externe]
 ---

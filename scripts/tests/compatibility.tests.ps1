@@ -158,7 +158,7 @@ Assert-Match 'unknown tool warns' "UnknownTool.*no Copilot mapping" $dropWarning
 Write-Host '== AP 010: Haiku alias and review agents'
 $doclySource = "---${nl}name: DOCly${nl}description: `"Docs`"${nl}model: haiku${nl}tools: Read, Edit, Write, Grep, Glob, Skill${nl}---${nl}${nl}Body${nl}"
 $doclyFm = Get-FrontmatterEntries (Split-Frontmatter (New-CopilotAgentContent -SourceContent $doclySource -Mapping $mapping)).Frontmatter
-Assert-Equal 'haiku alias -> Copilot catalog id' 'claude-haiku-5.5' $doclyFm['model']
+Assert-Equal 'haiku alias -> Copilot picker name' 'Claude Haiku 5.5 (copilot)' $doclyFm['model']
 $vigieSource = "---${nl}name: VIGIe${nl}description: `"Revue`"${nl}model: sonnet${nl}tools: Read, Grep, Glob, Bash, Skill${nl}skills:${nl}  - conventions-securite${nl}  - format-externe${nl}  - prisme:format-externe${nl}---${nl}${nl}Body${nl}"
 $vigieFm = Get-FrontmatterEntries (Split-Frontmatter (New-CopilotAgentContent -SourceContent $vigieSource -Mapping $mapping)).Frontmatter
 Assert-Equal 'review agent tools: no edit, no agent' '[read, search, execute]' $vigieFm['tools']
@@ -185,8 +185,8 @@ function New-ModelProbe {
 $opusFm = New-ModelProbe 'opus'
 $sonnetFm = New-ModelProbe 'sonnet'
 $unknownFm = New-ModelProbe 'alias-without-entry'
-Assert-Equal 'opus maps to catalog id' 'claude-opus-5.5' $opusFm['model']
-Assert-Equal 'sonnet maps to catalog id' 'claude-sonnet-5.5' $sonnetFm['model']
+Assert-Equal 'opus maps to Copilot picker name' 'Claude Opus 5.5 (copilot)' $opusFm['model']
+Assert-Equal 'sonnet maps to Copilot picker name' 'Claude Sonnet 5.5 (copilot)' $sonnetFm['model']
 Assert-True 'alias without map omits model' (-not $unknownFm.Contains('model'))
 
 Write-Host '== Skill preload notice and edge cases'
@@ -393,12 +393,12 @@ $qalvinPath = Join-Path $checkRoot '.github\agents\Qalvin.agent.md'
 $qalvinMutated = (Get-TestFileText $qalvinPath) -replace '(?m)^model:.*$', 'model: sonnet'
 Write-TestFile -Path $qalvinPath -Content $qalvinMutated
 $doclyPath = Join-Path $checkRoot '.github\agents\Docly.agent.md'
-$doclyMutated = (Get-TestFileText $doclyPath) -replace '(?m)^model:.*$', 'model: Claude-sonnet-5.5'
+$doclyMutated = (Get-TestFileText $doclyPath) -replace '(?m)^model:.*$', 'model: claude-sonnet-5.5'
 Write-TestFile -Path $doclyPath -Content $doclyMutated
 $modelCheck = Invoke-TestPowerShell -ScriptPath $checkScript -Arguments @('-SkipSync')
-Write-CheckEvidence -Label 'models' -Result $modelCheck -Pattern "sonnet.*identifiant"
-Assert-Match 'check rejects raw model alias' "'model' 'sonnet'.*identifiant" $modelCheck.Output
-Assert-Match 'check rejects wrong model case' "'model' 'Claude-sonnet-5\.5'.*identifiant" $modelCheck.Output
+Write-CheckEvidence -Label 'models' -Result $modelCheck -Pattern "sonnet.*s[ée]lecteur"
+Assert-Match 'check rejects raw model alias' "'model' 'sonnet'.*nom de s.lecteur" $modelCheck.Output
+Assert-Match 'check rejects CLI catalog id (VS Code 400)' "'model' 'claude-sonnet-5\.5'.*nom de s.lecteur" $modelCheck.Output
 
 $mainaPath = Join-Path $checkRoot '.github\agents\Maina.agent.md'
 $mainaMutated = (Get-TestFileText $mainaPath) -replace '(?m)^disable-model-invocation: true$', 'agents: ["ARCos"]'
@@ -445,7 +445,7 @@ $coverageCases = @(
     'Sync: haiku alias and review agent projection (AP 010)',
     'check-harness: review agent edit capability (AP 010)',
     'check-harness: missing tools',
-    'check-harness: raw alias and wrong model case',
+    'check-harness: raw alias and CLI catalog id',
     'check-harness: agents field, MAINa flag, skills drift, orphan skill, and stale rendering',
     'Package: missing and excluded item errors',
     'Package: stale partial, overwrite refusal, and hash preservation',
