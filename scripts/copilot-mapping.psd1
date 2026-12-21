@@ -4,25 +4,20 @@
     # Values are raw YAML, written as-is.
 
     # Claude model alias -> Copilot model (AP 006, decision D1: agent models follow the source alias,
-    # no per-agent override). Format = qualified display name '<name> (copilot)', as shown in the Copilot Chat
-    # model picker (VS Code custom agents, "Local" format '<model name> (<vendor>)').
-    # 2026-12-21: replaces the CLI catalog identifier ('claude-opus-5.5'), rejected by VS Code with
-    # "400 The requested model is not supported". Probe 2026-10-15 (Copilot CLI 1.0.99-0): the CLI accepts the
-    # display name too; an unknown value only prints a warning and falls back to the default model
-    # (silent-substitution risk: see AP 006 T3.2). The '(copilot)' suffix is not re-probed on the CLI.
+    # no per-agent override). Value = raw YAML ordered list, tried in order (user choice 2026-12-21):
+    #   1. qualified picker name '<name> (copilot)' (VS Code; a CLI catalog id there -> "400 The requested model
+    #      is not supported");
+    #   2. Copilot CLI catalog id ('/model <id>'; the CLI does not resolve the '(copilot)' name);
+    #   3. 'auto' (Copilot picks), last resort. Without a valid entry, Copilot CLI prints "None of the agent's
+    #      preferred models are available" and keeps the current model.
     # Alias without entry -> no 'model' field (Copilot default model).
     ModelMap = @{
-        opus   = 'Claude Opus 5.5 (copilot)'
-        sonnet = 'Claude Sonnet 5.5 (copilot)'
+        opus   = "['Claude Opus 5.5 (copilot)', claude-opus-5.5, auto]"
+        sonnet = "['Claude Sonnet 5.5 (copilot)', claude-sonnet-5.5, auto]"
         # AP 010 (DOCly): Claude Haiku 5.5 (user choice, Gate #2 2026-12-18).
-        haiku  = 'Claude Haiku 5.5 (copilot)'
+        haiku  = "['Claude Haiku 5.5 (copilot)', claude-haiku-5.5, auto]"
     }
 
-    # Claude tool -> Copilot CLI tool alias (AP 006, ARCos projection strategy #1).
-    # 'tools' is derived from the Claude agent frontmatter (least privilege). MAINa, DEVon and QALvin have no Claude
-    # 'tools' field (they inherit the project's MCP servers): their Copilot 'tools' is fixed in Agents below.
-    # Claude names that are neither mapped here nor listed in DroppedTools raise a visible warning in the
-    # generator output and are NOT emitted.
     ToolMap = @{
         Read       = 'read'
         Grep       = 'search'

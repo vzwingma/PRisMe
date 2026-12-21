@@ -23,7 +23,7 @@ aucune affirmation de support ou de parité ne s'applique à ces surfaces.
 | 🟤 MÉTis (`METis`) | `claude-sonnet-5.5` | `read, search, execute` | `plan-phase-execution` |
 
 Modèle : le champ `model` est une liste ordonnée, essayée dans l'ordre : 1) nom du sélecteur Copilot
-(`Claude … (copilot)`, VS Code), 2) identifiant `/model <id>` de Copilot CLI (colonne ci-dessus),
+(`Claude Sonnet 5.5 (copilot)`, VS Code), 2) identifiant `/model <id>` de Copilot CLI (colonne ci-dessus),
 3) `auto` (Copilot choisit, dont les paliers Fusion) en dernier recours. Sans repli valide, Copilot CLI
 affiche « None of the agent's preferred models are available » et garde le modèle courant.
 

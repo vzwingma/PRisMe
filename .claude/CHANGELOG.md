@@ -5,6 +5,14 @@
 
 ---
 
+## Modèles des agents Copilot : liste ordonnée — 2026-12-21
+
+- Champ `model` des agents Copilot = liste essayée dans l'ordre : nom du sélecteur (VS Code), identifiant CLI,
+  `auto`, ex. `['Claude Opus 5.5 (copilot)', claude-opus-5.5, auto]`. Copilot CLI ne résolvait pas le seul nom
+  `(copilot)`. Source : `ModelMap` (`scripts/copilot-mapping.psd1`) ; `check-harness.ps1` exige ce format.
+
+---
+
 ## Modèles des agents Copilot : noms du sélecteur — 2026-12-21
 
 - Champ `model` des agents Copilot générés : `Claude Opus 5.5 (copilot)`, `Claude Sonnet 5.5 (copilot)`,
