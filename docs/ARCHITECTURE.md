@@ -93,8 +93,9 @@ dérive. VS Code et cloud agent sont hors périmètre de cette vérification. Vo
 Le mapping dérive `Read` → `read`, `Grep`/`Glob` → `search`, `WebFetch`/`WebSearch` → `web`, `Edit`/`Write`
 → `edit`, `Bash` → `execute`, `TodoWrite` → `todo` et `Agent` → `agent`. `AskUserQuestion`, `SendMessage`
 et `Skill` sont signalés et non projetés. ARCos reçoit `[read, search, web]` ; UXia, VIGIe et MÉTis jamais `edit` ni `agent`. Les alias source donnent
-`opus` → `claude-opus-5.5`, `sonnet` → `claude-sonnet-5.5` et `haiku` → `claude-haiku-5.5` ; un modèle inconnu peut avertir, revenir au
-défaut et conserver un code `0`.
+`opus` → `Claude Opus 5.5 (copilot)`, `sonnet` → `Claude Sonnet 5.5 (copilot)` et `haiku` → `Claude Haiku 5.5 (copilot)`
+(nom du sélecteur Copilot ; VS Code refuse l'identifiant `claude-opus-5.5` par une erreur 400) ; un modèle inconnu peut avertir,
+revenir au défaut et conserver un code `0`.
 
 Le champ Claude `skills:` devient le champ Copilot `skills:` (préchargement vérifié avec la CLI `1.0.128-0`,
 sans restriction des autres skills), sans les skills `conventions-<role>` : celles-ci deviennent

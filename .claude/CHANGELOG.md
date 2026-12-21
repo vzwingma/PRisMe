@@ -5,6 +5,14 @@
 
 ---
 
+## Modèles des agents Copilot : noms du sélecteur — 2026-12-21
+
+- Champ `model` des agents Copilot générés : `Claude Opus 5.5 (copilot)`, `Claude Sonnet 5.5 (copilot)`,
+  `Claude Haiku 5.5 (copilot)` au lieu des identifiants `claude-*-5.5`, refusés par VS Code
+  (« 400 The requested model is not supported »). `check-harness.ps1` exige ce format.
+
+---
+
 ## Guide de démarrage Copilot : troisième revue — 2026-12-20
 
 - FAQ « tout copier » : 8 modèles de conventions (exigés par `/init-harness`), et rien à copier avec le plugin.

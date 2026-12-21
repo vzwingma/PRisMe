@@ -3,16 +3,19 @@
     # Generated Copilot frontmatter = name + description (from .claude/) + fields below.
     # Values are raw YAML, written as-is.
 
-    # Claude model alias -> Copilot CLI model (AP 006, decision D1: agent models follow the source alias,
-    # no per-agent override). Probe 2026-10-15 (Copilot CLI 1.0.99-0, -p, debug log): the CLI 'model' field
-    # accepts the catalog identifier ('claude-opus-5.5') and the display name; an unknown value only
-    # prints a warning, falls back to the default model and exits 0 (silent-substitution risk: see AP 006 T3.2).
+    # Claude model alias -> Copilot model (AP 006, decision D1: agent models follow the source alias,
+    # no per-agent override). Format = qualified display name '<name> (copilot)', as shown in the Copilot Chat
+    # model picker (VS Code custom agents, "Local" format '<model name> (<vendor>)').
+    # 2026-12-21: replaces the CLI catalog identifier ('claude-opus-5.5'), rejected by VS Code with
+    # "400 The requested model is not supported". Probe 2026-10-15 (Copilot CLI 1.0.99-0): the CLI accepts the
+    # display name too; an unknown value only prints a warning and falls back to the default model
+    # (silent-substitution risk: see AP 006 T3.2). The '(copilot)' suffix is not re-probed on the CLI.
     # Alias without entry -> no 'model' field (Copilot default model).
     ModelMap = @{
-        opus   = 'claude-opus-5.5'
-        sonnet = 'claude-sonnet-5.5'
+        opus   = 'Claude Opus 5.5 (copilot)'
+        sonnet = 'Claude Sonnet 5.5 (copilot)'
         # AP 010 (DOCly): Claude Haiku 5.5 (user choice, Gate #2 2026-12-18).
-        haiku  = 'claude-haiku-5.5'
+        haiku  = 'Claude Haiku 5.5 (copilot)'
     }
 
     # Claude tool -> Copilot CLI tool alias (AP 006, ARCos projection strategy #1).

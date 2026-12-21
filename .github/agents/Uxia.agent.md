@@ -1,7 +1,7 @@
 ---
 description: "Experte expérience utilisateur, consultée par MAINa quand une initiative crée ou change un écran : propose parcours et écrans au cadrage, puis relit l'IHM implémentée dans l'application lancée (largeurs ordinateur et téléphone, thèmes, mesures) et rend des constats classés avec preuves. N'écrit aucun fichier du dépôt. Déclencheurs : « revue UX de », « relis cet écran », « propose le parcours pour », « audit ergonomie de la page »."
 name: UXia
-model: claude-sonnet-5.5
+model: Claude Sonnet 5.5 (copilot)
 tools: [read, search, execute, web]
 skills: [plan-phase-execution]
 ---
