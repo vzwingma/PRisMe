@@ -34,17 +34,19 @@ aucune affirmation de support ou de parité ne s'applique à ces surfaces.
 
 | Agent | Modèle | Outils | Skills préchargées (`skills:`) |
 |---|---|---|---|
-| ⚫ MAINa | `Claude Sonnet 5.5 (copilot)` | `agent, read, search, edit, execute, todo` | `plan-creation`, `gate-protocol` |
-| 🟠 ARCos | `Claude Opus 5.5 (copilot)` | `read, search, web` (lecture seule) | `adr-writing`, `plan-phase-execution`, `principes-codage` |
-| 🔵 DEVon | `Claude Sonnet 5.5 (copilot)` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
-| 🟢 QALvin | `Claude Sonnet 5.5 (copilot)` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
-| 🟣 DOCly | `Claude Haiku 5.5 (copilot)` | `read, edit, search` | `plan-phase-execution`, `adr-writing` |
-| 🟡 UXia | `Claude Sonnet 5.5 (copilot)` | `read, search, execute, web` | `plan-phase-execution` |
-| 🔴 VIGIe | `Claude Sonnet 5.5 (copilot)` | `read, search, execute` | `plan-phase-execution`, `format-externe` |
-| 🟤 MÉTis (`METis`) | `Claude Sonnet 5.5 (copilot)` | `read, search, execute` | `plan-phase-execution` |
+| ⚫ MAINa | `claude-sonnet-5.5` | `agent, read, search, edit, execute, todo` | `plan-creation`, `gate-protocol` |
+| 🟠 ARCos | `claude-opus-5.5` | `read, search, web` (lecture seule) | `adr-writing`, `plan-phase-execution`, `principes-codage` |
+| 🔵 DEVon | `claude-sonnet-5.5` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
+| 🟢 QALvin | `claude-sonnet-5.5` | `read, edit, execute, search, todo` | `plan-phase-execution`, `principes-codage` |
+| 🟣 DOCly | `claude-haiku-5.5` | `read, edit, search` | `plan-phase-execution`, `adr-writing` |
+| 🟡 UXia | `claude-sonnet-5.5` | `read, search, execute, web` | `plan-phase-execution` |
+| 🔴 VIGIe | `claude-sonnet-5.5` | `read, search, execute` | `plan-phase-execution`, `format-externe` |
+| 🟤 MÉTis (`METis`) | `claude-sonnet-5.5` | `read, search, execute` | `plan-phase-execution` |
 
-Modèle : nom du sélecteur Copilot suivi de `(copilot)`. VS Code refuse l'identifiant `claude-opus-5.5`
-(« 400 The requested model is not supported ») ; le modèle doit être activé dans les paramètres Copilot du compte.
+Modèle : le champ `model` est une liste ordonnée, essayée dans l'ordre : 1) nom du sélecteur Copilot
+(`Claude Sonnet 5.5 (copilot)`, VS Code), 2) identifiant `/model <id>` de Copilot CLI (colonne ci-dessus),
+3) `auto` (Copilot choisit, dont les paliers Fusion) en dernier recours. Sans repli valide, Copilot CLI
+affiche « None of the agent's preferred models are available » et garde le modèle courant.
 
 - **`skills:`** précharge le contenu des skills listées dans le contexte de l'agent ; les autres skills
   (`.github/skills/`) restent disponibles et chargées selon pertinence.

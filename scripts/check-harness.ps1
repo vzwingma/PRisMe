@@ -233,8 +233,16 @@ if (Test-Path $githubAgents) {
         }
         if ($fm.Contains('model')) {
             $m = Get-ScalarValue $fm['model']
-            # VS Code rejects CLI catalog ids ('claude-sonnet-5.5') with '400 The requested model is not supported'.
-            if ($m -cnotmatch '^[A-Z][A-Za-z0-9.]*( [A-Za-z0-9.]+)* \(copilot\)$' -or $m -cnotmatch '\d') { Add-Err "$rel : 'model' '$m' n'est pas un nom de sélecteur Copilot qualifié (ex. Claude Sonnet 5.5 (copilot))" }
+            # Ordered list: picker name '<Name> (copilot)' (VS Code rejects CLI ids with a 400), then CLI catalog id
+            # (the CLI does not resolve the picker name), then optional 'auto'.
+            $models = @(Get-ListValue $fm['model'])
+            $picker = '^[A-Z][A-Za-z0-9.]*( [A-Za-z0-9.]+)* \(copilot\)$'
+            $cliId  = '^[a-z][a-z0-9]*(-[a-z0-9.]+)+$'
+            $okList = $models.Count -in 2, 3 -and $models[0] -cmatch $picker -and $models[0] -match '\d' -and
+                      $models[1] -cmatch $cliId -and $models[1] -match '\d' -and ($models.Count -eq 2 -or $models[2] -ceq 'auto')
+            if (-not $okList) {
+                Add-Err "$rel : 'model' '$($fm['model'].Trim())' n'est pas la liste [nom de sélecteur (copilot), identifiant CLI, auto] (ex. ['Claude Sonnet 5.5 (copilot)', claude-sonnet-5.5, auto])"
+            }
         }
         # Copilot 'skills:' = Claude 'skills:' without conventions-<role> and plugin-qualified duplicates.
         $claudeAgent = Join-Path (Join-Path $claude 'agents') $file.Name
