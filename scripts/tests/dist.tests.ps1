@@ -42,7 +42,7 @@ foreach ($forbidden in @('.claude/CLAUDE.md', '.claude/settings.json', '.claude/
     Assert-True "absent : $forbidden" (-not ($files -contains $forbidden))
 }
 Assert-True 'aucun SKILL.copilot.md' (-not ($files | Where-Object { $_ -like '*SKILL.copilot.md' }))
-foreach ($required in @('.claude/hooks/guard.sh', '.claude/hooks/role-boundaries.conf', 'docs/ARCHITECTURE.template.md', 'docs/adr/ADR-TEMPLATE.md', '.claude/CLAUDE.template.md', '.claude/PLANS.md')) {
+foreach ($required in @('.claude/hooks/guard.sh', '.claude/hooks/role-boundaries.conf', 'docs/ARCHITECTURE.template.md', 'docs/adr/ADR-TEMPLATE.md', '.claude/CLAUDE.template.md', '.claude/PLANS.md', 'LICENSE', 'NOTICE.md')) {
     Assert-True "présent : $required (modèle ou garde-fou utilisé par le plugin)" ($files -contains $required)
 }
 
@@ -77,7 +77,7 @@ foreach ($forbidden in @('.github/copilot-instructions.md', '.github/CHANGELOG.m
 }
 foreach ($required in @('plugin.json', '.github/hooks/guard.json', '.github/hooks/guard.sh', '.github/hooks/guard.ps1', '.github/hooks/guard-patterns.txt',
         '.github/copilot-instructions.template.md', '.github/PLANS.md', 'docs/ARCHITECTURE.template.md', 'docs/adr/ADR-TEMPLATE.md',
-        '.github/instructions/roles/dev.template.md', 'QUICK_START_COPILOT.md')) {
+        '.github/instructions/roles/dev.template.md', 'QUICK_START_COPILOT.md', 'LICENSE', 'NOTICE.md')) {
     Assert-True "présent : $required" ($filesC -contains $required)
 }
 Assert-Equal 'modèle d''architecture Copilot livré sous ARCHITECTURE.template.md' `

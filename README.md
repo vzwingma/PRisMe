@@ -129,6 +129,7 @@ Sans plugin (copie manuelle des fichiers) : [`QUICK_START_CLAUDE.md`](QUICK_STAR
 │   └── audits/, diagrams/
 ├── scripts/                    # génération Copilot, contrôles, packaging, tests (PowerShell + bash)
 ├── tests/fixtures/             # application exemple pour les scénarios
+├── LICENSE, NOTICE.md          # GPL v3 ou ultérieure ; exception pour les modèles, composants tiers
 ├── PLUGIN.md                   # installation, cloud et migration du plugin
 ├── QUICK_START_CLAUDE.md       # installation manuelle (Claude Code)
 └── QUICK_START_COPILOT.md      # installation manuelle (Copilot, générée)
@@ -155,3 +156,13 @@ Pas de `version` dans `plugin.json` : chaque commit de `main-ai` est une version
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) : architecture du dépôt
 - [`docs/adr/`](docs/adr/) : décisions d'architecture
 - [`scripts/README.md`](scripts/README.md) : génération Copilot et packaging
+
+---
+
+## ⚖️ Licence
+
+Copyright (C) 2026 Vincent Zwingmann. PRisMe est distribué sous [GNU GPL v3 ou ultérieure](LICENSE)
+(`GPL-3.0-or-later`) : une version modifiée et redistribuée doit rester sous cette licence.
+
+Les modèles que PRisMe copie dans un projet (instructions, conventions, plans, architecture, ADR) y sont libres
+d'usage, et le projet lui-même n'est pas concerné : voir l'exception dans [`NOTICE.md`](NOTICE.md).

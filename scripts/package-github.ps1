@@ -58,6 +58,8 @@ $items = @(
     @{ Path = 'docs/adr/ADR-TEMPLATE.md' }
     @{ Path = 'docs/diagrams'; Optional = $true }
     @{ Path = 'QUICK_START_COPILOT.md' }
+    @{ Path = 'LICENSE' }
+    @{ Path = 'NOTICE.md' }
 )
 
 New-HarnessPackage -RepoRoot $repoRoot -Items $items -ZipPath (Join-Path $OutputDir "$FileName.zip")

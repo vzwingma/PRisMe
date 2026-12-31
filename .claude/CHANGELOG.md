@@ -5,6 +5,14 @@
 
 ---
 
+## Licence GPL v3 ou ultérieure — 2026-12-31
+
+- Ajout de `LICENSE` (texte officiel) et de `NOTICE.md` (droits d'auteur, exception pour les modèles copiés dans les
+  projets, composants tiers), livrés dans `dist/claude`, `dist/copilot` et les paquets `.zip`.
+- Manifestes des plugins : `GPL-3.0-or-later` au lieu de `MIT` (versions v0.9.0 à v1.0.0 publiées avec `MIT`).
+
+---
+
 ## Modèles des agents Copilot : liste ordonnée — 2026-12-21
 
 - Champ `model` des agents Copilot = liste essayée dans l'ordre : nom du sélecteur (VS Code), identifiant CLI,

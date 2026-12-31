@@ -232,7 +232,7 @@ A: Au sein d'une même phase uniquement, pour des tâches indépendantes (ex: pl
 A: Dans `docs/plans/` — utiliser le format `XXX_<nom>.plan.md`.
 
 ### Q: Quelle est la licence ?
-A: Libre d'utilisation — c'est un dépôt de templates transverse.
+A: GPL v3 ou ultérieure (`LICENSE`) : une version modifiée et redistribuée doit rester sous GPL. Les modèles copiés dans vos projets restent libres d'usage, et vos projets ne sont pas concernés (`NOTICE.md`). Ne pas copier `LICENSE` à la racine d'un projet : il y passerait pour la licence du projet.
 
 ---
 

@@ -21,7 +21,8 @@
             @{ Path = 'README.md' }
             @{ Path = 'PLUGIN.md' }
             @{ Path = 'QUICK_START_CLAUDE.md' }
-            @{ Path = 'LICENSE'; Optional = $true }
+            @{ Path = 'LICENSE' }
+            @{ Path = 'NOTICE.md' }
         )
     }
     # Plugin GitHub Copilot CLI, format « legacy » (chemins configurables) ; marketplace : .github/plugin/marketplace.json.
@@ -42,7 +43,8 @@
             @{ Path = 'docs/diagrams'; Optional = $true }
             @{ Path = 'README.md' }
             @{ Path = 'QUICK_START_COPILOT.md' }
-            @{ Path = 'LICENSE'; Optional = $true }
+            @{ Path = 'LICENSE' }
+            @{ Path = 'NOTICE.md' }
         )
     }
 }
