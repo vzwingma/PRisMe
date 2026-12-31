@@ -2,6 +2,9 @@
 	"folders": [
 		{
 			"path": "."
+		},
+		{
+			"path": "../sopra_steria/prisme"
 		}
 	],
 	"settings": {}
