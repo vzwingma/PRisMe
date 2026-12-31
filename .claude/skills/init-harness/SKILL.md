@@ -26,6 +26,9 @@ Consignes de l'utilisateur (optionnel) : $ARGUMENTS
   dans les conventions par rôle (étape 4), puis signaler à 👤 que ces fichiers peuvent être retirés.
 - **Plans dans `.claude/plans/`** (ancien emplacement, chemin protégé : chaque écriture demande confirmation) →
   proposer `git mv .claude/plans docs/plans` et mettre à jour les liens (ADR 004 du dépôt transverse).
+- **Historique des agents** : `.claude/CHANGELOG.md` laissé par une ancienne copie (titre « Agents — Historique des
+  versions ») → il n'est plus livré (il reste dans vzwingma/prisme) : le signaler à 👤, qui décide de le garder ou
+  de le retirer ; ne pas le supprimer soi-même ni s'en servir comme CHANGELOG du projet.
 
 ## 2. Analyser le projet
 
@@ -63,8 +66,10 @@ leurs placeholders :
 | `.claude/skills/conventions-securite/SKILL.md` | 🔴 VIGIe | propriétaire des données, autorisations, secrets, services externes, décisions prises |
 | `.claude/skills/conventions-metier/SKILL.md` | 🟤 MÉTis | sources des règles, expert humain, précisions et arrondis |
 
-Sections transverses : « Performance » (architect, dev, qa ; skill `performance`), « Versions » et « Revues
-spécialisées » (orchestrator ; skill `versions-et-nouveautes`).
+Sections transverses : « Performance » (architect, dev, qa ; skill `performance`), « Contrats d'API »
+(architect, dev, qa ; skill `contrats-api`), « Évolution des données » (architect, dev, qa, securite ; skill
+`evolution-donnees`), « Versions » et « Revues spécialisées » (orchestrator ; skill `versions-et-nouveautes`).
+Projet sans API ou sans stockage : retirer la section correspondante.
 
 Remplacer aussi `[NOM_DU_PROJET]` dans le `description` du frontmatter. Retirer la mention « Template »
 une fois tous les placeholders remplis.
@@ -94,7 +99,11 @@ dépôt transverse : `.claude/hooks/` (`guard.sh`, `role-boundaries.conf`) et `.
 
 ## 6. Documentation de base
 
-- `docs/ARCHITECTURE.md` absent → le créer depuis `<src>/docs/ARCHITECTURE.template.md` et le remplir.
+- `docs/ARCHITECTURE.md` absent → le créer depuis `<src>/docs/ARCHITECTURE.template.md` **sous ce nom exact**
+  (sans `.template` ni suffixe d'outil : jamais `docs/ARCHITECTURE.copilot.md`), puis le remplir.
+  Modèle copié dans `docs/` du projet (copie du dépôt transverse) → signaler à 👤 qu'il peut être retiré.
+- `docs/ARCHITECTURE.copilot.md` présent (doublon d'une ancienne initialisation) → reprendre son contenu dans
+  `docs/ARCHITECTURE.md`, puis signaler à 👤 qu'il peut être retiré (ne pas le supprimer soi-même).
 - `docs/adr/` absent → le créer avec `<src>/docs/adr/ADR-TEMPLATE.md`.
 - `.claude/PLANS.md` absent → le copier depuis `<src>/.claude/PLANS.md`.
 - `docs/plans/README.md` absent → créer l'index des plans (vide).
@@ -129,9 +138,9 @@ points à valider par 👤.
 ## ✅ Checklist
 
 - [ ] `.claude/CLAUDE.md` créé ou fusionné, sections génériques intactes
-- [ ] Conventions des 5 rôles remplies (placeholders restants listés)
+- [ ] Conventions des 8 rôles remplies (placeholders restants listés)
 - [ ] Commandes build/lint/test réelles renseignées
-- [ ] `docs/ARCHITECTURE.md` et `docs/adr/` présents
+- [ ] `docs/ARCHITECTURE.md` (nom exact, aucun doublon `ARCHITECTURE.copilot.md`) et `docs/adr/` présents
 <!-- claude-only -->
 - [ ] `.claude/settings.json` fusionné (deny/ask + hook), motifs `.copilotignore` convertis, `role-boundaries.conf` adapté
 <!-- /claude-only -->

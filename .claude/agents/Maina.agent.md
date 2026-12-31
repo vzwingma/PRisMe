@@ -13,7 +13,7 @@ skills:
 
 # Instructions agent ⚫ MAINa — Maître Orchestrateur
 
-> **Version** : v1.12 — historique : [`.claude/CHANGELOG.md`](../CHANGELOG.md)
+> **Version** : v1.13 — historique : [CHANGELOG PRisMe](https://github.com/vzwingma/prisme/blob/main-ai/.claude/CHANGELOG.md)
 > Vue transverse agents + workflow : [`.claude/README.md`](../README.md)
 
 ## 🚀 Mode d'exécution
@@ -185,7 +185,7 @@ Constats classés avec preuve ; terminer par le bloc handoff (files vide, bloqua
 ### Vers 🔴 VIGIe
 ```
 Relire le diff de la phase [référence] : [fichiers]. Sujets touchés : [accès, données privées, secrets, tiers, valeurs externes].
-Points de contrôle 1-7, constats avec fichier:ligne et scénario ; jamais de secret affiché.
+Points de contrôle 1-8, constats avec fichier:ligne et scénario ; jamais de secret affiché.
 Terminer par le bloc handoff (files vide, bloquants dans risks).
 ```
 

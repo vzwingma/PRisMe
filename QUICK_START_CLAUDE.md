@@ -31,25 +31,32 @@ Puis lancer `/init-harness` dans le projet (modèles lus dans le dossier du plug
 
 ## ⚡ TL;DR — 3 Étapes Rapides
 
-Si vous avez un **nouveau projet** et voulez initialiser Claude rapidement :
+Si vous avez un **nouveau projet** et voulez initialiser Claude rapidement. Deux parcours :
 
-### 1️⃣ Copier les Fichiers Essentiels
+- **Plugin installé** (recommandé, ci-dessus) : rien à copier, passer directement à l'étape 2️⃣.
+- **Sans plugin** (alternative) : copier les fichiers depuis le paquet `.zip` ou un clone du dépôt (étape 1️⃣).
+
+### 1️⃣ Sans plugin : copier les fichiers essentiels
 
 ```bash
-# Depuis ce dépôt vers votre projet
+# Depuis le paquet .zip (ou un clone du dépôt) vers votre projet
 <!-- claude-only -->
 cp -r .claude/agents <votre_projet>/.claude/
 cp -r .claude/skills <votre_projet>/.claude/
 cp .claude/PLANS.md .claude/CLAUDE.template.md <votre_projet>/.claude/
 mkdir -p <votre_projet>/docs/adr
+cp docs/ARCHITECTURE.template.md <votre_projet>/docs/
 <!-- /claude-only -->
 <!-- copilot-only
 cp -r .github/agents .github/skills .github/hooks <votre_projet>/.github/
 mkdir -p <votre_projet>/.github/instructions/roles <votre_projet>/docs/adr
 cp .github/instructions/roles/*.template.md <votre_projet>/.github/instructions/roles/
 cp .github/PLANS.md .github/copilot-instructions.template.md <votre_projet>/.github/
--->
+# Modèle d'architecture : depuis le paquet .zip
 cp docs/ARCHITECTURE.template.md <votre_projet>/docs/
+# … ou depuis un clone de vzwingma/prisme (même modèle, généré sous un autre nom)
+cp docs/ARCHITECTURE.copilot.template.md <votre_projet>/docs/ARCHITECTURE.template.md
+-->
 cp docs/adr/ADR-TEMPLATE.md <votre_projet>/docs/adr/
 ```
 <!-- claude-only -->
@@ -62,7 +69,8 @@ cp -r .claude/hooks .claude/settings.template.json <votre_projet>/.claude/
 
 <!-- copilot-only
 La cible vérifiée est la CLI Copilot (`1.0.128-0`). VS Code et cloud agent sont hors périmètre.
-Le garde-fou `.github/hooks/` ne s'active qu'une fois le dossier du projet approuvé (« trusted ») par Copilot.
+Le garde-fou (fourni par le plugin, ou `.github/hooks/` copié) ne s'active qu'une fois le dossier du projet approuvé
+(« trusted ») par Copilot.
 -->
 
 ### 2️⃣ Initialiser les Instructions
@@ -87,6 +95,14 @@ Pour une mise à jour après évolution du projet :
 Relire les placeholders `[...]` restants signalés par `/init-harness` et les compléter.
 
 ✅ Votre projet est prêt ! Commencez à utiliser les agents.
+
+### 🔄 Mettre à jour une installation par copie
+
+Recopier les mêmes fichiers (étape 1️⃣), puis lancer `/update-harness`. L'historique des versions des agents
+(`.claude/CHANGELOG.md`<!-- copilot-only , et le guide `.github/README.copilot.md` -->) n'est **pas livré** : il reste dans
+le dépôt [vzwingma/prisme](https://github.com/vzwingma/prisme), où les agents le lient. Une copie laissée par une
+ancienne installation n'est pas le CHANGELOG du projet (skill `versions-et-nouveautes`) : 👤 décide de la garder ou
+de la retirer ; les agents ne la suppriment pas.
 
 ---
 
@@ -221,7 +237,7 @@ demande une décision `GO` / `AJUSTER` / `STOP`, consignée dans le journal des 
 
 <!-- copilot-only
 L'arrêt de MAINa à chaque gate repose sur ses instructions, pas sur une garantie native de la CLI. Le garde-fou
-`.github/hooks/` refuse les commandes shell destructives ; l'exclusion des chemins (`.copilotignore`) et les
+(plugin ou `.github/hooks/`) refuse les commandes shell destructives ; l'exclusion des chemins (`.copilotignore`) et les
 frontières DEVon/QALvin/DOCly restent portées par la prose des agents.
 -->
 
@@ -230,27 +246,37 @@ frontières DEVon/QALvin/DOCly restent portées par la prose des agents.
 ## ❓ FAQ
 
 ### Q: Comment copier rapidement ce dépôt vers mon projet ?
-A: 
+A: Sans plugin, depuis un clone du dépôt source [vzwingma/prisme](https://github.com/vzwingma/prisme) (depuis le
+paquet `.zip`, suivre plutôt l'étape 1️⃣) :
 ```bash
-git clone <ce_repo> copilot-templates
-cp -r copilot-templates/.claude/* mon-projet/.claude/
+git clone https://github.com/vzwingma/prisme copilot-templates
+mkdir -p mon-projet/.claude/
+cp -r copilot-templates/.claude/{agents,skills,hooks} mon-projet/.claude/
+<!-- claude-only -->
+cp copilot-templates/.claude/{PLANS.md,CLAUDE.template.md,settings.template.json} mon-projet/.claude/
+<!-- /claude-only -->
 <!-- copilot-only
+cp -r copilot-templates/.github/instructions mon-projet/.github/
+cp copilot-templates/.github/{PLANS.md,copilot-instructions.template.md} mon-projet/.github/
 mkdir -p mon-projet/docs/adr
-cp copilot-templates/docs/ARCHITECTURE.template.md mon-projet/docs/
+# Dans le clone de vzwingma/prisme, le modèle Copilot porte le nom ARCHITECTURE.copilot.template.md
+cp copilot-templates/docs/ARCHITECTURE.copilot.template.md mon-projet/docs/ARCHITECTURE.template.md
 cp copilot-templates/docs/adr/ADR-TEMPLATE.md mon-projet/docs/adr/
 -->
 ```
 
 ### Q: Est-ce que je dois tout copier ?
-A: Non ! Minimum requis :
-- `.claude/agents/` (5 fichiers)
+A: Avec le plugin : rien à copier, `/init-harness` lit les modèles dans le dossier du plugin. Sans plugin, minimum
+requis :
+- `.claude/agents/` (8 agents + README)
 <!-- claude-only -->
 - `.claude/skills/` (un dossier par skill avec `SKILL.md`, conventions par rôle incluses)
 <!-- /claude-only -->
 <!-- copilot-only
 - `.github/skills/` (un dossier par skill avec `SKILL.md`)
 - `.github/hooks/` (garde-fou)
-- `.github/instructions/roles/*.template.md` (5 conventions par rôle)
+- `.github/instructions/roles/*.template.md` (8 modèles de conventions : `orchestrator`, `architect`, `dev`, `qa`,
+  `doc`, `ux`, `securite`, `metier`, tous exigés par `/init-harness`)
 -->
 - `.claude/CLAUDE.template.md` (`/init-harness` génère `CLAUDE.md`)
 - `.claude/PLANS.md`
@@ -273,7 +299,7 @@ A: Au sein d'une même phase uniquement, pour des tâches indépendantes (ex: pl
 A: Dans `docs/plans/` — utiliser le format `XXX_<nom>.plan.md`.
 
 ### Q: Quelle est la licence ?
-A: Libre d'utilisation — c'est un dépôt de templates transverse.
+A: GPL v3 ou ultérieure (`LICENSE`) : une version modifiée et redistribuée doit rester sous GPL. Les modèles copiés dans vos projets restent libres d'usage, et vos projets ne sont pas concernés (`NOTICE.md`). Ne pas copier `LICENSE` à la racine d'un projet : il y passerait pour la licence du projet.
 
 ---
 
@@ -293,13 +319,14 @@ A: Libre d'utilisation — c'est un dépôt de templates transverse.
 
 Après configuration, vérifier que :
 
-- [ ] `.claude/agents/` a 5 fichiers ✅
-- [ ] `.claude/skills/` présent (dossiers avec `SKILL.md`) ✅
+- [ ] Agents et skills : plugin → fournis par le plugin, rien dans le projet ; copie → `.claude/agents/` a 8 agents
+  (`*.agent.md`) et `.claude/skills/` est présent (dossiers avec `SKILL.md`) ✅
 <!-- claude-only -->
 - [ ] Conventions par rôle remplies (aucun `[NOM_DU_PROJET]` restant) ✅
 <!-- /claude-only -->
 <!-- copilot-only
-- [ ] `.github/hooks/guard.json` présent et listé par `/env` (dossier approuvé) ✅
+- [ ] Garde-fou listé par `/env` (dossier approuvé) : plugin → fourni par le plugin ; copie →
+  `.github/hooks/guard.json` présent dans le projet ✅
 - [ ] Conventions par rôle remplies dans `.github/instructions/roles/<rôle>.md` (aucun `[NOM_DU_PROJET]` restant) ✅
 -->
 - [ ] `.claude/CLAUDE.md` existe et est customisé ✅

@@ -1,6 +1,6 @@
 # 🏗️ Architecture — [NOM_DU_PROJET]
 
-> **Template** : Ce fichier est un template à copier dans `docs/ARCHITECTURE.md` de votre projet.  
+> **Template** : Ce fichier est un template à copier sous le nom exact `docs/ARCHITECTURE.md` de votre projet (sans `.template` ni suffixe d'outil).  
 > Remplacer les placeholders `[...]` par les valeurs réelles. Compléter les sections progressivement au fur et à mesure du développement.  
 > Les sections marquées **⚠️ À COMPLÉTER** sont prioritaires au démarrage.
 

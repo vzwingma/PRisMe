@@ -31,6 +31,12 @@ user-invocable: false
 - Valeurs externes stockées et leurs bornes : [CHAMPS, LONGUEURS] (skill `format-externe`)
 - Audit des dépendances : [COMMANDE, ex. audit du gestionnaire de paquets]
 
+## Évolution des données
+
+> Complète le skill `evolution-donnees` § 5. Section à retirer si le projet ne stocke rien.
+
+- Données privées concernées par une migration et protection des copies temporaires : [RÈGLE]
+
 ## Décisions déjà prises (ne pas rouvrir sans élément nouveau)
 
 [DÉCISIONS ou « aucune »]

@@ -63,7 +63,8 @@ Plan complété = plan seul suffit comme contexte ; rapports de phase plus utile
    (`../` → `../../`) et index `docs/plans/README.md` corrigés.
 4. **Retirer les rapports** : `git rm -r docs/plans/<NO>_reports/` — seule exception à la règle « jamais
    supprimer », couverte par le `GO` du Gate #4 qui l'annonce ; `git rm` reste soumis à confirmation 👤
-   (réversible par l'historique git). Refus ou blocage → 👤 l'exécute.
+   (réversible par l'historique git). Refus ou blocage → 👤 l'exécute. <!-- copilot-only Sous Copilot, le garde-fou
+   refuse toujours `git rm` (motif `rm`) : donner la commande à 👤, qui la lance lui-même. -->
 
 ---
 

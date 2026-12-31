@@ -54,7 +54,7 @@ alors leur revue n'est jamais sautée (ADR 009).
   `/prisme:update-harness` ;
 - les procédures préchargées par les agents : `plan-creation`, `plan-phase-execution`, `gate-protocol`,
   `parallel-guide`, `adr-writing`, `principes-codage`, `format-externe`, `versions-et-nouveautes` ;
-- les guides optionnels `ergonomie` et `performance` (règles mesurables) ;
+- les guides optionnels `ergonomie`, `performance`, `contrats-api` et `evolution-donnees` (règles mesurables) ;
 - les usages d'outils d'analyse **optionnels**, invoqués si l'outil est présent : `graphify-usage` (knowledge
   graph Graphify), `archify-usage` (analyse d'architecture et diagrammes Archify) ;
 - le garde-fou `PreToolUse` (commandes destructives, chemins exclus, frontières de rôle).
@@ -109,7 +109,7 @@ Sans plugin (copie manuelle des fichiers) : [`QUICK_START_CLAUDE.md`](QUICK_STAR
 .
 ├── .claude/                    # SOURCE : harnais Claude Code
 │   ├── agents/                 # 8 agents (*.agent.md) + README
-│   ├── skills/                 # 31 skills : commandes, procédures, conventions-<rôle> (templates)
+│   ├── skills/                 # 33 skills : commandes, procédures, conventions-<rôle> (templates)
 │   ├── hooks/                  # guard.sh, hooks.json (plugin), role-boundaries.conf
 │   ├── CLAUDE.md               # instructions de ce dépôt
 │   ├── CLAUDE.template.md      # template pour les projets
@@ -129,6 +129,7 @@ Sans plugin (copie manuelle des fichiers) : [`QUICK_START_CLAUDE.md`](QUICK_STAR
 │   └── audits/, diagrams/
 ├── scripts/                    # génération Copilot, contrôles, packaging, tests (PowerShell + bash)
 ├── tests/fixtures/             # application exemple pour les scénarios
+├── LICENSE, NOTICE.md          # GPL v3 ou ultérieure ; exception pour les modèles, composants tiers
 ├── PLUGIN.md                   # installation, cloud et migration du plugin
 ├── QUICK_START_CLAUDE.md       # installation manuelle (Claude Code)
 └── QUICK_START_COPILOT.md      # installation manuelle (Copilot, générée)
@@ -155,3 +156,13 @@ Pas de `version` dans `plugin.json` : chaque commit de `main-ai` est une version
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) : architecture du dépôt
 - [`docs/adr/`](docs/adr/) : décisions d'architecture
 - [`scripts/README.md`](scripts/README.md) : génération Copilot et packaging
+
+---
+
+## ⚖️ Licence
+
+Copyright (C) 2026 Vincent Zwingmann. PRisMe est distribué sous [GNU GPL v3 ou ultérieure](LICENSE)
+(`GPL-3.0-or-later`) : une version modifiée et redistribuée doit rester sous cette licence.
+
+Les modèles que PRisMe copie dans un projet (instructions, conventions, plans, architecture, ADR) y sont libres
+d'usage, et le projet lui-même n'est pas concerné : voir l'exception dans [`NOTICE.md`](NOTICE.md).

@@ -43,6 +43,11 @@ aucune affirmation de support ou de parité ne s'applique à ces surfaces.
 | 🔴 VIGIe | `claude-sonnet-5.5` | `read, search, execute` | `plan-phase-execution`, `format-externe` |
 | 🟤 MÉTis (`METis`) | `claude-sonnet-5.5` | `read, search, execute` | `plan-phase-execution` |
 
+Modèle : le champ `model` est une liste ordonnée, essayée dans l'ordre : 1) nom du sélecteur Copilot
+(`Claude Sonnet 5.5 (copilot)`, VS Code), 2) identifiant `/model <id>` de Copilot CLI (colonne ci-dessus),
+3) `auto` (Copilot choisit, dont les paliers Fusion) en dernier recours. Sans repli valide, Copilot CLI
+affiche « None of the agent's preferred models are available » et garde le modèle courant.
+
 - **`skills:`** précharge le contenu des skills listées dans le contexte de l'agent ; les autres skills
   (`.github/skills/`) restent disponibles et chargées selon pertinence.
 - **MAINa** porte `disable-model-invocation: true` : agent principal uniquement (`copilot --agent MAINa` ou
@@ -53,6 +58,9 @@ aucune affirmation de support ou de parité ne s'applique à ces surfaces.
 - **Garde-fou** : hook `preToolUse` `.github/hooks/guard.json` → `guard.ps1` (Windows) / `guard.sh` (macOS,
   Linux) ; refuse les commandes shell destructives listées dans `guard-patterns.txt`. Actif une fois le dossier
   approuvé (« trusted ») ; `/env` liste les hooks chargés.
+- **Agents de revue** (UXia, VIGIe, MÉTis) : lecture seule **par consigne**. Le garde-fou ne bloque que les
+  commandes destructives, pas les écritures ; `execute` leur sert à lancer l'application, lire `git diff` ou
+  passer les tests.
 -->
 
 ## 🎯 Agents
@@ -177,7 +185,7 @@ Rôle : Documentation après code + tests validés.
 
 Rôle : parcours et écrans au cadrage (avec ARCos) ; revue dans l'application lancée avant Gate #2 (largeurs
 téléphone / ordinateur, thèmes, mesures DOM, check-list du skill `ergonomie`). Constats classés avec preuve.
-- ❌ N'écrit aucun fichier du dépôt (hook `deny *`)
+- ❌ N'écrit aucun fichier du dépôt (<!-- claude-only -->hook `deny *`<!-- /claude-only --><!-- copilot-only par consigne, aucun hook ne le bloque -->)
 
 ---
 
@@ -186,7 +194,7 @@ téléphone / ordinateur, thèmes, mesures DOM, check-list du skill `ergonomie`)
 **Quand** : authentification, autorisations, isolation, données privées, secrets, service externe, valeur externe
 stockée ; audit : `/vigie`
 
-Rôle : revue du diff avant Gate #2 sur 7 points de contrôle, constats avec `fichier:ligne` et scénario.
+Rôle : revue du diff avant Gate #2 sur 8 points de contrôle, constats avec `fichier:ligne` et scénario.
 - ❌ N'écrit aucun fichier, n'affiche jamais un secret
 
 ---

@@ -92,13 +92,13 @@ Garde-fou : hook `preToolUse` (`.github/hooks/guard.json`) qui refuse les comman
 ## 📐 Conventions par rôle
 
 <!-- claude-only -->
-Chaque agent précharge son skill `conventions-<rôle>` (`.claude/skills/conventions-{orchestrator,architect,dev,qa,doc}/SKILL.md`),
+Chaque agent précharge son skill `conventions-<rôle>` (`.claude/skills/conventions-<rôle>/SKILL.md`, 8 rôles),
 prioritaire sur le générique : stack, commandes, nommage, tests, documentation.
 <!-- /claude-only -->
 <!-- copilot-only
-Chaque agent lit son fichier `.github/instructions/roles/<rôle>.md` (`orchestrator`, `architect`, `dev`, `qa`, `doc`),
-généré par `/init-harness` depuis `<rôle>.template.md`. Ces fichiers ne sont **pas** chargés automatiquement par
-Copilot (hors motif `*.instructions.md`) : seul l'agent concerné les lit.
+Chaque agent lit son fichier `.github/instructions/roles/<rôle>.md` (`orchestrator`, `architect`, `dev`, `qa`, `doc`,
+`ux`, `securite`, `metier`), généré par `/init-harness` depuis `<rôle>.template.md`. Ces fichiers ne sont **pas**
+chargés automatiquement par Copilot (hors motif `*.instructions.md`) : seul l'agent concerné les lit.
 -->
 
 Les conventions détaillées vivent dans ces fichiers de rôle ; ce fichier ne garde que le contexte global.

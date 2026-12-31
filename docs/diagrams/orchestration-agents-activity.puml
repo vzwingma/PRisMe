@@ -14,7 +14,7 @@ start
 
 partition "Developpeur humain" {
   :Exprimer et cadrer le besoin;
-  :Declencher MAINa\n(claude --agent MAINa, /maina ou demande directe);
+  :Lancer MAINa en agent principal\n(--agent MAINa ; /maina-help explique comment);
 }
 
 partition "MAINa" {
@@ -27,6 +27,14 @@ partition "ARCos" {
   :Comparer risques, couts, impacts;
   :Recommander une approche;
 }
+
+if (Ecran touche ou regle metier documentee ?) then (oui)
+  partition "UXia / METis (lecture seule)" {
+    :Proposer parcours et ecrans (UXia);
+    :Citer les regles, exemples chiffres (METis);
+  }
+else (non)
+endif
 
 partition "Livrables" {
   :Produire recommandation architecture;
@@ -77,6 +85,14 @@ partition "DEVon" {
 partition "Livrables" {
   :Produire / modifier le code;
 }
+
+if (Ecran touche ou acces, secrets, tiers ?) then (oui)
+  partition "UXia / VIGIe (lecture seule)" {
+    :Revue dans l'application lancee (UXia);
+    :Revue securite du diff (VIGIe);
+  }
+else (non)
+endif
 
 partition "MAINa" {
   :Collecter notification de fin implementation;
@@ -131,6 +147,13 @@ else (non)
   partition "QALvin" {
     :Confirmer la validation QA;
   }
+endif
+
+if (Regle metier documentee ?) then (oui)
+  partition "METis (lecture seule)" {
+    :Verifier que les tests couvrent les exemples chiffres;
+  }
+else (non)
 endif
 
 partition "MAINa" {

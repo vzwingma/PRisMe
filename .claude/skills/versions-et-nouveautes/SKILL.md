@@ -14,7 +14,9 @@ user-invocable: false
 
 - **Source de la version** : fichier et propriété (ex. manifeste de paquet, fichier de build), ou numéro
   **automatique** posé par la CI.
-- **Chemin du CHANGELOG** (en général `CHANGELOG.md` à la racine).
+- **Chemin du CHANGELOG** (en général `CHANGELOG.md` à la racine). C'est celui **du projet**, distinct de l'historique
+  des agents PRisMe, qui reste dans le dépôt vzwingma/prisme et n'est pas livré : un `.claude/CHANGELOG.md` laissé par
+  une ancienne installation ne sert pas de CHANGELOG du projet.
 - **Journal des nouveautés** : activé ou non ; si oui, chemin, ce qui le lit (page « Nouveautés », annonces…) et
   test de cohérence qui le protège.
 
