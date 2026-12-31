@@ -110,7 +110,7 @@ est écrite dans un fichier `.partial`, puis renommée après succès.
 
 Inclus : `.claude/agents/`, `skills/` (sans variantes `SKILL.copilot.md`), `hooks/`, `settings.template.json`,
 `CLAUDE.template.md`, `PLANS.md`, `README.md` · `docs/ARCHITECTURE.template.md`,
-`docs/adr/ADR-TEMPLATE.md`, `docs/diagrams/` · `QUICK_START_CLAUDE.md`.
+`docs/adr/ADR-TEMPLATE.md`, `docs/diagrams/` · `QUICK_START_CLAUDE.md`, `LICENSE`, `NOTICE.md`.
 Exclus (propres à ce dépôt) : `.claude/CLAUDE.md`, `CHANGELOG.md` (historique de PRisMe, lié en absolu par les
 agents), `settings.json`, `plans/`, `docs/ARCHITECTURE.md`, ADR du dépôt.
 
@@ -122,7 +122,7 @@ agents), `settings.json`, `plans/`, `docs/ARCHITECTURE.md`, ADR du dépôt.
 
 Inclus : `.github/agents/`, `skills/`, `instructions/roles/`, `hooks/`, `copilot-instructions.template.md`,
 `PLANS.md` · `docs/ARCHITECTURE.copilot.template.md` **sous le nom** `docs/ARCHITECTURE.template.md`,
-`docs/adr/ADR-TEMPLATE.md`, `docs/diagrams/` · `QUICK_START_COPILOT.md`.
+`docs/adr/ADR-TEMPLATE.md`, `docs/diagrams/` · `QUICK_START_COPILOT.md`, `LICENSE`, `NOTICE.md`.
 Exclus : `CHANGELOG.md` et `README.copilot.md` (historique et guide de ce dépôt, pas d'un projet).
 
 ### `build-dist-branch.ps1` → contenu d'une branche de distribution (AP 008)
