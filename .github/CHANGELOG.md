@@ -5,6 +5,16 @@
 
 ---
 
+## Plugin Copilot : agents et skills manquants déclarés — 2026-12-31
+
+- `.claude-plugin/plugin.json` ne déclarait que 5 agents et 14 skills : ajout d'UXia, VIGIe, MÉTis et de 11 skills
+  (`uxia`, `vigie`, `metis`, `format-externe`, `versions-et-nouveautes`, `ergonomie`, `performance`, `contrats-api`,
+  `evolution-donnees`, `graphify-usage`, `archify-usage`). Plugin Copilot non touché (il déclare des dossiers).
+- `check-harness.ps1` échoue si un agent ou un skill (hors `conventions-*`) manque au manifeste, ou si un chemin
+  déclaré n'existe pas.
+
+---
+
 ## Modèles des agents Copilot : liste ordonnée — 2026-12-21
 
 - Champ `model` des agents Copilot = liste essayée dans l'ordre : nom du sélecteur (VS Code), identifiant CLI,

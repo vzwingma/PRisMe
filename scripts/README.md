@@ -147,7 +147,8 @@ Côté Claude, dépendance optionnelle : plugin / skills `caveman` (mode de comm
 
 Cohérence du harnais (exit 1 si erreur) : frontmatter agents/skills, version agent = CHANGELOG =
 `docs/ARCHITECTURE.md`, artefacts Copilot dans `.claude/`, liens morts, compteurs codés en dur, taille de
-`CLAUDE.md` (≤ 200 l.), settings/hooks, `.gitattributes`, index des plans, génération Copilot (`-Check`).
+`CLAUDE.md` (≤ 200 l.), settings/hooks, `.gitattributes`, manifeste du plugin Claude (tous les agents et skills hors
+`conventions-*` déclarés), index des plans, génération Copilot (`-Check`).
 Le contrat de projection est indépendant du générateur : outils autorisés, ARCos lecture seule, modèle en
 identifiant de catalogue, parité des skills, consigne de chargement et interdiction de `tools` absent.
 `scripts/Harness-Paths.psm1` applique les exclusions avant récursion (`.git`, `node_modules`, `dist`,

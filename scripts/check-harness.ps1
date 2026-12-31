@@ -11,6 +11,7 @@
     - Docs     : dead relative links, hard-coded agent/skill counts that differ from reality,
                  CLAUDE.md <= 200 lines
     - Config   : settings JSON valid, hook scripts exist, .gitattributes keeps *.sh in LF
+    - Plugin   : .claude-plugin/plugin.json declares every agent and every skill except conventions-*
     - Plans    : every NNN_*.plan.md listed in docs/plans/README.md
     - Copilot  : projection contract (tools, model, no 'agents', MAINa disable-model-invocation, 'skills' ==
                  Claude skills, role templates without applyTo, guard hook present) +
@@ -195,6 +196,22 @@ $attrPath = Join-Path $repoRoot '.gitattributes'
 if (-not (Test-Path $attrPath) -or (Read-Text $attrPath) -notmatch '(?m)^\*\.sh\s+.*eol=lf') { Add-Err ".gitattributes : '*.sh ... eol=lf' absent" }
 foreach ($sh in @(Get-HarnessFiles -RepoRoot $repoRoot -Path $repoRoot -Filter '*.sh' -Recurse)) {
     if ((Read-Text $sh.FullName).Contains("`r`n")) { Add-Err "$(Get-Rel $sh.FullName) : fins de ligne CRLF (bash les refuse)" }
+}
+
+# ── Claude plugin manifest ────────────────────────────────────────────────────
+# The manifest lists agents and skills one by one: a missing entry is silently absent from the installed plugin.
+$manifestPath = Join-Path $repoRoot '.claude-plugin\plugin.json'
+if (-not (Test-Path $manifestPath)) { Add-Err ".claude-plugin/plugin.json : absent" }
+else {
+    $manifest = $null
+    try { $manifest = Read-Text $manifestPath | ConvertFrom-Json } catch { Add-Err ".claude-plugin/plugin.json : JSON invalide ($($_.Exception.Message))" }
+    if ($null -ne $manifest) {
+        $expected = @(Get-ChildItem (Join-Path $claude 'agents') -Filter '*.agent.md' -File | ForEach-Object { "./.claude/agents/$($_.Name)" }) +
+                    @($skillNames | Where-Object { $_ -notlike 'conventions-*' } | ForEach-Object { "./.claude/skills/$_" })
+        $declared = @(foreach ($key in @('agents', 'skills')) { if ($manifest.PSObject.Properties[$key]) { $manifest.$key } })
+        foreach ($p in $expected) { if ($p -cnotin $declared) { Add-Err ".claude-plugin/plugin.json : '$p' non déclaré (absent du plugin installé)" } }
+        foreach ($p in $declared) { if ($p -cnotin $expected) { Add-Err ".claude-plugin/plugin.json : '$p' déclaré à tort (inexistant ou conventions-*)" } }
+    }
 }
 
 # ── Plans index ───────────────────────────────────────────────────────────────
