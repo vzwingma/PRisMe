@@ -56,6 +56,8 @@ $items = @(
     @{ Path = 'docs/adr/ADR-TEMPLATE.md' }
     @{ Path = 'docs/diagrams'; Optional = $true }
     @{ Path = 'QUICK_START_CLAUDE.md' }
+    @{ Path = 'LICENSE' }
+    @{ Path = 'NOTICE.md' }
 )
 
 New-HarnessPackage -RepoRoot $repoRoot -Items $items -Exclude @('SKILL.copilot.md') `
