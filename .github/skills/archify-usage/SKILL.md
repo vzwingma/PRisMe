@@ -26,7 +26,7 @@ Outil **optionnel**. Actif seulement si le skill `archify` est installé : `.git
 
 Sorties = **locales**, non versionnées. Ne jamais les éditer à la main ; jamais les supprimer (règles absolues).
 
-## 🛠️ Commandes (outil `Bash`, depuis la racine du projet)
+## 🛠️ Commandes (outil `execute`, depuis la racine du projet)
 
 ```bash
 # Analyse d'architecture — toujours avec la config projet, --out neuf à chaque run
@@ -43,7 +43,7 @@ node <archify>/bin/archify.mjs finalize <type> <candidate.json> <output.html> \
 - `--language` : JS/TS, Python, Java, Go, Rust, C/C++ (valeur projet dans les conventions).
 - Comparer avant/après : même config, même langage, `--out` neuf.
 
-Sans `Bash` (🟠 ARCos, 🟣 DOCly) : `Read` sur le dernier `analysis/findings.json` / `module-graph.json` sous
+Sans `execute` (🟠 ARCos, 🟣 DOCly) : `read` sur le dernier `analysis/findings.json` / `module-graph.json` sous
 `.archify/`. Besoin d'une nouvelle analyse ou d'un diagramme → le demander à ⚫ MAINa dans `❓ Questions pour 👤` /
 bloc `handoff`.
 

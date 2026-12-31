@@ -13,7 +13,7 @@ description: "Usage du knowledge graph Graphify (graphify-out/) par les agents, 
 ## 📦 Détection et emplacements
 
 Outil **optionnel**. Actif seulement si `graphify-out/graph.json` existe à la racine du projet.
-Absent → `Grep`/`Read` ; si le graphe aurait servi (question structurelle, gros dépôt), **proposer** son installation
+Absent → `search`/`read` ; si le graphe aurait servi (question structurelle, gros dépôt), **proposer** son installation
 au 👤 (`uv tool install graphifyy`, puis `graphify install` et première construction), une fois par initiative ;
 ne jamais l'installer ni le construire soi-même.
 
@@ -31,9 +31,9 @@ ne jamais l'installer ni le construire soi-même.
 - Question **structurelle** : « qui utilise X », « impact d'un changement sur Y », « chemin entre A et B »,
   « quels tests couvrent Z », « quelle doc ou ADR parle de ce composant ».
 - **Avant** de modifier un god node (voir `GRAPH_REPORT.md`) ou un module partagé.
-- Recherche ponctuelle triviale (« où est défini X ») → `Grep` direct, plus rapide.
+- Recherche ponctuelle triviale (« où est défini X ») → `search` direct, plus rapide.
 
-## 🛠️ Commandes (outil `Bash`, lecture seule)
+## 🛠️ Commandes (outil `execute`, lecture seule)
 
 ```bash
 graphify query "<question>"            # BFS : contexte large (--dfs : chemin précis, --budget N : tokens max)
@@ -41,7 +41,7 @@ graphify explain "<Nœud>"              # nœud + voisins (--all : toutes les co
 graphify path "<A>" "<B>"              # plus court chemin entre deux nœuds
 ```
 
-Sans `Bash` (🟠 ARCos, 🟣 DOCly) : `Read` sur `graphify-out/GRAPH_REPORT.md`, `Grep` sur `graphify-out/graph.json`
+Sans `execute` (🟠 ARCos, 🟣 DOCly) : `read` sur `graphify-out/GRAPH_REPORT.md`, `search` sur `graphify-out/graph.json`
 (motif `"label": "<Nœud>"`, puis `source_file`). Besoin d'une requête → la demander à ⚫ MAINa dans
 `❓ Questions pour 👤` / bloc `handoff`.
 
@@ -59,7 +59,7 @@ Sans `Bash` (🟠 ARCos, 🟣 DOCly) : `Read` sur `graphify-out/GRAPH_REPORT.md`
 
 - **Fraîcheur** : graphe figé à sa dernière construction ; fichier modifié depuis → le graphe peut mentir.
   Graphe **ancien** (`graph.json` antérieur aux derniers commits significatifs : `git log --since=<date de graph.json>`)
-  ou **grosse modification** (fin de plan, refonte, renommages, fichiers supprimés) → continuer avec `Grep`/`Read`
+  ou **grosse modification** (fin de plan, refonte, renommages, fichiers supprimés) → continuer avec `search`/`read`
   et **proposer** la mise à jour : sous-agent → `❓ Questions pour 👤` / `handoff` ; ⚫ MAINa → au 👤 (gate ou fin de plan).
 - **Confiance** : arêtes `EXTRACTED` = lues dans la source ; `INFERRED` / `AMBIGUOUS` = hypothèses du modèle,
   à confirmer avant toute conclusion.

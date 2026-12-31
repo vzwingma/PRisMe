@@ -43,7 +43,7 @@ découpage **candidat** (tâches logiques + dépendances + effort) comme entrée
 ## Outils d'analyse (optionnels)
 
 > Section à retirer si le projet n'utilise ni Graphify ni Archify (skill `init-harness`). Outil absent du poste
-> → comportement générique (`Grep`/`Read`).
+> → comportement générique (`search`/`read`).
 
 - **Knowledge graph** : skill `graphify-usage` — `graphify-out/GRAPH_REPORT.md` pour couplage et rayon d'impact.
   God nodes / modules sensibles : [GOD_NODES, ex. classes centrales du domaine].
@@ -58,3 +58,18 @@ découpage **candidat** (tâches logiques + dépendances + effort) comme entrée
 - Volumes de référence : [VOLUMES, ex. lignes par utilisateur et par an]
 - Couche d'accès aux données et outil de comptage des requêtes : [COUCHE, OUTIL]
 - Seuils (pagination, délai d'appel externe) : [SEUILS]
+
+## Contrats d'API (projet qui fournit une API)
+
+> Complète le skill `contrats-api` (règles communes). Section à retirer si le projet ne fournit pas d'API.
+
+- Format d'erreur et liste des codes stables : [FORMAT_ERREUR, CHEMIN_DE_LA_LISTE]
+- Schéma de version et durée de maintien d'une version dépréciée : [SCHÉMA_VERSION, DURÉE]
+- Description du contrat (spécification) : [CHEMIN_SPEC ou « aucune »]
+
+## Évolution des données (projet avec stockage)
+
+> Complète le skill `evolution-donnees` (règles communes). Section à retirer si le projet ne stocke rien.
+
+- Outil de migration et emplacement des migrations : [OUTIL, CHEMIN]
+- Seuil de durée au-delà duquel migrer par lots : [SEUIL]
