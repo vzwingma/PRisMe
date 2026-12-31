@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "prisme",
   "displayName": "PRisMe — harnais multi-agents à gates humains",
-  "description": "PRisMe (« PR is Me » : l'humain garde la main). Agents communs MAINa, ARCos, DEVon, QALvin et DOCly, skills d'orchestration (plans d'action, gates humains, ADR) et garde-fou PreToolUse.",
+  "description": "PRisMe (« PR is Me » : l'humain garde la main). Agents communs MAINa, ARCos, DEVon, QALvin, DOCly, UXia, VIGIe et MÉTis, skills d'orchestration (plans d'action, gates humains, ADR) et garde-fou PreToolUse.",
   "author": {
     "name": "vzwingma",
     "url": "https://github.com/vzwingma"
@@ -22,23 +22,37 @@
     "./.claude/agents/Arcos.agent.md",
     "./.claude/agents/Devon.agent.md",
     "./.claude/agents/Qalvin.agent.md",
-    "./.claude/agents/Docly.agent.md"
+    "./.claude/agents/Docly.agent.md",
+    "./.claude/agents/Uxia.agent.md",
+    "./.claude/agents/Vigie.agent.md",
+    "./.claude/agents/Metis.agent.md"
   ],
   "skills": [
     "./.claude/skills/adr-writing",
+    "./.claude/skills/archify-usage",
     "./.claude/skills/arcos",
+    "./.claude/skills/contrats-api",
     "./.claude/skills/devon",
     "./.claude/skills/docly",
+    "./.claude/skills/ergonomie",
+    "./.claude/skills/evolution-donnees",
+    "./.claude/skills/format-externe",
     "./.claude/skills/gate-protocol",
+    "./.claude/skills/graphify-usage",
     "./.claude/skills/init-harness",
     "./.claude/skills/maina",
     "./.claude/skills/maina-help",
+    "./.claude/skills/metis",
     "./.claude/skills/parallel-guide",
+    "./.claude/skills/performance",
     "./.claude/skills/plan-creation",
     "./.claude/skills/plan-phase-execution",
     "./.claude/skills/principes-codage",
     "./.claude/skills/qalvin",
-    "./.claude/skills/update-harness"
+    "./.claude/skills/update-harness",
+    "./.claude/skills/uxia",
+    "./.claude/skills/versions-et-nouveautes",
+    "./.claude/skills/vigie"
   ],
   "hooks": "./.claude/hooks/hooks.json"
 }

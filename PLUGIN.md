@@ -16,9 +16,11 @@ Le plugin apporte, sans rien copier dans les projets :
 
 - les 8 agents communs : `prisme:MAINa`, `prisme:ARCos`, `prisme:DEVon`, `prisme:QALvin`, `prisme:DOCly`, `prisme:UXia`, `prisme:VIGIe`, `prisme:METis` ;
 - les skills génériques (toutes sauf `conventions-*`) : `/prisme:maina`, `/prisme:arcos`, `/prisme:devon`, `/prisme:qalvin`, `/prisme:docly`,
+  `/prisme:uxia`, `/prisme:vigie`, `/prisme:metis`,
   `/prisme:maina-help`, `/prisme:init-harness`, `/prisme:update-harness`, plus les procédures préchargées
   (`plan-creation`, `plan-phase-execution`, `gate-protocol`, `parallel-guide`, `adr-writing`,
-  `principes-codage`) et les usages d'outils d'analyse optionnels (`graphify-usage`, `archify-usage`) ;
+  `principes-codage`, `format-externe`, `versions-et-nouveautes`), les guides optionnels (`ergonomie`, `performance`,
+  `contrats-api`, `evolution-donnees`) et les usages d'outils d'analyse optionnels (`graphify-usage`, `archify-usage`) ;
 - le garde-fou `PreToolUse` (`.claude/hooks/hooks.json` → `guard.sh`).
 
 Restent **propres à chaque projet** (créés par `/prisme:init-harness`) : `.claude/CLAUDE.md`, les skills
@@ -67,6 +69,7 @@ Les sessions cloud hébergées par Anthropic **n'ajoutent pas** les marketplaces
 - `claude --agent prisme:MAINa` (ou `claude --agent MAINa` s'il n'y a pas d'ambiguïté) ;
 - ou `/prisme:maina <besoin>` dans une session ;
 - travail ciblé : `/prisme:arcos`, `/prisme:devon`, `/prisme:qalvin`, `/prisme:docly` `<demande>` ;
+- audit ciblé : `/prisme:uxia`, `/prisme:vigie`, `/prisme:metis` `<cible>` ;
 - première fois dans un dépôt : `/prisme:init-harness`.
 
 ## Migrer depuis le dépôt `vzwingma/vzwingma` (déplacé le 2026-12-17)
@@ -103,7 +106,8 @@ claude plugin install prisme@vzwingma
 ## Développer le plugin
 
 - Sources : `.claude/agents/`, `.claude/skills/`, `.claude/hooks/` (le manifeste pointe dessus ; les skills
-  `conventions-*` sont exclues du plugin).
+  `conventions-*` sont exclues du plugin). Agent ou skill ajouté : le déclarer dans `.claude-plugin/plugin.json`
+  (`check-harness.ps1` échoue sinon).
 - Tester sans installer : `claude --plugin-dir <chemin-du-clone>` depuis un autre dépôt.
 - Valider : `claude plugin validate .`
 - Version : pas de `version` dans le `plugin.json` de `main-ai` ; la release l'écrit dans celui de `dist/claude`.

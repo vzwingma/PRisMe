@@ -8,7 +8,7 @@
     {
       "name": "prisme",
       "source": { "source": "github", "repo": "vzwingma/prisme", "ref": "dist/copilot" },
-      "description": "PRisMe : agents communs MAINa, ARCos, DEVon, QALvin, DOCly + skills d'orchestration et garde-fou.",
+      "description": "PRisMe : agents communs MAINa, ARCos, DEVon, QALvin, DOCly, UXia, VIGIe, MÉTis + skills d'orchestration et garde-fou.",
       "category": "development"
     }
   ]
